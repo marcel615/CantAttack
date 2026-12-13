@@ -1,0 +1,12 @@
+development:
+  base_branch: develop
+  protected_branches: [main, develop]
+
+jira:
+  site_url: https://marcel615.atlassian.net
+  project_key: CA
+
+confluence:
+  site_url: https://marcel615.atlassian.net/wiki
+  space_key: CA
+  project_records_parent_page_id: '16711762'
