@@ -1,11 +1,11 @@
-using Cinemachine;
+using Unity.Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CameraZone : MonoBehaviour
 {
-    public CinemachineVirtualCamera virtualCamera;
+    public CinemachineVirtualCameraBase virtualCamera;
     int activePriority = 20;
     int inactivePriority = 10;
 
@@ -13,7 +13,7 @@ public class CameraZone : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            virtualCamera.Priority = activePriority;
+            virtualCamera.Priority.Value = activePriority;
             CameraEvents.InvokeSwitchCamera(virtualCamera);
         }
     }
@@ -22,7 +22,7 @@ public class CameraZone : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            virtualCamera.Priority = inactivePriority;
+            virtualCamera.Priority.Value = inactivePriority;
         }
     }
 

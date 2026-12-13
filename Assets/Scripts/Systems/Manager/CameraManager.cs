@@ -1,4 +1,4 @@
-using Cinemachine;
+using Unity.Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,7 +15,7 @@ public class CameraManager : MonoBehaviour
     MapManager mapManager;
 
     //추적할 씨네카메라
-    CinemachineVirtualCamera cineCamera;
+    CinemachineVirtualCameraBase cineCamera;
 
 
     private void Awake()
@@ -122,7 +122,7 @@ public class CameraManager : MonoBehaviour
             cineCamera.Follow = playerController.cameraFollowTransform;
         }
     }
-    void SwitchCamera(CinemachineVirtualCamera newCam)
+    void SwitchCamera(CinemachineVirtualCameraBase newCam)
     {
         cineCamera = newCam;
         cineCamera.Follow = playerController.cameraFollowTransform;

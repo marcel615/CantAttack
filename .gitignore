@@ -15,6 +15,7 @@ UserSettings/
 .idea/
 *.csproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
