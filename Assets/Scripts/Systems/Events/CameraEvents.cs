@@ -1,4 +1,4 @@
-using Cinemachine;
+using Unity.Cinemachine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,7 +13,7 @@ public static class CameraEvents
     //Camera Follow 플레이어로 변경할 때
     public static event Action OnCameraFollowPlayer;
     //CineCamera 교체할 때
-    public static event Action<CinemachineVirtualCamera> OnSwitchCamera;
+    public static event Action<CinemachineVirtualCameraBase> OnSwitchCamera;
 
 
     //Camera Follow 리셋할 때
@@ -32,7 +32,7 @@ public static class CameraEvents
         OnCameraFollowPlayer?.Invoke();
     }
     //CineCamera 교체할 때
-    public static void InvokeSwitchCamera(CinemachineVirtualCamera newCam)
+    public static void InvokeSwitchCamera(CinemachineVirtualCameraBase newCam)
     {
         OnSwitchCamera?.Invoke(newCam);
     }

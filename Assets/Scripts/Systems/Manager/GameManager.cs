@@ -21,6 +21,9 @@ public class GameManager : MonoBehaviour
             return;
         }
         // 인스턴스 처음 할당
+        // Test saves live under Assets, which is only available in the Editor.
+        isTest = Application.isEditor && isTest;
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
         

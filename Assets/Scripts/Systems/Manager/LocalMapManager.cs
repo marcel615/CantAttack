@@ -1,4 +1,4 @@
-using Cinemachine;
+using Unity.Cinemachine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using UnityEngine;
 public class LocalMapManager : MonoBehaviour
 {
     //카메라 관련
-    public CinemachineVirtualCamera CineCamera;
+    public CinemachineVirtualCameraBase CineCamera;
     [SerializeField] private PolygonCollider2D CameraBounds;
 
     //맵 데이터
