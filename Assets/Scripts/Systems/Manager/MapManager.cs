@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -6,29 +6,25 @@ using UnityEngine.Tilemaps;
 
 public class MapManager : MonoBehaviour
 {
-    //¿ÀºêÁ§Æ® Áßº¹Ã¼Å©¸¦ À§ÇÑ ÀÎ½ºÅÏ½º »ı¼º
+    //ì˜¤ë¸Œì íŠ¸ ì¤‘ë³µì²´í¬ë¥¼ ìœ„í•œ ì¸ìŠ¤í„´ìŠ¤ ìƒì„±
     public static MapManager Instance;
 
-    //¼¼ÀÌºê, ·Îµå º¯¼ö
+    //ì„¸ì´ë¸Œ, ë¡œë“œ ë³€ìˆ˜
     public string saveScene;
 
-    //°¢ ¾À¸¶´ÙÀÇ LocalMapManager
+    //ê° ì”¬ë§ˆë‹¤ì˜ LocalMapManager
     public LocalMapManager localMapManager;
     public string nowSceneName;
 
-    //Æ÷Å»·Î ¾À ÀÌµ¿ ½Ã °ü·Ã º¯¼ö
-    string enterPortalID;
+    //í¬íƒˆë¡œ ì”¬ ì´ë™ ì‹œ ê´€ë ¨ ë³€ìˆ˜
     string targetScene;
     string targetPortalID;
-    PortalWalkDirection walkDirection;
-    Vector2 targetPortalPos;
     bool isPortalSceneChange;
-    bool isTargetScene;
 
-    //ÇÃ·¹ÀÌ¾î »ç¸Á ÈÄ ¸®½ºÆù °ü·Ã º¯¼ö
+    //í”Œë ˆì´ì–´ ì‚¬ë§ í›„ ë¦¬ìŠ¤í° ê´€ë ¨ ë³€ìˆ˜
     bool isPlayerDeadRespawn;
 
-    //¼¼ÀÌºê½½·Ô¿¡¼­ °ÔÀÓ¾ÀÀ¸·Î ÀÌµ¿ ½Ã °ü·Ã º¯¼ö
+    //ì„¸ì´ë¸ŒìŠ¬ë¡¯ì—ì„œ ê²Œì„ì”¬ìœ¼ë¡œ ì´ë™ ì‹œ ê´€ë ¨ ë³€ìˆ˜
     bool isSavedSceneLoaded;
 
 
@@ -36,45 +32,45 @@ public class MapManager : MonoBehaviour
 
     private void Awake()
     {
-        // ±âÁ¸ ÀÎ½ºÅÏ½º°¡ Á¸ÀçÇÒ ¶§ && Áö±İ »õ·Î¿î ÀÎ½ºÅÏ½º°¡ »ı¼ºµÇ·Á°í ÇÒ ¶§
+        // ê¸°ì¡´ ì¸ìŠ¤í„´ìŠ¤ê°€ ì¡´ì¬í•  ë•Œ && ì§€ê¸ˆ ìƒˆë¡œìš´ ì¸ìŠ¤í„´ìŠ¤ê°€ ìƒì„±ë˜ë ¤ê³  í•  ë•Œ
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);    //Áßº¹µÇÁö ¾Êµµ·Ï Áö±İ »õ·Ó°Ô »ı¼ºµÇ´Â ³ğÀº ÆÄ±«½ÃÅ²´Ù
+            Destroy(gameObject);    //ì¤‘ë³µë˜ì§€ ì•Šë„ë¡ ì§€ê¸ˆ ìƒˆë¡­ê²Œ ìƒì„±ë˜ëŠ” ë†ˆì€ íŒŒê´´ì‹œí‚¨ë‹¤
             return;
         }
-        // ÀÎ½ºÅÏ½º Ã³À½ ÇÒ´ç
+        // ì¸ìŠ¤í„´ìŠ¤ ì²˜ìŒ í• ë‹¹
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //LocalMapManager°¡ Awake()¿¡¼­ ÀÌº¥Æ® ¹ßÇà
+        //LocalMapManagerê°€ Awake()ì—ì„œ ì´ë²¤íŠ¸ ë°œí–‰
         MapEvents.OnLocalMapManagerInit += GetLocalMapManager;
-        //Portal¿¡¼­ Portal ÁøÀÔ ½Ã ÀÌº¥Æ® ¹ßÇà
+        //Portalì—ì„œ Portal ì§„ì… ì‹œ ì´ë²¤íŠ¸ ë°œí–‰
         PortalEvents.OnPortalEnter += EnterPortal;
-        //Player°¡ »ç¸ÁÇßÀ» ¶§
+        //Playerê°€ ì‚¬ë§í–ˆì„ ë•Œ
         PlayerEvents.OnPlayerDead += OnPlayerDead;
-        //¾À ·Îµå ½Ã ÀÌº¥Æ®
+        //ì”¬ ë¡œë“œ ì‹œ ì´ë²¤íŠ¸
         SceneManager.sceneLoaded += OnSceneLoaded;
 
-        //SavePoint¿¡¼­ ÀúÀåÇÏ±â Á÷Àü¿¡ º¸³»´Â ÀÌº¥Æ®
+        //SavePointì—ì„œ ì €ì¥í•˜ê¸° ì§ì „ì— ë³´ë‚´ëŠ” ì´ë²¤íŠ¸
         SystemEvents.OnSavePointNotice += SaveSceneName;
     }
     private void OnDisable()
     {
-        //LocalMapManager°¡ Awake()¿¡¼­ ÀÌº¥Æ® ¹ßÇà
+        //LocalMapManagerê°€ Awake()ì—ì„œ ì´ë²¤íŠ¸ ë°œí–‰
         MapEvents.OnLocalMapManagerInit -= GetLocalMapManager;
-        //Portal¿¡¼­ Portal ÁøÀÔ ½Ã ÀÌº¥Æ® ¹ßÇà
+        //Portalì—ì„œ Portal ì§„ì… ì‹œ ì´ë²¤íŠ¸ ë°œí–‰
         PortalEvents.OnPortalEnter -= EnterPortal;
-        //Player°¡ »ç¸ÁÇßÀ» ¶§
+        //Playerê°€ ì‚¬ë§í–ˆì„ ë•Œ
         PlayerEvents.OnPlayerDead -= OnPlayerDead;
-        //¾À ·Îµå ½Ã ÀÌº¥Æ®
+        //ì”¬ ë¡œë“œ ì‹œ ì´ë²¤íŠ¸
         SceneManager.sceneLoaded -= OnSceneLoaded;
 
-        //SavePoint¿¡¼­ ÀúÀåÇÏ±â Á÷Àü¿¡ º¸³»´Â ÀÌº¥Æ®
-        SystemEvents.OnSavePointNotice += SaveSceneName;
+        //SavePointì—ì„œ ì €ì¥í•˜ê¸° ì§ì „ì— ë³´ë‚´ëŠ” ì´ë²¤íŠ¸
+        SystemEvents.OnSavePointNotice -= SaveSceneName;
     }
 
     void GetLocalMapManager(LocalMapManager local)
@@ -85,22 +81,25 @@ public class MapManager : MonoBehaviour
 
     void EnterPortal(string enterP, string targetS, string targetP, PortalWalkDirection walkDir)
     {
-        if (isTargetScene)
+        if (SceneTransitionManager.Instance.IsTransitioning) return;
+        if (string.IsNullOrWhiteSpace(targetS) || string.IsNullOrWhiteSpace(targetP))
         {
-            isTargetScene = false;  //ÇÃ·¡±× Àç»ç¿ë °¡´ÉÇÏµµ·Ï
-            return;  //Å¸°Ù ¾À¿¡ µµÂøÇÑ ´ÙÀ½ÀÇ Æ÷Å»ÀÌ¸é ¹Ù·Î ¸®ÅÏ
+            Debug.LogWarning($"ì•„ì§ ì—°ê²°ë˜ì§€ ì•Šì€ í¬í„¸ì…ë‹ˆë‹¤. {enterP}");
+            return;
+        }
+        if (!Application.CanStreamedLevelBeLoaded(targetS))
+        {
+            Debug.LogError($"í¬í„¸ {enterP}ì˜ ëª©ì ì§€ ì”¬ì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤. {targetS}");
+            return;
         }
 
-        //Ãâ¹ßÆ÷Å»ÀÏ ¶§¸¸ ½ÇÇà
-        enterPortalID = enterP;
+        // ë„ì°© ì§í›„ì˜ í¬í„¸ ì ‘ì´‰ê³¼ ì¤‘ë³µ ì¶©ëŒì€ í”Œë ˆì´ì–´ ìƒíƒœì—ì„œ ê±°ë¶€í•œë‹¤.
+        if (!PlayerController.Instance.TryEnterPortal(walkDir)) return;
         targetScene = targetS;
         targetPortalID = targetP;
-        walkDirection = walkDir;
-
         isPortalSceneChange = true;
-        isTargetScene = false;
 
-        //¾À ÀüÈ¯ ½Ç½Ã
+        //ì”¬ ì „í™˜ ì‹¤ì‹œ
         SceneTransitionEvents.InvokePortalToPortal(targetScene);
         
     }
@@ -110,37 +109,33 @@ public class MapManager : MonoBehaviour
     }
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        //¸ŞÀÎ¸Ş´º·Î ³ª°¡¸é ¼¼ÀÌºê½½·Ô ·ÎµåÇÒ ¶§ ÇÊ¿äÇÑ ÇÃ·¡±× false·Î ÃÊ±âÈ­
+        //ë©”ì¸ë©”ë‰´ë¡œ ë‚˜ê°€ë©´ ì„¸ì´ë¸ŒìŠ¬ë¡¯ ë¡œë“œí•  ë•Œ í•„ìš”í•œ í”Œë˜ê·¸ falseë¡œ ì´ˆê¸°í™”
         if(scene.name == "MainMenu")
         {
             isSavedSceneLoaded = false;
         }
-        //¾À ·Îµå ½Ã Æ÷Å» ¾À Ã¼ÀÎÁöÁßÀÌ°í, ¾À ÀÌ¸§ÀÌ ÀÌÀü¿¡ ÀúÀåÇß´ø µµÂøÆ÷Å»ÀÇ ÀÌ¸§°ú °°´Ù¸é
+        //ì”¬ ë¡œë“œ ì‹œ í¬íƒˆ ì”¬ ì²´ì¸ì§€ì¤‘ì´ê³ , ì”¬ ì´ë¦„ì´ ì´ì „ì— ì €ì¥í–ˆë˜ ë„ì°©í¬íƒˆì˜ ì´ë¦„ê³¼ ê°™ë‹¤ë©´
         if(isPortalSceneChange && scene.name == targetScene)
         {
-            if(walkDirection != PortalWalkDirection.Up) //WalkDirectionÀÌ UpÀÌ¾úÀ» °æ¿ì¿¡´Â isTargetSceneÀ» true·Î È°¼ºÈ­X
-                isTargetScene = true;
-
-            targetPortalPos = localMapManager.GetPortalPos(targetPortalID);
-            MapEvents.InvokeGetPlayerPos(targetPortalPos);
+            MapEvents.InvokeGetPlayerPos(localMapManager.GetPortalPos(targetPortalID));
             isPortalSceneChange = false;
         }
-        //¼¼ÀÌºê½½·Ô¿¡¼­ºÎÅÍ ·ÎµåÇÒ ¶§ÀÌ°í, ¾À ÀÌ¸§ÀÌ ÀúÀåµÈ ¾À ÀÌ¸§°ú °°´Ù¸é
+        //ì„¸ì´ë¸ŒìŠ¬ë¡¯ì—ì„œë¶€í„° ë¡œë“œí•  ë•Œì´ê³ , ì”¬ ì´ë¦„ì´ ì €ì¥ëœ ì”¬ ì´ë¦„ê³¼ ê°™ë‹¤ë©´
         if (!isSavedSceneLoaded && scene.name == saveScene)
         {
             MapEvents.InvokeSavedSceneLoaded();
             isSavedSceneLoaded = true;
 
-            //Context ¾÷µ¥ÀÌÆ®
+            //Context ì—…ë°ì´íŠ¸
             //InputEvents.InvokeContextUpdate(InputContext.Player);
         }
-        //ÇÃ·¹ÀÌ¾î°¡ ¸®½ºÆùµÉ ¶§ÀÌ°í, ¾À ÀÌ¸§ÀÌ ÀúÀåµÈ ¾À ÀÌ¸§°ú °°´Ù¸é
+        //í”Œë ˆì´ì–´ê°€ ë¦¬ìŠ¤í°ë  ë•Œì´ê³ , ì”¬ ì´ë¦„ì´ ì €ì¥ëœ ì”¬ ì´ë¦„ê³¼ ê°™ë‹¤ë©´
         if (isPlayerDeadRespawn && scene.name == saveScene)
         {
             MapEvents.InvokeRespawnSceneLoaded();
             isPlayerDeadRespawn = false;
 
-            //Context ¾÷µ¥ÀÌÆ®
+            //Context ì—…ë°ì´íŠ¸
             //InputEvents.InvokeContextUpdate(InputContext.Player);
         }
     }

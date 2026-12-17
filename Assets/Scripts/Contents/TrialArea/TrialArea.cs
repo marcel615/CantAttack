@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,22 +8,22 @@ public class TrialArea : MonoBehaviour
     //GameEventDataSO
     [SerializeField] private GameEventDataSO gameEventDataSO;
 
-    //µµÀü ±¸¿ª ¹°¸®ÃÄ¾ß ÇÒ Àûµé
+    //ë„ì „ êµ¬ì—­ ë¬¼ë¦¬ì³ì•¼ í•  ì ë“¤
     public List<GameObject> trialObjects;
     int trialObjCount = 0;
 
-    //º¸»ó °ü·Ã º¯¼ö
+    //ë³´ìƒ ê´€ë ¨ ë³€ìˆ˜
     public GameObject rewardObject;
 
 
     private void OnEnable()
     {
-        //TrapÀÌ ÆÄ±«µÉ ¶§
+        //Trapì´ íŒŒê´´ë  ë•Œ
         TrapEvents.OnTrapDestroyed += OnTrapDestroyed;
     }   
     private void OnDisable()
     {
-        //TrapÀÌ ÆÄ±«µÉ ¶§
+        //Trapì´ íŒŒê´´ë  ë•Œ
         TrapEvents.OnTrapDestroyed -= OnTrapDestroyed;
     }
     void OnTrapDestroyed(GameObject gameObject)
@@ -39,11 +39,11 @@ public class TrialArea : MonoBehaviour
     }
     void TrialAreaEnd()
     {
-        //ÀÌ TrialArea ÀÌº¥Æ®°¡ ÀÌ¹Ì ¿Ï·áµÈ ÀÌº¥Æ®¸é ½ÇÇà ¾ÈÇÏµµ·Ï
+        //ì´ TrialArea ì´ë²¤íŠ¸ê°€ ì´ë¯¸ ì™„ë£Œëœ ì´ë²¤íŠ¸ë©´ ì‹¤í–‰ ì•ˆí•˜ë„ë¡
         bool isCompleted = GameEventManager.Instance.isGameEventCompleted(gameEventDataSO.gameEventID);
         if (isCompleted) return;
 
-        //µµÀü ±¸¿ª(Trial Area) ³¡³¯ ¶§ ÀÌº¥Æ® ¹ßÇà
+        //ë„ì „ êµ¬ì—­(Trial Area) ëë‚  ë•Œ ì´ë²¤íŠ¸ ë°œí–‰
         GameEvents.InvokeTrialAreaEnd(rewardObject);
     }
 

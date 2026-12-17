@@ -1,33 +1,33 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TrapBallShooter : MonoBehaviour, IDamageable
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     SpriteRenderer spriteRenderer;
     BoxCollider2D boxCollider;
 
-    //³» ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ë‚´ ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private TrapSensor detectCollider;
     [SerializeField] private GameObject activeGroundArea;
     [SerializeField] private GameObject destroyGroundArea;
 
-    //¹ß»ç ½ÃÀÛ Æ÷ÀÎÆ®
+    //ë°œì‚¬ ì‹œì‘ í¬ì¸íŠ¸
     [SerializeField] private Transform firePoint;
 
-    // ¹ß»çÃ¼ ÇÁ¸®ÆÕ
+    // ë°œì‚¬ì²´ í”„ë¦¬íŒ¹
     public GameObject ballPrefab;
     public GameObject explosionPrefab;
 
-    //ÆÄ±« ½Ã ½ºÇÁ¶óÀÌÆ®
+    //íŒŒê´´ ì‹œ ìŠ¤í”„ë¼ì´íŠ¸
     [SerializeField] private Sprite destroyImage;
 
 
-    //ÆÄ±«µÇ¾ú´ÂÁö ¾Æ´ÑÁö ÇÃ·¡±×
+    //íŒŒê´´ë˜ì—ˆëŠ”ì§€ ì•„ë‹Œì§€ í”Œë˜ê·¸
     bool isDestroy;
 
-    //¹ß»ç °£°İ
+    //ë°œì‚¬ ê°„ê²©
     bool isFireCoolTime;
     float FireCoolTime = 2f;
     float FireCoolTimer;
@@ -38,7 +38,7 @@ public class TrapBallShooter : MonoBehaviour, IDamageable
         spriteRenderer = GetComponent<SpriteRenderer>();
         boxCollider = GetComponent<BoxCollider2D>();
 
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (firePoint == null) firePoint = transform.Find("FirePoint");
         if (detectCollider == null) detectCollider = transform.Find("DetectCollider").GetComponent<TrapSensor>();
         if (activeGroundArea == null) activeGroundArea = transform.Find("GroundArea1").gameObject;
@@ -48,7 +48,7 @@ public class TrapBallShooter : MonoBehaviour, IDamageable
 
     private void FixedUpdate()
     {
-        //¹ß»ç ÄğÅ¸ÀÓ Àû¿ë
+        //ë°œì‚¬ ì¿¨íƒ€ì„ ì ìš©
         if (!isDestroy && !isFireCoolTime && detectCollider.detectedTarget != null)
         {
             FireCoolTimer = FireCoolTime;
@@ -70,20 +70,20 @@ public class TrapBallShooter : MonoBehaviour, IDamageable
         }
     }
 
-    //¹ß»ç
+    //ë°œì‚¬
     void Fire()
     {
-        //SFX Àç»ı
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.Trap_BallShooter_Shoot, transform);
 
         GameObject ball = Instantiate(ballPrefab, firePoint.position, Quaternion.identity);
         ball.GetComponent<ProjectileBase>().SetTarget(detectCollider.detectedTarget, gameObject);
 
     }
-    //IDamageableÀÎÅÍÆäÀÌ½º ±¸Çö
+    //IDamageableì¸í„°í˜ì´ìŠ¤ êµ¬í˜„
     public void TakeDamage(Vector2 pos, int damage)
     {
-        //SFX Àç»ı
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.Trap_BallShooter_Dead, transform);
 
         isDestroy = true;
@@ -93,7 +93,7 @@ public class TrapBallShooter : MonoBehaviour, IDamageable
         destroyGroundArea.GetComponent<BoxCollider2D>().enabled = true;
         GameObject explosion = Instantiate(explosionPrefab, firePoint.position, Quaternion.identity);
 
-        //ÆÄ±«µÇ¾ú´Ù´Â ÀÌº¥Æ® ¹ßÇà
+        //íŒŒê´´ë˜ì—ˆë‹¤ëŠ” ì´ë²¤íŠ¸ ë°œí–‰
         TrapEvents.InvokeTrapDestroyed(gameObject);        
     }
 }

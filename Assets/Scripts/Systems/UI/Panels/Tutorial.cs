@@ -1,30 +1,30 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class Tutorial : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private TextMeshProUGUI TextArea;
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     public InputContext thisContext = InputContext.Tutorial;
 
-    //Tutorial Á¶ÀÛ °ü·Ã º¯¼ö
+    //Tutorial ì¡°ì‘ ê´€ë ¨ ë³€ìˆ˜
     Stack<GameObject> panelStack = new Stack<GameObject>();
     GameObject currentPanel;
 
-    //Ãâ·ÂÇÒ ¸Ş½ÃÁöµé
+    //ì¶œë ¥í•  ë©”ì‹œì§€ë“¤
     string message;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (TextArea == null) TextArea = transform.Find("TutorialMessage")?.GetComponent<TextMeshProUGUI>();
     }
 
-    //¾îµğ¼±°¡ Tutorial ÆĞ³ÎÀ» ¿­¾úÀ» ¶§
+    //ì–´ë””ì„ ê°€ Tutorial íŒ¨ë„ì„ ì—´ì—ˆì„ ë•Œ
     public void TutorialOpen(string msg)
     {
         UIPanelController.OpenPanel(panelStack, ref currentPanel, gameObject, gameObject);

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -6,161 +6,161 @@ using UnityEngine;
 
 public static class PlayerEvents
 {
-    //PlayerController°¡ ½ºÆùµÉ ¶§
+    //PlayerControllerê°€ ìŠ¤í°ë  ë•Œ
     public static event Action<PlayerController> OnPlayerControllerInstance;
 
     public static event Action<int, int> OnPlayerSpawned_HPUIManager;
 
-    //PlayerHitBox¿¡¼­ HitµÇ¾úÀ» ¶§
+    //PlayerHitBoxì—ì„œ Hitë˜ì—ˆì„ ë•Œ
     public static event Action<Vector2, int> OnPlayerHitBoxHitted_PlayerDamageHandler;
 
-    //PlayerDamageHandler¿¡¼­ µ¥¹ÌÁö Ã³¸®ÇÒ ¶§
+    //PlayerDamageHandlerì—ì„œ ë°ë¯¸ì§€ ì²˜ë¦¬í•  ë•Œ
     public static event Action<int, int> OnPlayerDamaged_HPUIManager;
 
-    //Player¿¡¼­ ÇÇ°İ Àü¿ë ¹«Àû½Ã°£ Á¾·áµÇ¾úÀ» ¶§
+    //Playerì—ì„œ í”¼ê²© ì „ìš© ë¬´ì ì‹œê°„ ì¢…ë£Œë˜ì—ˆì„ ë•Œ
     public static event Action OnPlayerKnockedBackInvincibleOver;
 
-    //PlayerParry°¡ ¼º°øÇßÀ» ¶§
+    //PlayerParryê°€ ì„±ê³µí–ˆì„ ë•Œ
     public static event Action OnPlayerParrySuccess;
 
-    //PlayerParry°¡ Åõ»çÃ¼ ÆĞ¸µ¿¡ ¼º°øÇßÀ» ¶§
+    //PlayerParryê°€ íˆ¬ì‚¬ì²´ íŒ¨ë§ì— ì„±ê³µí–ˆì„ ë•Œ
     public static event Action<ProjectileBase, GameObject> OnProjectileParried;
 
-    //Player°¡ »ç¸ÁÇßÀ» ¶§
+    //Playerê°€ ì‚¬ë§í–ˆì„ ë•Œ
     public static event Action OnPlayerDead;
 
-    //DoubleJump ±â¼ú ÇØ±İµÉ ¶§
+    //DoubleJump ê¸°ìˆ  í•´ê¸ˆë  ë•Œ
     public static event Action OnDoubleJumpUnlock;
 
-    //PlayerShieldSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+    //PlayerShieldSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
     public static event Action<ShieldDataSO[]> OnShieldSlotUpdated;
 
-    //ShieldSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+    //ShieldSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
     public static event Action<int> OnShieldSlotSelected;
 
-    //currentShield°¡ º¯°æµÇ¾úÀ» ¶§
+    //currentShieldê°€ ë³€ê²½ë˜ì—ˆì„ ë•Œ
     public static event Action<ShieldDataSO, int> OnCurrentShieldUpdated;
 
-    //Shield ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+    //Shield ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
     public static event Action<ShieldDataSO, int> OnRequestEquipShield;
 
 
-    //ParryModeSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+    //ParryModeSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
     public static event Action<ParryModeDataSO[]> OnParryModeSlotUpdated;
 
-    //ParryModeSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+    //ParryModeSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
     public static event Action<int> OnParryModeSlotSelected;
 
-    //currentParryMode°¡ º¯°æµÇ¾úÀ» ¶§
+    //currentParryModeê°€ ë³€ê²½ë˜ì—ˆì„ ë•Œ
     public static event Action<ParryModeDataSO, int> OnCurrentParryModeUpdated;
 
-    //ParryMode ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+    //ParryMode ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
     public static event Action<ParryModeDataSO, int> OnRequestEquipParryMode;
 
 
-    //parryActionÀÇ ¹æÇâÀÌ Á¤ÇØÁ³À» ¶§
+    //parryActionì˜ ë°©í–¥ì´ ì •í•´ì¡Œì„ ë•Œ
     public static event Action<Vector2> OnParryActionDirectionSet;
 
-    //parryActionÀÇ Å¸°ÙÀÌ Á¤ÇØÁ³À» ¶§
+    //parryActionì˜ íƒ€ê²Ÿì´ ì •í•´ì¡Œì„ ë•Œ
     public static event Action<GameObject> OnParryActionTargetSet;
 
 
 
 
-    //PlayerController°¡ ½ºÆùµÉ ¶§
+    //PlayerControllerê°€ ìŠ¤í°ë  ë•Œ
     public static void InvokePlayerControllerInstance(PlayerController player)
     {
         OnPlayerControllerInstance?.Invoke(player);
     }
-    //PlayerÀÇ Start()¿¡¼­ ÀÌº¥Æ® ¹ßÇà
+    //Playerì˜ Start()ì—ì„œ ì´ë²¤íŠ¸ ë°œí–‰
     public static void InvokePlayerSpawned_HPUIManager(int maxHP, int currentHP)
     {
         OnPlayerSpawned_HPUIManager?.Invoke(maxHP, currentHP);
     }
-    //PlayerHitBox¿¡¼­ ÀÌº¥Æ® ¹ßÇà
+    //PlayerHitBoxì—ì„œ ì´ë²¤íŠ¸ ë°œí–‰
     public static void InvokePlayerHitBoxHitted(Vector2 hitTargetPos, int damage)
     {
         OnPlayerHitBoxHitted_PlayerDamageHandler?.Invoke(hitTargetPos, damage);
     }
-    //PlayerDamageHandler¿¡¼­ ÀÌº¥Æ® ¹ßÇà
+    //PlayerDamageHandlerì—ì„œ ì´ë²¤íŠ¸ ë°œí–‰
     public static void InvokePlayerDamaged(int maxHp, int currentHp)
     {
         OnPlayerDamaged_HPUIManager?.Invoke(maxHp, currentHp);
     }
-    //Player¿¡¼­ ÇÇ°İ Àü¿ë ¹«Àû½Ã°£ Á¾·áµÇ¾úÀ» ¶§
+    //Playerì—ì„œ í”¼ê²© ì „ìš© ë¬´ì ì‹œê°„ ì¢…ë£Œë˜ì—ˆì„ ë•Œ
     public static void InvokePlayerKnockedBackInvincibleOver()
     {
         OnPlayerKnockedBackInvincibleOver?.Invoke();
     }
-    //PlayerParry°¡ ¼º°øÇßÀ» ¶§
+    //PlayerParryê°€ ì„±ê³µí–ˆì„ ë•Œ
     public static void InvokePlayerParrySuccess()
     {
         OnPlayerParrySuccess?.Invoke();
     }
-    //PlayerParry°¡ Åõ»çÃ¼ ÆĞ¸µ¿¡ ¼º°øÇßÀ» ¶§
+    //PlayerParryê°€ íˆ¬ì‚¬ì²´ íŒ¨ë§ì— ì„±ê³µí–ˆì„ ë•Œ
     public static void InvokeProjectileParried(ProjectileBase prefab, GameObject sender)
     {
         OnProjectileParried?.Invoke(prefab, sender);
     }
-    //Player°¡ »ç¸ÁÇßÀ» ¶§
+    //Playerê°€ ì‚¬ë§í–ˆì„ ë•Œ
     public static void InvokePlayerDead()
     {
         OnPlayerDead?.Invoke();
     }
-    //DoubleJump ±â¼ú ÇØ±İµÉ ¶§
+    //DoubleJump ê¸°ìˆ  í•´ê¸ˆë  ë•Œ
     public static void InvokeDoubleJumpUnlock()
     {
         OnDoubleJumpUnlock?.Invoke();
     }
-    //PlayerShieldSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+    //PlayerShieldSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
     public static void InvokeShieldSlotUpdated(ShieldDataSO[] slots)
     {
         OnShieldSlotUpdated?.Invoke(slots);
     }
-    //ShieldSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+    //ShieldSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
     public static void InvokeShieldSlotSelected(int index)
     {
         OnShieldSlotSelected?.Invoke(index);
     }
-    //currentShield°¡ º¯°æµÇ¾úÀ» ¶§
+    //currentShieldê°€ ë³€ê²½ë˜ì—ˆì„ ë•Œ
     public static void InvokeCurrentShieldUpdated(ShieldDataSO currentShield, int currentIndex)
     {
         OnCurrentShieldUpdated?.Invoke(currentShield, currentIndex);
     }
-    //Shield ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+    //Shield ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
     public static void InvokeRequestEquipShield(ShieldDataSO shieldData, int index)
     {
         OnRequestEquipShield?.Invoke(shieldData, index);
     }
 
-    //ParryModeSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+    //ParryModeSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
     public static void InvokeParryModeSlotUpdated(ParryModeDataSO[] slots)
     {
         OnParryModeSlotUpdated?.Invoke(slots);
     }
-    //ParryModeSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+    //ParryModeSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
     public static void InvokeParryModeSlotSelected(int index)
     {
         OnParryModeSlotSelected?.Invoke(index);
     }
-    //currentParryMode°¡ º¯°æµÇ¾úÀ» ¶§
+    //currentParryModeê°€ ë³€ê²½ë˜ì—ˆì„ ë•Œ
     public static void InvokeCurrentParryModeUpdated(ParryModeDataSO currentParryMode, int currentIndex)
     {
         OnCurrentParryModeUpdated?.Invoke(currentParryMode, currentIndex);
     }
-    //ParryMode ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+    //ParryMode ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
     public static void InvokeRequestEquipParryMode(ParryModeDataSO parryModeData, int index)
     {
         OnRequestEquipParryMode?.Invoke(parryModeData, index);
     }
     
 
-    //parryActionÀÇ ¹æÇâÀÌ Á¤ÇØÁ³À» ¶§
+    //parryActionì˜ ë°©í–¥ì´ ì •í•´ì¡Œì„ ë•Œ
     public static void InvokeParryActionDirectionSet(Vector2 dir)
     {
         OnParryActionDirectionSet?.Invoke(dir);
     }
-    //parryActionÀÇ Å¸°ÙÀÌ Á¤ÇØÁ³À» ¶§
+    //parryActionì˜ íƒ€ê²Ÿì´ ì •í•´ì¡Œì„ ë•Œ
     public static void InvokeParryActionTargetSet(GameObject gameObject)
     {
         OnParryActionTargetSet?.Invoke(gameObject);

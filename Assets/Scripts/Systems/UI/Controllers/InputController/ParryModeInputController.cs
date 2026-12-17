@@ -1,81 +1,81 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class ParryModeInputController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private ParryMode parryMode;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (parryMode == null) parryMode = transform.Find("UICanvas/ParryModePanel")?.GetComponent<ParryMode>();
 
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //ParryModeOpen ÀÌº¥Æ® ±¸µ¶
+        //ParryModeOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnParryModeOpen += ParryModeOpen;
-        //ParryModeClose ÀÌº¥Æ® ±¸µ¶
+        //ParryModeClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnParryModeClose += ParryModeClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnCancel += ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnSubmit += Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnInteract += E;
-        //Tab ÀÌº¥Æ® ±¸µ¶
+        //Tab ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnTab += Tab;
     }
     private void OnDisable()
     {
-        //ParryModeOpen ÀÌº¥Æ® ±¸µ¶
+        //ParryModeOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnParryModeOpen -= ParryModeOpen;
-        //ParryModeClose ÀÌº¥Æ® ±¸µ¶
+        //ParryModeClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnParryModeClose -= ParryModeClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnCancel -= ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnSubmit -= Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnInteract -= E;
-        //Tab ÀÌº¥Æ® ±¸µ¶
+        //Tab ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryMode.OnTab -= Tab;
     }
 
-    //ParryModeOpen ÀÌº¥Æ® ±¸µ¶
+    //ParryModeOpen ì´ë²¤íŠ¸ êµ¬ë…
     void ParryModeOpen(InputContext sourceInputContext)
     {
         parryMode.ParryModeOpen(sourceInputContext);
     }
-    //ParryModeClose ÀÌº¥Æ® ±¸µ¶
+    //ParryModeClose ì´ë²¤íŠ¸ êµ¬ë…
     void ParryModeClose(InputContext sourceInputContext)
     {
         parryMode.ParryModeClose(sourceInputContext);
     }
 
-    //Cancel ÀÌº¥Æ® ±¸µ¶
+    //Cancel ì´ë²¤íŠ¸ êµ¬ë…
     void ESC(bool esc)
     {
         if (esc)
             parryMode.ESC(esc);
     }
-    //Submit ÀÌº¥Æ® ±¸µ¶
+    //Submit ì´ë²¤íŠ¸ êµ¬ë…
     void Enter(bool enter)
     {
         if (enter)
             parryMode.Enter(enter);
     }
-    //Interact ÀÌº¥Æ® ±¸µ¶
+    //Interact ì´ë²¤íŠ¸ êµ¬ë…
     void E(bool e)
     {
         if (e)
             parryMode.E(e);
     }
-    //Tab ÀÌº¥Æ® ±¸µ¶
+    //Tab ì´ë²¤íŠ¸ êµ¬ë…
     void Tab(bool tab)
     {
         if (tab)

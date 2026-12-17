@@ -1,40 +1,40 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class FadeController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private Fade fade;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (fade == null) fade = transform.Find("UICanvas/FadePanel")?.GetComponent<Fade>();
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //FadeOpen ÀÌº¥Æ® ±¸µ¶
+        //FadeOpen ì´ë²¤íŠ¸ êµ¬ë…
         FadeEvents.OnFadeOpen += FadeOpen;
-        //FadeClose ÀÌº¥Æ® ±¸µ¶
+        //FadeClose ì´ë²¤íŠ¸ êµ¬ë…
         FadeEvents.OnFadeClose += FadeClose;
     }
     private void OnDisable()
     {
-        //FadeOpen ÀÌº¥Æ® ±¸µ¶
+        //FadeOpen ì´ë²¤íŠ¸ êµ¬ë…
         FadeEvents.OnFadeOpen -= FadeOpen;
-        //FadeClose ÀÌº¥Æ® ±¸µ¶
+        //FadeClose ì´ë²¤íŠ¸ êµ¬ë…
         FadeEvents.OnFadeClose -= FadeClose;
     }
 
-    //FadeOpen ÀÌº¥Æ® ±¸µ¶
+    //FadeOpen ì´ë²¤íŠ¸ êµ¬ë…
     void FadeOpen(float fadeTime, FadeDirection fadeDirection)
     {
         fade.FadeOpen(fadeTime, fadeDirection);
     }
-    //FadeClose ÀÌº¥Æ® ±¸µ¶
+    //FadeClose ì´ë²¤íŠ¸ êµ¬ë…
     void FadeClose()
     {
         fade.FadeClose();

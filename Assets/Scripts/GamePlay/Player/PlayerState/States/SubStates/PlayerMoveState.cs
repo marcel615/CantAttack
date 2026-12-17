@@ -1,19 +1,19 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using static UnityEngine.RuleTile.TilingRuleOutput;
 
 public class PlayerMoveState : PlayerState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     SpriteRenderer spriteRenderer;
     Animator animator;
 
-    //move °ü·Ã Controller º¯¼ö
+    //move ê´€ë ¨ Controller ë³€ìˆ˜
     float normalSpeed;
 
-    //move °ü·Ã º¯¼ö
+    //move ê´€ë ¨ ë³€ìˆ˜
 
     private void Awake()
     {
@@ -30,14 +30,14 @@ public class PlayerMoveState : PlayerState
     }
     public override void FixedUpdateState()
     {
-        rigid.velocity = new Vector2(FSM.playerController.H * normalSpeed, rigid.velocity.y);
+        rigid.linearVelocity = new Vector2(FSM.playerController.H * normalSpeed, rigid.linearVelocity.y);
 
         if (FSM.playerController.H != 0)
         {
-            //H¿¡ µû¶ó Ä³¸¯ÅÍ ÁÂ¿ì ¹İÀü
+            //Hì— ë”°ë¼ ìºë¦­í„° ì¢Œìš° ë°˜ì „
             //transform.localScale = new Vector3(FSM.playerController.H, 1, 1);
             SetLocalScale(FSM.playerController.H);
-            FSM.playerController.isHeadToRight = (FSM.playerController.H > 0) ? 1 : -1; //H°¡ ¾ç¼ö¸é 1 ÀúÀå, À½¼ö¸é -1 ÀúÀå
+            FSM.playerController.isHeadToRight = (FSM.playerController.H > 0) ? 1 : -1; //Hê°€ ì–‘ìˆ˜ë©´ 1 ì €ì¥, ìŒìˆ˜ë©´ -1 ì €ì¥
             animator.SetBool("isMoving", true);
         }
         else

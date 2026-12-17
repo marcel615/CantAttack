@@ -1,13 +1,13 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyFSM : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     public EnemyController enemyController;
 
-    //¿©·¯ »óÅÂµé
+    //ì—¬ëŸ¬ ìƒíƒœë“¤
     public EnemyState idleState;
     public EnemyState patrolState;
     public EnemyState chaseState;
@@ -15,7 +15,7 @@ public class EnemyFSM : MonoBehaviour
     public EnemyState stunState;
     public EnemyState deadState;
 
-    //»óÅÂ ÃßÀû º¯¼ö
+    //ìƒíƒœ ì¶”ì  ë³€ìˆ˜
     [HideInInspector] public EnemyState currentState;
 
 
@@ -33,32 +33,32 @@ public class EnemyFSM : MonoBehaviour
     }
     private void Start()
     {
-        //Ã¹ ¹øÂ° State·Î idleState ÁöÁ¤
+        //ì²« ë²ˆì§¸ Stateë¡œ idleState ì§€ì •
         ChangeState(idleState);
     }
     private void Update()
     {
-        //currentState°¡ Á¸ÀçÇÏ¸é UpdateState() °è¼Ó ½ÇÇà½ÃÅ°±â
+        //currentStateê°€ ì¡´ì¬í•˜ë©´ UpdateState() ê³„ì† ì‹¤í–‰ì‹œí‚¤ê¸°
         if(currentState != null)
         {
             currentState.UpdateState();
         }
     }
 
-    //State º¯È­°¡ µé¾î¿À¸é ¿©±â¼­ Ã³¸®
+    //State ë³€í™”ê°€ ë“¤ì–´ì˜¤ë©´ ì—¬ê¸°ì„œ ì²˜ë¦¬
     public void ChangeState(EnemyState newState)
     {
-        //ÀÌÀü StateÀÇ Exit() ¸Ş¼­µå ½ÇÇà½ÃÅ°°í 
+        //ì´ì „ Stateì˜ Exit() ë©”ì„œë“œ ì‹¤í–‰ì‹œí‚¤ê³ 
         if(currentState != null)
         {
             currentState.Exit();
         }
-        //»õ·Î µé¾î¿Â State¸¦ ÇöÀç State·Î ¼³Á¤ ÈÄ Enter() ¸Ş¼­µå ½ÇÇà½ÃÅ°±â
+        //ìƒˆë¡œ ë“¤ì–´ì˜¨ Stateë¥¼ í˜„ì¬ Stateë¡œ ì„¤ì • í›„ Enter() ë©”ì„œë“œ ì‹¤í–‰ì‹œí‚¤ê¸°
         currentState = newState;
         currentState.Enter();
     }
 
-    //»óÅÂ ÀüÈ¯ °¡´ÉÇÑ »óÅÂ¸é true, »óÅÂ ÀüÈ¯ ºÒ°¡´ÉÇÑ »óÅÂ¸é false ¹İÈ¯
+    //ìƒíƒœ ì „í™˜ ê°€ëŠ¥í•œ ìƒíƒœë©´ true, ìƒíƒœ ì „í™˜ ë¶ˆê°€ëŠ¥í•œ ìƒíƒœë©´ false ë°˜í™˜
     public bool CanChangeState(EnemyState newState)
     {
         if (currentState == deadState)
@@ -88,7 +88,7 @@ public class EnemyFSM : MonoBehaviour
         {
             return true;
         }
-        else //currentState°¡ nullÀÏ ¶§
+        else //currentStateê°€ nullì¼ ë•Œ
         {
             return true;
         }

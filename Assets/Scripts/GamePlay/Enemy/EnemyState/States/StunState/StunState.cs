@@ -1,19 +1,19 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class StunState : EnemyState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
 
-    //³» ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ë‚´ ìì‹ ì˜¤ë¸Œì íŠ¸
 
-    //°ø°İ °ü·Ã Controller º¯¼ö
+    //ê³µê²© ê´€ë ¨ Controller ë³€ìˆ˜
     float parryStunTime;
 
-    //°ø°İ °ü·Ã º¯¼ö
+    //ê³µê²© ê´€ë ¨ ë³€ìˆ˜
     Coroutine stunCoroutine;
 
     private void Awake()
@@ -23,12 +23,12 @@ public class StunState : EnemyState
     }
     public override void Enter()
     {
-        //Controller º¯¼ö ÃÊ±âÈ­
+        //Controller ë³€ìˆ˜ ì´ˆê¸°í™”
         parryStunTime = FSM.enemyController.parryStunTime;
 
-        //º¯¼ö ÃÊ±âÈ­
+        //ë³€ìˆ˜ ì´ˆê¸°í™”
 
-        //ParryStun ÄÚ·çÆ¾ ½ÇÇà
+        //ParryStun ì½”ë£¨í‹´ ì‹¤í–‰
         stunCoroutine = StartCoroutine(ParryStun());
     }
 
@@ -43,34 +43,34 @@ public class StunState : EnemyState
             StopCoroutine(stunCoroutine);
         }
 
-        //ÆĞ¸®·Î ÀÎÇÑ ½ºÅÏ ÇÃ·¡±× false·Î
+        //íŒ¨ë¦¬ë¡œ ì¸í•œ ìŠ¤í„´ í”Œë˜ê·¸ falseë¡œ
         FSM.enemyController.isParryStun = false;
-        //¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı Á¾·á
+        //ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ ì¢…ë£Œ
         animator.SetBool("isStun", false);
 
     }
     private IEnumerator ParryStun()
     {
-        //ÆĞ¸®·Î ÀÎÇÑ ½ºÅÏ ÇÃ·¡±× true·Î
+        //íŒ¨ë¦¬ë¡œ ì¸í•œ ìŠ¤í„´ í”Œë˜ê·¸ trueë¡œ
         FSM.enemyController.isParryStun = true;
 
-        //¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı
+        //ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ
         animator.SetBool("isStun", true);
 
-        //ÀÌµ¿ ¸ØÃßµµ·Ï
-        rigid.velocity = new Vector2(0, rigid.velocity.y);
+        //ì´ë™ ë©ˆì¶”ë„ë¡
+        rigid.linearVelocity = new Vector2(0, rigid.linearVelocity.y);
 
-        //½ºÅÏ ½Ã°£ ±â´Ù¸®°í
+        //ìŠ¤í„´ ì‹œê°„ ê¸°ë‹¤ë¦¬ê³ 
         yield return new WaitForSeconds(parryStunTime);
 
 
-        //ÆĞ¸®·Î ÀÎÇÑ ½ºÅÏ ÇÃ·¡±× false·Î
+        //íŒ¨ë¦¬ë¡œ ì¸í•œ ìŠ¤í„´ í”Œë˜ê·¸ falseë¡œ
         FSM.enemyController.isParryStun = false;
 
-        //¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı Á¾·á
+        //ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ ì¢…ë£Œ
         animator.SetBool("isStun", false);
 
-        //´ÙÀ½ »óÅÂ·Î ÀüÈ¯µÇµµ·Ï
+        //ë‹¤ìŒ ìƒíƒœë¡œ ì „í™˜ë˜ë„ë¡
         EnemyState nextState = FSM.DecideNextState();
         FSM.ChangeState(nextState);
     }

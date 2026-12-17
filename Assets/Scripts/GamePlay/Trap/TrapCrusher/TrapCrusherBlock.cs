@@ -1,51 +1,51 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TrapCrusherBlock : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private GameObject damageCollider;
     [SerializeField] private GameObject groundCollider;
     [SerializeField] private GameObject dropPosition;
 
-    //±âº» º¯¼ö
+    //ê¸°ë³¸ ë³€ìˆ˜
     public int damage = 1;
 
-    //¿òÁ÷ÀÌ´Â ·ÎÁ÷ °ü·Ã º¯¼ö
-    Vector3 originPos;          //¶³¾îÁö±â Àü ¿ø·¡ À§Ä¡
-    Vector2 dropPos;            //¶³¾îÁú °÷ À§Ä¡
-    Vector2 targetPos;          //°¢ »óÅÂ¿¡ ¸ÂÃß¾î ÁöÁ¤ÇÒ À§Ä¡
-    public float dropWaitTime = 1f;         //¸®¼Â ÈÄ ¶³¾îÁö±æ ±â´Ù¸®´Â ½Ã°£
-    public float dropSpeed = 15f;           //¶³¾îÁö´Â ½ºÇÇµå
-    public float resetWaitTime = 1f;        //¸®¼Â±îÁö ±â´Ù¸®´Â ½Ã°£
-    public float resetSpeed = 3f;           //´Ù½Ã ¿ø·¡ À§Ä¡·Î ¸®¼ÂÇÒ ¶§ÀÇ ½ºÇÇµå
-    float targetSpeed;          //°¢ »óÅÂ¿¡ ¸ÂÃß¾î ÁöÁ¤ÇÒ ½ºÇÇµå
+    //ì›€ì§ì´ëŠ” ë¡œì§ ê´€ë ¨ ë³€ìˆ˜
+    Vector3 originPos;          //ë–¨ì–´ì§€ê¸° ì „ ì›ë˜ ìœ„ì¹˜
+    Vector2 dropPos;            //ë–¨ì–´ì§ˆ ê³³ ìœ„ì¹˜
+    Vector2 targetPos;          //ê° ìƒíƒœì— ë§ì¶”ì–´ ì§€ì •í•  ìœ„ì¹˜
+    public float dropWaitTime = 1f;         //ë¦¬ì…‹ í›„ ë–¨ì–´ì§€ê¸¸ ê¸°ë‹¤ë¦¬ëŠ” ì‹œê°„
+    public float dropSpeed = 15f;           //ë–¨ì–´ì§€ëŠ” ìŠ¤í”¼ë“œ
+    public float resetWaitTime = 1f;        //ë¦¬ì…‹ê¹Œì§€ ê¸°ë‹¤ë¦¬ëŠ” ì‹œê°„
+    public float resetSpeed = 3f;           //ë‹¤ì‹œ ì›ë˜ ìœ„ì¹˜ë¡œ ë¦¬ì…‹í•  ë•Œì˜ ìŠ¤í”¼ë“œ
+    float targetSpeed;          //ê° ìƒíƒœì— ë§ì¶”ì–´ ì§€ì •í•  ìŠ¤í”¼ë“œ
 
-    //ÇÃ·¡±×
-    bool isResetAndWait;        //¸®¼ÂµÇ°í ¶³¾îÁö±â¸¦ ±â´Ù¸®´Â ½Ã°£ÀÎÁö ÇÃ·¡±×
-    bool isDropedAndWait;       //¶³¾îÁö°í ¸®¼ÂµÇ±â¸¦ ±â´Ù¸®´Â ½Ã°£ÀÎÁö ÇÃ·¡±×
-    bool isStartMove;           //´Ù ±â´Ù¸®°í ¿òÁ÷ÀÌ´Â ½Ã°£ÀÎÁö ÇÃ·¡±×
+    //í”Œë˜ê·¸
+    bool isResetAndWait;        //ë¦¬ì…‹ë˜ê³  ë–¨ì–´ì§€ê¸°ë¥¼ ê¸°ë‹¤ë¦¬ëŠ” ì‹œê°„ì¸ì§€ í”Œë˜ê·¸
+    bool isDropedAndWait;       //ë–¨ì–´ì§€ê³  ë¦¬ì…‹ë˜ê¸°ë¥¼ ê¸°ë‹¤ë¦¬ëŠ” ì‹œê°„ì¸ì§€ í”Œë˜ê·¸
+    bool isStartMove;           //ë‹¤ ê¸°ë‹¤ë¦¬ê³  ì›€ì§ì´ëŠ” ì‹œê°„ì¸ì§€ í”Œë˜ê·¸
 
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (damageCollider == null) damageCollider = transform.Find("DamageArea")?.gameObject;
         if (dropPosition == null) dropPosition = transform.Find("DropPosition")?.gameObject;
 
-        //°¢°¢ÀÇ Position ÃÊ±âÈ­
+        //ê°ê°ì˜ Position ì´ˆê¸°í™”
         originPos = transform.position;
         dropPos = dropPosition.transform.position;
     }
     private void FixedUpdate()
     {
-        //±â´Ù·È´Ù°¡ ¶³¾îÁö±â ½ÃÀÛ
+        //ê¸°ë‹¤ë ¸ë‹¤ê°€ ë–¨ì–´ì§€ê¸° ì‹œì‘
         if(!isResetAndWait && Vector3.Distance(transform.position, originPos) < 0.01f)
         {
             StartCoroutine(WaitAndDrop(dropWaitTime));
         }
-        //±â´Ù·È´Ù°¡ ¿ø·¡ À§Ä¡·Î ¸®¼Â
+        //ê¸°ë‹¤ë ¸ë‹¤ê°€ ì›ë˜ ìœ„ì¹˜ë¡œ ë¦¬ì…‹
         if(!isDropedAndWait && Vector3.Distance(transform.position, dropPos) < 0.01f)
         {
             StartCoroutine(WaitAndReset(resetWaitTime));
@@ -57,44 +57,44 @@ public class TrapCrusherBlock : MonoBehaviour
     }
     private IEnumerator WaitAndDrop(float waitTime)
     {
-        //ÇÃ·¡±× ¼¼ÆÃ
+        //í”Œë˜ê·¸ ì„¸íŒ…
         isResetAndWait = true;
         isDropedAndWait = false;
-        //¿òÁ÷ÀÌ±â ÇÃ·¡±× ¼¼ÆÃ
+        //ì›€ì§ì´ê¸° í”Œë˜ê·¸ ì„¸íŒ…
         isStartMove = false;
 
-        //µ¥¹ÌÁö Äİ¶óÀÌ´õ Àá½Ã ²ô°í
+        //ë°ë¯¸ì§€ ì½œë¼ì´ë” ì ì‹œ ë„ê³ 
         damageCollider.GetComponent<BoxCollider2D>().enabled = false;
 
-        //waitTime¸¸Å­ ±â´Ù·È´Ù°¡
+        //waitTimeë§Œí¼ ê¸°ë‹¤ë ¸ë‹¤ê°€
         yield return new WaitForSeconds(waitTime);
 
-        //µ¥¹ÌÁö Äİ¶óÀÌ´õ ´Ù½Ã Å°°í
+        //ë°ë¯¸ì§€ ì½œë¼ì´ë” ë‹¤ì‹œ í‚¤ê³ 
         damageCollider.GetComponent<BoxCollider2D>().enabled = true;
 
-        //¸ñÇ¥ÁöÁ¡, ½ºÇÇµå ¼³Á¤ ÈÄ ¿òÁ÷ÀÌ±â ÇÃ·¡±× ¼¼ÆÃ
+        //ëª©í‘œì§€ì , ìŠ¤í”¼ë“œ ì„¤ì • í›„ ì›€ì§ì´ê¸° í”Œë˜ê·¸ ì„¸íŒ…
         targetPos = dropPos;
         targetSpeed = dropSpeed;
         isStartMove = true;
     }
     private IEnumerator WaitAndReset(float waitTime)
     {
-        //SFX Àç»ı
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.Trap_Crusher_Drop, transform);
 
-        //ÇÃ·¡±× ¼¼ÆÃ
+        //í”Œë˜ê·¸ ì„¸íŒ…
         isDropedAndWait = true;
         isResetAndWait = false;
-        //¿òÁ÷ÀÌ±â ÇÃ·¡±× ¼¼ÆÃ
+        //ì›€ì§ì´ê¸° í”Œë˜ê·¸ ì„¸íŒ…
         isStartMove = false;
 
-        //µ¥¹ÌÁö Äİ¶óÀÌ´õ Àá½Ã ²ô°í
+        //ë°ë¯¸ì§€ ì½œë¼ì´ë” ì ì‹œ ë„ê³ 
         damageCollider.GetComponent<BoxCollider2D>().enabled = false;
 
-        //waitTime¸¸Å­ ±â´Ù·È´Ù°¡
+        //waitTimeë§Œí¼ ê¸°ë‹¤ë ¸ë‹¤ê°€
         yield return new WaitForSeconds(waitTime);
 
-        //¸ñÇ¥ÁöÁ¡, ½ºÇÇµå ¼³Á¤ ÈÄ ¿òÁ÷ÀÌ±â ÇÃ·¡±× ¼¼ÆÃ
+        //ëª©í‘œì§€ì , ìŠ¤í”¼ë“œ ì„¤ì • í›„ ì›€ì§ì´ê¸° í”Œë˜ê·¸ ì„¸íŒ…
         targetPos = originPos;
         targetSpeed = resetSpeed;
         isStartMove = true;

@@ -1,62 +1,62 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class DialogueInputController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private Dialogue dialogue;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (dialogue == null) dialogue = transform.Find("UICanvas/DialoguePanel")?.GetComponent<Dialogue>();
 
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //DialogueOpen ÀÌº¥Æ® ±¸µ¶
+        //DialogueOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Dialogue.OnDialogueOpen += DialogueOpen;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Dialogue.OnCancel += ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Dialogue.OnSubmit += Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Dialogue.OnInteract += E;
     }
     private void OnDisable()
     {
-        //DialogueOpen ÀÌº¥Æ® ±¸µ¶
+        //DialogueOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Dialogue.OnDialogueOpen -= DialogueOpen;
-        //ÀÌµ¿ ÀÌº¥Æ® ±¸µ¶
+        //ì´ë™ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Dialogue.OnCancel -= ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Dialogue.OnSubmit -= Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Dialogue.OnInteract -= E;
     }
 
-    //DialogueOpen ÀÌº¥Æ® ±¸µ¶
+    //DialogueOpen ì´ë²¤íŠ¸ êµ¬ë…
     void DialogueOpen(InputContext sourceInputContext, List<string> messages)
     {
         dialogue.DialogueOpen(sourceInputContext, messages);
     }
 
-    //Cancel ÀÌº¥Æ® ±¸µ¶
+    //Cancel ì´ë²¤íŠ¸ êµ¬ë…
     void ESC(bool esc)
     {
         if (esc)
             dialogue.ESC(esc);
     }
-    //Submit ÀÌº¥Æ® ±¸µ¶
+    //Submit ì´ë²¤íŠ¸ êµ¬ë…
     void Enter(bool enter)
     {
         if (enter)
             dialogue.Enter(enter);
     }
-    //Interact ÀÌº¥Æ® ±¸µ¶
+    //Interact ì´ë²¤íŠ¸ êµ¬ë…
     void E(bool e)
     {
         if (e)

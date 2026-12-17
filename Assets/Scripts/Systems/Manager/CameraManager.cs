@@ -1,4 +1,4 @@
-using Unity.Cinemachine;
+ï»¿using Unity.Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,90 +7,90 @@ using UnityEngine.Tilemaps;
 
 public class CameraManager : MonoBehaviour
 {
-    //¿ÀºêÁ§Æ® Áßº¹Ã¼Å©¸¦ À§ÇÑ ÀÎ½ºÅÏ½º »ı¼º
+    //ì˜¤ë¸Œì íŠ¸ ì¤‘ë³µì²´í¬ë¥¼ ìœ„í•œ ì¸ìŠ¤í„´ìŠ¤ ìƒì„±
     public static CameraManager Instance;
 
-    //Don't Destroy ¿ÀºêÁ§Æ®
+    //Don't Destroy ì˜¤ë¸Œì íŠ¸
     PlayerController playerController;
     MapManager mapManager;
 
-    //ÃßÀûÇÒ ¾¾³×Ä«¸Ş¶ó
+    //ì¶”ì í•  ì”¨ë„¤ì¹´ë©”ë¼
     CinemachineVirtualCameraBase cineCamera;
 
 
     private void Awake()
     {
-        // ±âÁ¸ ÀÎ½ºÅÏ½º°¡ Á¸ÀçÇÒ ¶§ && Áö±İ »õ·Î¿î ÀÎ½ºÅÏ½º°¡ »ı¼ºµÇ·Á°í ÇÒ ¶§
+        // ê¸°ì¡´ ì¸ìŠ¤í„´ìŠ¤ê°€ ì¡´ì¬í•  ë•Œ && ì§€ê¸ˆ ìƒˆë¡œìš´ ì¸ìŠ¤í„´ìŠ¤ê°€ ìƒì„±ë˜ë ¤ê³  í•  ë•Œ
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);    //Áßº¹µÇÁö ¾Êµµ·Ï Áö±İ »õ·Ó°Ô »ı¼ºµÇ´Â ³ğÀº ÆÄ±«½ÃÅ²´Ù
+            Destroy(gameObject);    //ì¤‘ë³µë˜ì§€ ì•Šë„ë¡ ì§€ê¸ˆ ìƒˆë¡­ê²Œ ìƒì„±ë˜ëŠ” ë†ˆì€ íŒŒê´´ì‹œí‚¨ë‹¤
             return;
         }
-        // ÀÎ½ºÅÏ½º Ã³À½ ÇÒ´ç
+        // ì¸ìŠ¤í„´ìŠ¤ ì²˜ìŒ í• ë‹¹
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
     }
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //PlayerController°¡ ½ºÆùµÉ ¶§
+        //PlayerControllerê°€ ìŠ¤í°ë  ë•Œ
         PlayerEvents.OnPlayerControllerInstance += GetPlayerControllerInstance;
-        //MapManager°¡ ½ºÆùµÉ ¶§
+        //MapManagerê°€ ìŠ¤í°ë  ë•Œ
         MapEvents.OnMapManagerInstance += GetMapManagerInstance;
-        //LocalMapManager°¡ ½ºÆùµÉ ¶§
+        //LocalMapManagerê°€ ìŠ¤í°ë  ë•Œ
         MapEvents.OnLocalMapManagerInit += GetLocalMapManagerCamera;
 
-        //Camera Follow ¸®¼ÂÇÒ ¶§
+        //Camera Follow ë¦¬ì…‹í•  ë•Œ
         CameraEvents.OnCameraFollowReset += ResetCameraFollow;
-        //Camera Follow º¯°æÇÒ ¶§
+        //Camera Follow ë³€ê²½í•  ë•Œ
         CameraEvents.OnCameraFollowChange += ChangeCameraFollow;
-        //Camera Follow ÇÃ·¹ÀÌ¾î·Î º¯°æÇÒ ¶§
+        //Camera Follow í”Œë ˆì´ì–´ë¡œ ë³€ê²½í•  ë•Œ
         CameraEvents.OnCameraFollowPlayer += PlayerCameraFollow;
-        //CineCamera ±³Ã¼ÇÒ ¶§
+        //CineCamera êµì²´í•  ë•Œ
         CameraEvents.OnSwitchCamera += SwitchCamera;
 
-        //¾À ·ÎµåµÉ ¶§
+        //ì”¬ ë¡œë“œë  ë•Œ
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
     private void OnDisable()
     {
-        //PlayerController°¡ ½ºÆùµÉ ¶§
+        //PlayerControllerê°€ ìŠ¤í°ë  ë•Œ
         PlayerEvents.OnPlayerControllerInstance -= GetPlayerControllerInstance;
-        //MapManager°¡ ½ºÆùµÉ ¶§
+        //MapManagerê°€ ìŠ¤í°ë  ë•Œ
         MapEvents.OnMapManagerInstance -= GetMapManagerInstance;
-        //LocalMapManager°¡ ½ºÆùµÉ ¶§
+        //LocalMapManagerê°€ ìŠ¤í°ë  ë•Œ
         MapEvents.OnLocalMapManagerInit -= GetLocalMapManagerCamera;
 
-        //Camera Follow ¸®¼ÂÇÒ ¶§
+        //Camera Follow ë¦¬ì…‹í•  ë•Œ
         CameraEvents.OnCameraFollowReset -= ResetCameraFollow;
-        //Camera Follow º¯°æÇÒ ¶§
+        //Camera Follow ë³€ê²½í•  ë•Œ
         CameraEvents.OnCameraFollowChange -= ChangeCameraFollow;
-        //Camera Follow ÇÃ·¹ÀÌ¾î·Î º¯°æÇÒ ¶§
+        //Camera Follow í”Œë ˆì´ì–´ë¡œ ë³€ê²½í•  ë•Œ
         CameraEvents.OnCameraFollowPlayer -= PlayerCameraFollow;
-        //CineCamera ±³Ã¼ÇÒ ¶§
+        //CineCamera êµì²´í•  ë•Œ
         CameraEvents.OnSwitchCamera -= SwitchCamera;
 
-        //¾À ·ÎµåµÉ ¶§
+        //ì”¬ ë¡œë“œë  ë•Œ
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
-    //PlayerController°¡ ½ºÆùµÉ ¶§
+    //PlayerControllerê°€ ìŠ¤í°ë  ë•Œ
     void GetPlayerControllerInstance(PlayerController p)
     {
         playerController = p;
     }
-    //MapManager°¡ ½ºÆùµÉ ¶§
+    //MapManagerê°€ ìŠ¤í°ë  ë•Œ
     void GetMapManagerInstance(MapManager m)
     {
         mapManager = m;
     }
-    //LocalMapManager°¡ ½ºÆùµÉ ¶§
+    //LocalMapManagerê°€ ìŠ¤í°ë  ë•Œ
     void GetLocalMapManagerCamera(LocalMapManager local)
     {
         cineCamera = local.CineCamera;
     }
 
-    //Camera Follow ¸®¼ÂÇÒ ¶§
+    //Camera Follow ë¦¬ì…‹í•  ë•Œ
     void ResetCameraFollow()
     {
         if (cineCamera != null)
@@ -98,7 +98,7 @@ public class CameraManager : MonoBehaviour
             cineCamera.Follow = null;
         }
     }
-    //Camera Follow º¯°æÇÒ ¶§
+    //Camera Follow ë³€ê²½í•  ë•Œ
     void ChangeCameraFollow(Transform changeTransform)
     {
         if (cineCamera != null)
@@ -106,7 +106,7 @@ public class CameraManager : MonoBehaviour
             cineCamera.Follow = changeTransform;
         }
     }
-    //Camera Follow ÇÃ·¹ÀÌ¾î·Î º¯°æÇÒ ¶§
+    //Camera Follow í”Œë ˆì´ì–´ë¡œ ë³€ê²½í•  ë•Œ
     void PlayerCameraFollow()
     {
         if (cineCamera != null)
@@ -114,7 +114,7 @@ public class CameraManager : MonoBehaviour
             cineCamera.Follow = playerController.cameraFollowTransform;
         }
     }
-    //¾À ·ÎµåµÉ ¶§
+    //ì”¬ ë¡œë“œë  ë•Œ
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if(cineCamera != null && scene.name != "LoadingScene")

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,49 +11,45 @@ public class PlayerEventHandler : MonoBehaviour
         playerController = GetComponent<PlayerController>();
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //PlayerHitBox¿¡¼­ HitµÇ¾úÀ» ¶§
+        //PlayerHitBoxì—ì„œ Hitë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnPlayerHitBoxHitted_PlayerDamageHandler += playerController.OnDamaged;
-        //Player°¡ »ç¸ÁÇßÀ» ¶§
+        //Playerê°€ ì‚¬ë§í–ˆì„ ë•Œ
         PlayerEvents.OnPlayerDead += playerController.OnPlayerDead;
 
-        //¼¼ÀÌºê½½·Ô¿¡¼­ °ÔÀÓ¾ÀÀ¸·Î ·Îµå°¡ ¿Ï·áµÇ¾úÀ» ¶§
+        //ì„¸ì´ë¸ŒìŠ¬ë¡¯ì—ì„œ ê²Œì„ì”¬ìœ¼ë¡œ ë¡œë“œê°€ ì™„ë£Œë˜ì—ˆì„ ë•Œ
         MapEvents.OnSavedSceneLoaded += playerController.OnSavedSceneLoaded;
-        //ÇÃ·¹ÀÌ¾î°¡ ¸®½ºÆùÇØ¼­ °ÔÀÓ¾ÀÀ¸·Î ·Îµå°¡ ¿Ï·áµÇ¾úÀ» ¶§
+        //í”Œë ˆì´ì–´ê°€ ë¦¬ìŠ¤í°í•´ì„œ ê²Œì„ì”¬ìœ¼ë¡œ ë¡œë“œê°€ ì™„ë£Œë˜ì—ˆì„ ë•Œ
         MapEvents.OnRespawnSceneLoaded += playerController.OnRespawnSceneLoaded;
 
-        //Portal ÁøÀÔ ½Ã ÀÌº¥Æ® 
-        PortalEvents.OnPortalEnter += playerController.OnPortalEnter;
 
-        //SavePoint¿¡¼­ ÀúÀåÇÏ±â Á÷Àü¿¡ º¸³»´Â ÀÌº¥Æ®
+        //SavePointì—ì„œ ì €ì¥í•˜ê¸° ì§ì „ì— ë³´ë‚´ëŠ” ì´ë²¤íŠ¸
         SystemEvents.OnSavePointNotice += playerController.SavePlayerPos;
 
-        //DoubleJump ±â¼ú ÇØ±İµÉ ¶§
+        //DoubleJump ê¸°ìˆ  í•´ê¸ˆë  ë•Œ
         PlayerEvents.OnDoubleJumpUnlock += playerController.UnlockDoubleJump;
 
 
     }
     private void OnDisable()
     {
-        //PlayerHitBox¿¡¼­ HitµÇ¾úÀ» ¶§
+        //PlayerHitBoxì—ì„œ Hitë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnPlayerHitBoxHitted_PlayerDamageHandler -= playerController.OnDamaged;
-        //Player°¡ »ç¸ÁÇßÀ» ¶§
+        //Playerê°€ ì‚¬ë§í–ˆì„ ë•Œ
         PlayerEvents.OnPlayerDead -= playerController.OnPlayerDead;
 
-        //¼¼ÀÌºê½½·Ô¿¡¼­ °ÔÀÓ¾ÀÀ¸·Î ·Îµå°¡ ¿Ï·áµÇ¾úÀ» ¶§
+        //ì„¸ì´ë¸ŒìŠ¬ë¡¯ì—ì„œ ê²Œì„ì”¬ìœ¼ë¡œ ë¡œë“œê°€ ì™„ë£Œë˜ì—ˆì„ ë•Œ
         MapEvents.OnSavedSceneLoaded -= playerController.OnSavedSceneLoaded;
-        //ÇÃ·¹ÀÌ¾î°¡ ¸®½ºÆùÇØ¼­ °ÔÀÓ¾ÀÀ¸·Î ·Îµå°¡ ¿Ï·áµÇ¾úÀ» ¶§
+        //í”Œë ˆì´ì–´ê°€ ë¦¬ìŠ¤í°í•´ì„œ ê²Œì„ì”¬ìœ¼ë¡œ ë¡œë“œê°€ ì™„ë£Œë˜ì—ˆì„ ë•Œ
         MapEvents.OnRespawnSceneLoaded -= playerController.OnRespawnSceneLoaded;
 
-        //Portal ÁøÀÔ ½Ã ÀÌº¥Æ® 
-        PortalEvents.OnPortalEnter -= playerController.OnPortalEnter;
 
-        //SavePoint¿¡¼­ ÀúÀåÇÏ±â Á÷Àü¿¡ º¸³»´Â ÀÌº¥Æ®
+        //SavePointì—ì„œ ì €ì¥í•˜ê¸° ì§ì „ì— ë³´ë‚´ëŠ” ì´ë²¤íŠ¸
         SystemEvents.OnSavePointNotice -= playerController.SavePlayerPos;
 
-        //DoubleJump ±â¼ú ÇØ±İµÉ ¶§
+        //DoubleJump ê¸°ìˆ  í•´ê¸ˆë  ë•Œ
         PlayerEvents.OnDoubleJumpUnlock -= playerController.UnlockDoubleJump;
 
     }

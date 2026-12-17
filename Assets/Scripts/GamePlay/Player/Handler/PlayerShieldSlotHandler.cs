@@ -1,38 +1,38 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerShieldSlotHandler : MonoBehaviour
 {
-    //¹æÆĞ ½½·Ô ¹è¿­
+    //ë°©íŒ¨ ìŠ¬ë¡¯ ë°°ì—´
     ShieldDataSO[] currentShieldSlots = new ShieldDataSO[4];
 
-    //ÇöÀç ¼±ÅÃµÈ ½½·Ô ÃßÀû º¯¼ö
+    //í˜„ì¬ ì„ íƒëœ ìŠ¬ë¡¯ ì¶”ì  ë³€ìˆ˜
     public int currentIndex;
     ShieldDataSO currentShieldDataSO;
 
-    //¼¼ÀÌºê·Îµå ½Ã ÀÌ¿ëÇÒ ¹æÆĞ Type ¹è¿­
+    //ì„¸ì´ë¸Œë¡œë“œ ì‹œ ì´ìš©í•  ë°©íŒ¨ Type ë°°ì—´
     public ShieldType[] currentShieldSlotsType = new ShieldType[4];
 
     private void OnEnable()
     {
-        //¼¼ÀÌºêµ¥ÀÌÅÍ ·Îµå°¡ ¿Ï·áµÇ´Â ÀÌº¥Æ® ±¸µ¶
+        //ì„¸ì´ë¸Œë°ì´í„° ë¡œë“œê°€ ì™„ë£Œë˜ëŠ” ì´ë²¤íŠ¸ êµ¬ë…
         SystemEvents.OnDataLoadFinished += AssignShieldToSlot;
-        //ShieldSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+        //ShieldSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
         PlayerEvents.OnShieldSlotSelected += ShieldSlotSelected;
 
-        //Shield ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+        //Shield ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
         PlayerEvents.OnRequestEquipShield += OnRequestEquipShield;
 }
     private void OnDisable()
     {
-        //¼¼ÀÌºêµ¥ÀÌÅÍ ·Îµå°¡ ¿Ï·áµÇ´Â ÀÌº¥Æ® ±¸µ¶
+        //ì„¸ì´ë¸Œë°ì´í„° ë¡œë“œê°€ ì™„ë£Œë˜ëŠ” ì´ë²¤íŠ¸ êµ¬ë…
         SystemEvents.OnDataLoadFinished -= AssignShieldToSlot;
-        //ShieldSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+        //ShieldSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
         PlayerEvents.OnShieldSlotSelected -= ShieldSlotSelected;
 
-        //Shield ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+        //Shield ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
         PlayerEvents.OnRequestEquipShield -= OnRequestEquipShield;
     }
 
@@ -57,7 +57,7 @@ public class PlayerShieldSlotHandler : MonoBehaviour
         }
     }
 
-    //Shield ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+    //Shield ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
     void OnRequestEquipShield(ShieldDataSO shieldData, int index)
     {
         currentShieldSlotsType[index] = shieldData.shieldType;
@@ -70,7 +70,7 @@ public class PlayerShieldSlotHandler : MonoBehaviour
         PlayerEvents.InvokeShieldSlotUpdated(currentShieldSlots);
     }
 
-    //ÇöÀç ¹æÆĞ ½½·Ô ³»º¸³»±â
+    //í˜„ì¬ ë°©íŒ¨ ìŠ¬ë¡¯ ë‚´ë³´ë‚´ê¸°
     public ShieldDataSO[] GetShieldSlots()
     {
         return currentShieldSlots;

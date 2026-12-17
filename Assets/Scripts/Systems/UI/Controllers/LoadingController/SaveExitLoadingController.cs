@@ -1,40 +1,40 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SaveExitLoadingController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private SaveExitLoading saveExitLoading;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (saveExitLoading == null) saveExitLoading = transform.Find("LoadingPanel/SaveExitLoadingPanel")?.GetComponent<SaveExitLoading>();
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //SaveExitLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //SaveExitLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnSaveExitLoadingOpen += SaveExitLoadingOpen;
-        //SaveExitLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //SaveExitLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnSaveExitLoadingClose += SaveExitLoadingClose;
     }
     private void OnDisable()
     {
-        //SaveExitLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //SaveExitLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnSaveExitLoadingOpen -= SaveExitLoadingOpen;
-        //SaveExitLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //SaveExitLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnSaveExitLoadingClose -= SaveExitLoadingClose;
     }
 
-    //LoadingSceneÀÇ SaveSlotLoadingOpen ÀÌº¥Æ® ±¸µ¶
+    //LoadingSceneì˜ SaveSlotLoadingOpen ì´ë²¤íŠ¸ êµ¬ë…
     void SaveExitLoadingOpen(float fadeTime, string targetScene)
     {
         saveExitLoading.SaveExitLoadingOpen(fadeTime, targetScene);
     }
-    //LoadingSceneÀÇ SaveSlotLoadingClose ÀÌº¥Æ® ±¸µ¶
+    //LoadingSceneì˜ SaveSlotLoadingClose ì´ë²¤íŠ¸ êµ¬ë…
     void SaveExitLoadingClose()
     {
         saveExitLoading.SaveExitLoadingClose();

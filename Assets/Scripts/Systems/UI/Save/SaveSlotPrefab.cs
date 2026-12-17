@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using TMPro;
@@ -7,14 +7,14 @@ using UnityEngine.UI;
 
 public class SaveSlotPrefab : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     [SerializeField] private Button slotButton;
 
-    //³» ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ë‚´ ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private GameObject SaveFileName;
     [SerializeField] private GameObject isSaved;
 
-    //½½·Ôº° Á¤º¸
+    //ìŠ¬ë¡¯ë³„ ì •ë³´
     private int slotIndex;
     private string saveFilePath;
 

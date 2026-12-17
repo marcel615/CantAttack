@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,10 +6,10 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
-    //¿ÀºêÁ§Æ® Áßº¹Ã¼Å©¸¦ À§ÇÑ ÀÎ½ºÅÏ½º »ı¼º
+    //ì˜¤ë¸Œì íŠ¸ ì¤‘ë³µì²´í¬ë¥¼ ìœ„í•œ ì¸ìŠ¤í„´ìŠ¤ ìƒì„±
     public static UIManager Instance;
 
-    //ÀÚ½Ä ¿ÀºêÁ§Æ® (UI ¿ÀºêÁ§Æ®)
+    //ìì‹ ì˜¤ë¸Œì íŠ¸ (UI ì˜¤ë¸Œì íŠ¸)
     //Canvas
     [SerializeField] private GameObject UICanvas;
     //PlayerHUDPanel
@@ -46,17 +46,17 @@ public class UIManager : MonoBehaviour
 
     private void Awake()
     {
-        // ±âÁ¸ ÀÎ½ºÅÏ½º°¡ Á¸ÀçÇÒ ¶§ && Áö±İ »õ·Î¿î ÀÎ½ºÅÏ½º°¡ »ı¼ºµÇ·Á°í ÇÒ ¶§
+        // ê¸°ì¡´ ì¸ìŠ¤í„´ìŠ¤ê°€ ì¡´ì¬í•  ë•Œ && ì§€ê¸ˆ ìƒˆë¡œìš´ ì¸ìŠ¤í„´ìŠ¤ê°€ ìƒì„±ë˜ë ¤ê³  í•  ë•Œ
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);    //Áßº¹µÇÁö ¾Êµµ·Ï Áö±İ »õ·Ó°Ô »ı¼ºµÇ´Â ³ğÀº ÆÄ±«½ÃÅ²´Ù
+            Destroy(gameObject);    //ì¤‘ë³µë˜ì§€ ì•Šë„ë¡ ì§€ê¸ˆ ìƒˆë¡­ê²Œ ìƒì„±ë˜ëŠ” ë†ˆì€ íŒŒê´´ì‹œí‚¨ë‹¤
             return;
         }
-        // ÀÎ½ºÅÏ½º Ã³À½ ÇÒ´ç
+        // ì¸ìŠ¤í„´ìŠ¤ ì²˜ìŒ í• ë‹¹
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (UICanvas == null) UICanvas = transform.Find("UICanvas")?.gameObject;
 
         if (PlayerHUDPanel == null) PlayerHUDPanel = transform.Find("UICanvas/PlayerHUDPanel")?.gameObject;
@@ -74,7 +74,7 @@ public class UIManager : MonoBehaviour
         if (ShieldInventoryPanel == null) ShieldInventoryPanel = transform.Find("UICanvas/InventoryPanel/ShieldInventoryPanel")?.gameObject;
         if (ParryModeInventoryPanel == null) ParryModeInventoryPanel = transform.Find("UICanvas/InventoryPanel/ParryModeInventoryPanel")?.gameObject;
 
-        //°ËÀº È­¸éºÎÅÍ ½ÃÀÛµÇµµ·Ï
+        //ê²€ì€ í™”ë©´ë¶€í„° ì‹œì‘ë˜ë„ë¡
         //MainMenuPanel.SetActive(true);
         //FadePanel.SetActive(true);
     }
@@ -88,7 +88,7 @@ public class UIManager : MonoBehaviour
         ShieldInventoryPanel.GetComponent<ShieldInventory>().Init();
         ParryModeInventoryPanel.GetComponent<ParryModeInventory>().Init();
 
-        //°ËÀº È­¸éºÎÅÍ ½ÃÀÛµÇµµ·Ï
+        //ê²€ì€ í™”ë©´ë¶€í„° ì‹œì‘ë˜ë„ë¡
         MainMenuPanel.SetActive(true);
         FadePanel.SetActive(true);
     }

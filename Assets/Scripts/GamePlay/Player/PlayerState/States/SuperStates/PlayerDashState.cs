@@ -1,20 +1,20 @@
-using System;
+Ôªøusing System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerDashState : PlayerState
 {
-    //≥ª ƒƒ∆˜≥Õ∆Æ
+    //ÎÇ¥ Ïª¥Ìè¨ÎÑåÌä∏
     Rigidbody2D rigid;
     Animator animator;
 
-    //Dash ∞¸∑√ Controller ∫Øºˆ
+    //Dash Í¥ÄÎ†® Controller Î≥ÄÏàò
     float dashCoolTime;
     float dashSpeed;
     float dashTime;
 
-    //Dash ∞¸∑√ ∫Øºˆ
+    //Dash Í¥ÄÎ†® Î≥ÄÏàò
     float dashTimer;
     float prevGravity;
     bool isCanChange;
@@ -43,7 +43,7 @@ public class PlayerDashState : PlayerState
         {
             if (dashTimer > 0)
             {
-                rigid.velocity = new Vector2(FSM.playerController.isHeadToRight * dashSpeed, 0);
+                rigid.linearVelocity = new Vector2(FSM.playerController.isHeadToRight * dashSpeed, 0);
                 dashTimer -= Time.fixedDeltaTime;
             }
             else
@@ -78,7 +78,7 @@ public class PlayerDashState : PlayerState
     }
     void StartDash()
     {
-        //SFX ¿Áª˝
+        //SFX Ïû¨ÏÉù
         AudioEvents.InvokeSFXRequest(SFXType.Player_Dash, transform);
 
         FSM.playerController.dashCoolTimer = dashCoolTime;
@@ -93,7 +93,7 @@ public class PlayerDashState : PlayerState
 
         prevGravity = rigid.gravityScale;
         rigid.gravityScale = 0;
-        rigid.velocity = new Vector2(FSM.playerController.isHeadToRight * dashSpeed, 0);
+        rigid.linearVelocity = new Vector2(FSM.playerController.isHeadToRight * dashSpeed, 0);
         animator.SetTrigger("isDash");
     }
     

@@ -1,15 +1,15 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerHUDInputEvents
 {
-    //PlayerHUD UI¸¦ º¸ÀÌ°Ô ÇÒÁö Á¶ÀıÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //PlayerHUD UIë¥¼ ë³´ì´ê²Œ í• ì§€ ì¡°ì ˆí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public event Action<bool> OnPlayerHUDVisible;
 
 
-    //PlayerHUD UI¸¦ º¸ÀÌ°Ô ÇÒÁö Á¶ÀıÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //PlayerHUD UIë¥¼ ë³´ì´ê²Œ í• ì§€ ì¡°ì ˆí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public void InvokePlayerHUDVisible(bool visible)
     {
         OnPlayerHUDVisible?.Invoke(visible);

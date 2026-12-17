@@ -1,25 +1,25 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public enum InputContext
 {
-    Boot,         // ºÎÆÃ Áß
-    Player,       // ÇÃ·¹ÀÌ¾î
-    ParryMode,    // ÆĞ¸® ¸ğµå º¯°æ UI
-    SystemMenu,   // ½Ã½ºÅÛ ¸Ş´º UI
-    Setting,      // ¼¼ÆÃ UI
-    MainMenu,     // ¸ŞÀÎ ¸Ş´º UI
-    SaveSlot,     // ¼¼ÀÌºê ½½·Ô ¸®½ºÆ® UI
-    Tutorial,     // Æ©Åä¸®¾ó UI
-    Dialogue,     // ¸Ş½ÃÁö(Dialogue) UI
-    Whatever,     // Context¿¡ ¿µÇâÀ» ÁÖÁö ¾Ê´Â UI (Tutorial UI µî)
-    SceneChange,  // ¾À °£¿¡ ÀÌµ¿ÇÒ ¶§
+    Boot,         // ë¶€íŒ… ì¤‘
+    Player,       // í”Œë ˆì´ì–´
+    ParryMode,    // íŒ¨ë¦¬ ëª¨ë“œ ë³€ê²½ UI
+    SystemMenu,   // ì‹œìŠ¤í…œ ë©”ë‰´ UI
+    Setting,      // ì„¸íŒ… UI
+    MainMenu,     // ë©”ì¸ ë©”ë‰´ UI
+    SaveSlot,     // ì„¸ì´ë¸Œ ìŠ¬ë¡¯ ë¦¬ìŠ¤íŠ¸ UI
+    Tutorial,     // íŠœí† ë¦¬ì–¼ UI
+    Dialogue,     // ë©”ì‹œì§€(Dialogue) UI
+    Whatever,     // Contextì— ì˜í–¥ì„ ì£¼ì§€ ì•ŠëŠ” UI (Tutorial UI ë“±)
+    SceneChange,  // ì”¬ ê°„ì— ì´ë™í•  ë•Œ
     Fade,         // Fade In & Out UI
-    PlayerDead,   // ÇÃ·¹ÀÌ¾î°¡ »ç¸ÁÇÒ ¶§
-    Sequence,     // ¿¬ÃâÀÌ ½ÃÀÛµÉ ¶§
-    SavePointMenu, // ¼¼ÀÌºêÆ÷ÀÎÆ®¿¡¼­ ¸Ş´º¸¦ ¿­ ¶§
-    ShieldInventory, // ¹æÆĞ ÀÎº¥Åä¸® UI
-    ParryModeInventory, // ÆĞ¸® ¸ğµå ÀÎº¥Åä¸® UI
+    PlayerDead,   // í”Œë ˆì´ì–´ê°€ ì‚¬ë§í•  ë•Œ
+    Sequence,     // ì—°ì¶œì´ ì‹œì‘ë  ë•Œ
+    SavePointMenu, // ì„¸ì´ë¸Œí¬ì¸íŠ¸ì—ì„œ ë©”ë‰´ë¥¼ ì—´ ë•Œ
+    ShieldInventory, // ë°©íŒ¨ ì¸ë²¤í† ë¦¬ UI
+    ParryModeInventory, // íŒ¨ë¦¬ ëª¨ë“œ ì¸ë²¤í† ë¦¬ UI
     //DialogueUI
 }

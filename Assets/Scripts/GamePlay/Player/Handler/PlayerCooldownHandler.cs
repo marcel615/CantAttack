@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,9 +12,9 @@ public class PlayerCooldownHandler : MonoBehaviour
 
     private void Update()
     {
-        //Å¸ÀÌ¸Ó °ü·Ã
+        //íƒ€ì´ë¨¸ ê´€ë ¨
 
-        //¹«Àû½Ã°£ Å¸ÀÌ¸Ó
+        //ë¬´ì ì‹œê°„ íƒ€ì´ë¨¸
         if (playerController.isInvincible)
         {
             if (playerController.InvincibleTimer > 0)
@@ -27,7 +27,7 @@ public class PlayerCooldownHandler : MonoBehaviour
                 playerController.isInvincible = false;
             }
         }
-        //È¸ÇÇ±â ÄðÅ¸ÀÓ
+        //íšŒí”¼ê¸° ì¿¨íƒ€ìž„
         if (playerController.isDashCoolTime)
         {
             if (playerController.dashCoolTimer > 0)
@@ -40,7 +40,7 @@ public class PlayerCooldownHandler : MonoBehaviour
                 playerController.isDashCoolTime = false;
             }
         }
-        //ÆÐ¸µ±â ÄðÅ¸ÀÓ
+        //íŒ¨ë§ê¸° ì¿¨íƒ€ìž„
         if (playerController.isParryCoolTime)
         {
             if (playerController.parryCoolTimer > 0)

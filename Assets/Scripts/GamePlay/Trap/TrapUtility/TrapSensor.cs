@@ -1,15 +1,15 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TrapSensor : MonoBehaviour
 {
-    //ÇÃ·¹ÀÌ¾î °¨Áö º¯¼ö
+    //í”Œë ˆì´ì–´ ê°ì§€ ë³€ìˆ˜
     public GameObject detectedTarget;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //ÇÃ·¹ÀÌ¾î °¨Áö ½Ã detectedTarget¿¡ ÀúÀå
+        //í”Œë ˆì´ì–´ ê°ì§€ ì‹œ detectedTargetì— ì €ì¥
         if (collision.CompareTag("Player"))
         {
             detectedTarget = collision.gameObject;
@@ -17,7 +17,7 @@ public class TrapSensor : MonoBehaviour
     }
     private void OnTriggerExit2D(Collider2D collision)
     {
-        //ÇÃ·¹ÀÌ¾î °¨Áö ½Ã detectedTarget¿¡ ÀúÀåµÇ¾î ÀÖ´Â °ª »èÁ¦
+        //í”Œë ˆì´ì–´ ê°ì§€ ì‹œ detectedTargetì— ì €ì¥ë˜ì–´ ìˆëŠ” ê°’ ì‚­ì œ
         if (collision.CompareTag("Player") && collision.gameObject == detectedTarget)
         {
             detectedTarget = null;

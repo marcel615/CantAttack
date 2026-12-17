@@ -1,4 +1,4 @@
-using Unity.Cinemachine;
+ï»¿using Unity.Cinemachine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,32 +6,32 @@ using UnityEngine;
 
 public static class CameraEvents
 {
-    //Camera Follow ¸®¼ÂÇÒ ¶§
+    //Camera Follow ë¦¬ì…‹í•  ë•Œ
     public static event Action OnCameraFollowReset;
-    //Camera Follow º¯°æÇÒ ¶§
+    //Camera Follow ë³€ê²½í•  ë•Œ
     public static event Action<Transform> OnCameraFollowChange;
-    //Camera Follow ÇÃ·¹ÀÌ¾î·Î º¯°æÇÒ ¶§
+    //Camera Follow í”Œë ˆì´ì–´ë¡œ ë³€ê²½í•  ë•Œ
     public static event Action OnCameraFollowPlayer;
-    //CineCamera ±³Ã¼ÇÒ ¶§
+    //CineCamera êµì²´í•  ë•Œ
     public static event Action<CinemachineVirtualCameraBase> OnSwitchCamera;
 
 
-    //Camera Follow ¸®¼ÂÇÒ ¶§
+    //Camera Follow ë¦¬ì…‹í•  ë•Œ
     public static void InvokeCameraFollowReset()
     {
         OnCameraFollowReset?.Invoke();
     }
-    //Camera Follow º¯°æÇÒ ¶§
+    //Camera Follow ë³€ê²½í•  ë•Œ
     public static void InvokeCameraFollowChange(Transform transform)
     {
         OnCameraFollowChange?.Invoke(transform);
     }
-    //Camera Follow ÇÃ·¹ÀÌ¾î·Î º¯°æÇÒ ¶§
+    //Camera Follow í”Œë ˆì´ì–´ë¡œ ë³€ê²½í•  ë•Œ
     public static void InvokeCameraFollowPlayer()
     {
         OnCameraFollowPlayer?.Invoke();
     }
-    //CineCamera ±³Ã¼ÇÒ ¶§
+    //CineCamera êµì²´í•  ë•Œ
     public static void InvokeSwitchCamera(CinemachineVirtualCameraBase newCam)
     {
         OnSwitchCamera?.Invoke(newCam);

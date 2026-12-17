@@ -1,17 +1,17 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ShieldData")]
 public class ShieldDataSO : ScriptableObject
 {
-    [Header("¹æÆĞ ID")]
+    [Header("ë°©íŒ¨ ID")]
     public string shieldID;
-    [Header("¹æÆĞ Å¸ÀÔ")]
+    [Header("ë°©íŒ¨ íƒ€ì…")]
     public ShieldType shieldType;
-    [Header("¹æÆĞ ¾ÆÀÌÄÜ")]
+    [Header("ë°©íŒ¨ ì•„ì´ì½˜")]
     public GameObject iconPrefab;
-    [Header("ÆĞ¸® ¼º°ø ½Ã Åõ»çÃ¼ ÇÁ¸®ÆÕ")]
+    [Header("íŒ¨ë¦¬ ì„±ê³µ ì‹œ íˆ¬ì‚¬ì²´ í”„ë¦¬íŒ¹")]
     public GameObject parryProjectilePrefab;
 
     public ScatterShieldData scatter;

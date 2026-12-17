@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Xml;
 using Unity.IO.LowLevel.Unsafe;
@@ -7,10 +7,10 @@ using UnityEngine;
 
 public class PlayerFSM : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     [HideInInspector] public PlayerController playerController;
 
-    //¿©·¯ »óÅÂµé
+    //ì—¬ëŸ¬ ìƒíƒœë“¤
     //SuperState
     public PlayerState groundState;
     public PlayerState inAirState;
@@ -27,7 +27,7 @@ public class PlayerFSM : MonoBehaviour
     public PlayerState jumpState;
     public PlayerState fallState;
 
-    //»óÅÂ ÃßÀû º¯¼ö
+    //ìƒíƒœ ì¶”ì  ë³€ìˆ˜
     [HideInInspector] public PlayerState currentState;
 
 
@@ -53,13 +53,13 @@ public class PlayerFSM : MonoBehaviour
     }
     private void Start()
     {
-        //Ã¹ ¹øÂ° State·Î idleState ÁöÁ¤
+        //ì²« ë²ˆì§¸ Stateë¡œ idleState ì§€ì •
         ChangeState(groundState);
     }
     private void Update()
     {
         //Debug.Log(currentState);
-        //currentState°¡ Á¸ÀçÇÏ¸é UpdateState() °è¼Ó ½ÇÇà½ÃÅ°±â
+        //currentStateê°€ ì¡´ì¬í•˜ë©´ UpdateState() ê³„ì† ì‹¤í–‰ì‹œí‚¤ê¸°
         if (currentState != null)
         {
             currentState.UpdateState();
@@ -67,22 +67,22 @@ public class PlayerFSM : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        //currentState°¡ Á¸ÀçÇÏ¸é FixedUpdateState() °è¼Ó ½ÇÇà½ÃÅ°±â
+        //currentStateê°€ ì¡´ì¬í•˜ë©´ FixedUpdateState() ê³„ì† ì‹¤í–‰ì‹œí‚¤ê¸°
         if (currentState != null)
         {
             currentState.FixedUpdateState();
         }
     }
 
-    //State º¯È­°¡ µé¾î¿À¸é ¿©±â¼­ Ã³¸®
+    //State ë³€í™”ê°€ ë“¤ì–´ì˜¤ë©´ ì—¬ê¸°ì„œ ì²˜ë¦¬
     public void ChangeState(PlayerState newState)
     {
-        //ÀÌÀü StateÀÇ Exit() ¸Ş¼­µå ½ÇÇà½ÃÅ°°í 
+        //ì´ì „ Stateì˜ Exit() ë©”ì„œë“œ ì‹¤í–‰ì‹œí‚¤ê³ 
         if (currentState != null)
         {
             currentState.Exit();
         }
-        //»õ·Î µé¾î¿Â State¸¦ ÇöÀç State·Î ¼³Á¤ ÈÄ Enter() ¸Ş¼­µå ½ÇÇà½ÃÅ°±â
+        //ìƒˆë¡œ ë“¤ì–´ì˜¨ Stateë¥¼ í˜„ì¬ Stateë¡œ ì„¤ì • í›„ Enter() ë©”ì„œë“œ ì‹¤í–‰ì‹œí‚¤ê¸°
         currentState = newState;
         currentState.Enter();
     }

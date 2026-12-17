@@ -1,17 +1,17 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ParryModeData")]
 public class ParryModeDataSO : ScriptableObject
 {
-    [Header("ÆĞ¸® ¸ğµå ID")]
+    [Header("íŒ¨ë¦¬ ëª¨ë“œ ID")]
     public string parryModeID;
-    [Header("ÆĞ¸® ¸ğµå Å¸ÀÔ")]
+    [Header("íŒ¨ë¦¬ ëª¨ë“œ íƒ€ì…")]
     public ParryModeType parryModeType;
-    [Header("ÆĞ¸® ¸ğµå ÀåÂø ¾ÆÀÌÄÜ")]
+    [Header("íŒ¨ë¦¬ ëª¨ë“œ ì¥ì°© ì•„ì´ì½˜")]
     public GameObject equipIconPrefab;
-    [Header("ÆĞ¸® ¸ğµå ÀÎº¥Åä¸® ¾ÆÀÌÄÜ")]
+    [Header("íŒ¨ë¦¬ ëª¨ë“œ ì¸ë²¤í† ë¦¬ ì•„ì´ì½˜")]
     public GameObject inventoryIconPrefab;
 
     public DirectionalParryModeData directional;

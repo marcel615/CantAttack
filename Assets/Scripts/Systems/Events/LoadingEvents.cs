@@ -1,70 +1,70 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class LoadingEvents
 {
-    //SaveSlotLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveSlotLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action<SceneChangeType, float, string, int> OnSaveSlotLoadingOpen;
-    //SaveSlotLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveSlotLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action OnSaveSlotLoadingClose;
 
-    //PortalLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //PortalLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action<float, string> OnPortalLoadingOpen;
-    //PortalLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //PortalLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action OnPortalLoadingClose;
 
-    //RespawnLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //RespawnLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action<float, string> OnRespawnLoadingOpen;
-    //RespawnLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //RespawnLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action OnRespawnLoadingClose;
 
-    //SaveExitLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveExitLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action<float, string> OnSaveExitLoadingOpen;
-    //SaveExitLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveExitLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action OnSaveExitLoadingClose;
 
 
-    //SaveSlotLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveSlotLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeSaveSlotLoadingOpen(SceneChangeType sceneChangeType, float fadeTime, string targetScene, int slotNum)
     {
         OnSaveSlotLoadingOpen?.Invoke(sceneChangeType, fadeTime, targetScene, slotNum);
     }
-    //SaveSlotLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveSlotLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeSaveSlotLoadingClose()
     {
         OnSaveSlotLoadingClose?.Invoke();
     }
 
-    //PortalLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //PortalLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokePortalLoadingOpen(float fadeTime, string targetScene)
     {
         OnPortalLoadingOpen?.Invoke(fadeTime, targetScene);
     }
-    //PortalLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //PortalLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokePortalLoadingClose()
     {
         OnPortalLoadingClose?.Invoke();
     }
 
-    //RespawnLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //RespawnLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeRespawnLoadingOpen(float fadeTime, string targetScene)
     {
         OnRespawnLoadingOpen?.Invoke(fadeTime, targetScene);
     }
-    //RespawnLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //RespawnLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeRespawnLoadingClose()
     {
         OnRespawnLoadingClose?.Invoke();
     }
 
-    //SaveExitLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveExitLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeOnSaveExitLoadingOpen(float fadeTime, string targetScene)
     {
         OnSaveExitLoadingOpen?.Invoke(fadeTime, targetScene);
     }
-    //SaveExitLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveExitLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeOnSaveExitLoadingClose()
     {
         OnSaveExitLoadingClose?.Invoke();

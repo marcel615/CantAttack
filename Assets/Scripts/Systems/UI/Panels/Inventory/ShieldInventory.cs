@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
@@ -7,28 +7,28 @@ using UnityEngine.UI;
 
 public class ShieldInventory : MonoBehaviour
 {
-    //´Ù¸¥ ¿ÀºêÁ§Æ®
+    //ë‹¤ë¥¸ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private InventoryManager inventoryManager;
     [SerializeField] private PlayerShieldSlotHandler playerShieldSlotHandler;
 
-    //ºÎ¸ğ ¿ÀºêÁ§Æ®
+    //ë¶€ëª¨ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private GameObject InventoryPanel;
 
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private GameObject Shield_EquipPanel;
     [SerializeField] private List<Button> EquipSlotButtons;
     [SerializeField] private GameObject Shield_InventoryPanel;
     [SerializeField] private List<Button> InventorySlotButtons;
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     InputContext thisContext = InputContext.ShieldInventory;
     InputContext beforeContext;
 
-    //ShieldInventory Á¶ÀÛ °ü·Ã º¯¼ö
+    //ShieldInventory ì¡°ì‘ ê´€ë ¨ ë³€ìˆ˜
     Stack<GameObject> panelStack = new Stack<GameObject>();
     GameObject currentPanel;
 
-    //ÀåÂøÇÏ´Â ·ÎÁ÷
+    //ì¥ì°©í•˜ëŠ” ë¡œì§
     bool isEquiping;
     ShieldDataSO equipShieldDataSO;
     int equipIndex;
@@ -38,20 +38,20 @@ public class ShieldInventory : MonoBehaviour
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (Shield_EquipPanel == null) Shield_EquipPanel = transform.Find("Shield_EquipPanel")?.gameObject;        
         if (Shield_InventoryPanel == null) Shield_InventoryPanel = transform.Find("Shield_InventoryPanel")?.gameObject;
 
     }
     public void Init()
     {
-        //°¢ ÀåÂø ¹öÆ°¿¡ ¾Öµå¸®½º³Ê ´Ş¾ÆÁÖ±â
+        //ê° ì¥ì°© ë²„íŠ¼ì— ì• ë“œë¦¬ìŠ¤ë„ˆ ë‹¬ì•„ì£¼ê¸°
         for (int i = 0; i < EquipSlotButtons.Count; i++)
         {
             int index = i;
             EquipSlotButtons[i].onClick.AddListener(() => OnClickEquipSlot(index));
         }
-        //°¢ ÀÎº¥Åä¸® ¹öÆ°¿¡ ¾Öµå¸®½º³Ê ´Ş¾ÆÁÖ±â
+        //ê° ì¸ë²¤í† ë¦¬ ë²„íŠ¼ì— ì• ë“œë¦¬ìŠ¤ë„ˆ ë‹¬ì•„ì£¼ê¸°
         for (int i = 0; i < InventorySlotButtons.Count; i++)
         {
             int index = i;
@@ -60,22 +60,22 @@ public class ShieldInventory : MonoBehaviour
     }
     private void OnEnable()
     {
-        //ÀÎº¥Åä¸® UI ÄÑÁö±â Àü¿¡ UI ¸®¼Â ¸ÕÀú ½ÇÇà
+        //ì¸ë²¤í† ë¦¬ UI ì¼œì§€ê¸° ì „ì— UI ë¦¬ì…‹ ë¨¼ì € ì‹¤í–‰
         ResetUI();
-        //ÀÎº¥Åä¸® UI ÄÑÁú¶§ ÀÎº¥Åä¸® ½½·Ôµé °¡Á®¿Í¼­ º¸¿©ÁÖ±â
+        //ì¸ë²¤í† ë¦¬ UI ì¼œì§ˆë•Œ ì¸ë²¤í† ë¦¬ ìŠ¬ë¡¯ë“¤ ê°€ì ¸ì™€ì„œ ë³´ì—¬ì£¼ê¸°
         UpdateEquipSlot();
         UpdateInventory();
 
-        //PlayerShieldSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+        //PlayerShieldSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnShieldSlotUpdated += UpdateEquipSlot;
     }
     private void OnDisable()
     {
-        //PlayerShieldSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+        //PlayerShieldSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnShieldSlotUpdated -= UpdateEquipSlot;
     }
 
-    //¾îµğ¼±°¡ ShieldInventory ÆĞ³ÎÀ» ¿­¾úÀ» ¶§
+    //ì–´ë””ì„ ê°€ ShieldInventory íŒ¨ë„ì„ ì—´ì—ˆì„ ë•Œ
     public void ShieldInventoryOpen(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
@@ -83,11 +83,11 @@ public class ShieldInventory : MonoBehaviour
         InputEvents.InvokeContextUpdate(thisContext);
 
     }
-    //¾îµğ¼±°¡ ShieldInventory ÆĞ³ÎÀ» ´İ¾ÒÀ» ¶§
+    //ì–´ë””ì„ ê°€ ShieldInventory íŒ¨ë„ì„ ë‹«ì•˜ì„ ë•Œ
     public void ShieldInventoryClose(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
-        //´İ±â
+        //ë‹«ê¸°
         UIPanelController.Close(ref currentPanel, InventoryPanel);
     }
 
@@ -96,12 +96,12 @@ public class ShieldInventory : MonoBehaviour
     {
         if (panelStack.Count > 0)
         {
-            //µÚ·Î°¡±â
+            //ë’¤ë¡œê°€ê¸°
             UIPanelController.Back(panelStack, ref currentPanel);
         }
         else
         {
-            //´İ±â
+            //ë‹«ê¸°
             UIPanelController.Close(ref currentPanel, InventoryPanel);
             if (beforeContext == InputContext.SavePointMenu)
             {
@@ -156,34 +156,34 @@ public class ShieldInventory : MonoBehaviour
     }
     void OnClickEquipSlot(int index)
     {
-        //ÀåÂø ½½·Ô ÀÎµ¦½º ÀúÀå
+        //ì¥ì°© ìŠ¬ë¡¯ ì¸ë±ìŠ¤ ì €ì¥
         equipIndex = index;
 
-        //½½·Ô ±³Ã¼ ÀÌÀü
+        //ìŠ¬ë¡¯ êµì²´ ì´ì „
         if (!isEquiping)
         {
             isEquiping = true;
 
-            //ÀåÂø ½½·Ô ¹öÆ°µé ºñÈ°¼ºÈ­
+            //ì¥ì°© ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ ë¹„í™œì„±í™”
             foreach (var btn in EquipSlotButtons)
                 btn.interactable = false;
 
-            //»óÈ£ÀÛ¿ë °¡´ÉÇÑ ¹öÆ° Æ÷Ä¿½º µÇµµ·Ï
+            //ìƒí˜¸ì‘ìš© ê°€ëŠ¥í•œ ë²„íŠ¼ í¬ì»¤ìŠ¤ ë˜ë„ë¡
             InputEvents.InvokeSelectFirstSelectable(Shield_InventoryPanel);
         }
-        else //½½·Ô ±³Ã¼
+        else //ìŠ¬ë¡¯ êµì²´
         {
-            //½½·Ô ±³Ã¼ ÇØ´Ş¶ó°í ÀÌº¥Æ® ¹ßÇà
+            //ìŠ¬ë¡¯ êµì²´ í•´ë‹¬ë¼ê³  ì´ë²¤íŠ¸ ë°œí–‰
             PlayerEvents.InvokeRequestEquipShield(equipShieldDataSO, equipIndex);
 
-            //ÀÎº¥Åä¸® ½½·Ô ¹öÆ°µé È°¼ºÈ­
+            //ì¸ë²¤í† ë¦¬ ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ í™œì„±í™”
             foreach (var btn in InventorySlotButtons)
                 btn.interactable = true;
 
-            //Áö±İ ¸· ±³Ã¼µÈ ½½·Ô¿¡ Æ÷Ä¿½ºµÇµµ·Ï
+            //ì§€ê¸ˆ ë§‰ êµì²´ëœ ìŠ¬ë¡¯ì— í¬ì»¤ìŠ¤ë˜ë„ë¡
             EquipSlotButtons[equipIndex].GetComponent<Selectable>().Select();
 
-            //º¯¼ö ÃÊ±âÈ­
+            //ë³€ìˆ˜ ì´ˆê¸°í™”
             equipIndex = 0;
             equipShieldDataSO = null;
             isEquiping = false;
@@ -193,37 +193,37 @@ public class ShieldInventory : MonoBehaviour
     {
         IReadOnlyList<ShieldDataSO> shieldDataSOs = inventoryManager.GetShieldInventory();
 
-        //ÀåÂø µ¥ÀÌÅÍ ÀúÀå
+        //ì¥ì°© ë°ì´í„° ì €ì¥
         if (index < inventoryManager.GetShieldInventory().Count)
             equipShieldDataSO = inventoryManager.GetShieldInventory()[index];
         else
             equipShieldDataSO = emptyShieldSO;
 
-        //½½·Ô ±³Ã¼ ÀÌÀü
+        //ìŠ¬ë¡¯ êµì²´ ì´ì „
         if (!isEquiping)
         {
             isEquiping = true;
 
-            //ÀÎº¥Åä¸® ½½·Ô ¹öÆ°µé ºñÈ°¼ºÈ­
+            //ì¸ë²¤í† ë¦¬ ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ ë¹„í™œì„±í™”
             foreach (var btn in InventorySlotButtons)
                 btn.interactable = false;
 
-            //»óÈ£ÀÛ¿ë °¡´ÉÇÑ ¹öÆ° Æ÷Ä¿½º µÇµµ·Ï
+            //ìƒí˜¸ì‘ìš© ê°€ëŠ¥í•œ ë²„íŠ¼ í¬ì»¤ìŠ¤ ë˜ë„ë¡
             InputEvents.InvokeSelectFirstSelectable(Shield_EquipPanel);
         }
-        else //½½·Ô ±³Ã¼
+        else //ìŠ¬ë¡¯ êµì²´
         {
-            //½½·Ô ±³Ã¼ ÇØ´Ş¶ó°í ÀÌº¥Æ® ¹ßÇà
+            //ìŠ¬ë¡¯ êµì²´ í•´ë‹¬ë¼ê³  ì´ë²¤íŠ¸ ë°œí–‰
             PlayerEvents.InvokeRequestEquipShield(equipShieldDataSO, equipIndex);
 
-            //ÀåÂø ½½·Ô ¹öÆ°µé È°¼ºÈ­
+            //ì¥ì°© ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ í™œì„±í™”
             foreach (var btn in EquipSlotButtons)
                 btn.interactable = true;
 
-            //Áö±İ ¸· ±³Ã¼µÈ ½½·Ô¿¡ Æ÷Ä¿½ºµÇµµ·Ï
+            //ì§€ê¸ˆ ë§‰ êµì²´ëœ ìŠ¬ë¡¯ì— í¬ì»¤ìŠ¤ë˜ë„ë¡
             EquipSlotButtons[equipIndex].GetComponent<Selectable>().Select();
 
-            //º¯¼ö ÃÊ±âÈ­
+            //ë³€ìˆ˜ ì´ˆê¸°í™”
             equipIndex = 0;
             equipShieldDataSO = null;
             isEquiping = false;
@@ -231,16 +231,16 @@ public class ShieldInventory : MonoBehaviour
     }
     void ResetUI()
     {
-        //º¯¼ö ÃÊ±âÈ­
+        //ë³€ìˆ˜ ì´ˆê¸°í™”
         equipIndex = 0;
         equipShieldDataSO = null;
         isEquiping = false;
 
-        //ÀåÂø ½½·Ô ¹öÆ°µé È°¼ºÈ­
+        //ì¥ì°© ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ í™œì„±í™”
         foreach (var btn in EquipSlotButtons)
             btn.interactable = true;
 
-        //ÀÎº¥Åä¸® ½½·Ô ¹öÆ°µé È°¼ºÈ­
+        //ì¸ë²¤í† ë¦¬ ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ í™œì„±í™”
         foreach (var btn in InventorySlotButtons)
             btn.interactable = true;
     }

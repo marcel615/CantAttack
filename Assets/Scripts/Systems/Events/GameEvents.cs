@@ -1,54 +1,54 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class GameEvents
 {
-    //¹® Active ¿äÃ» ÀÌº¥Æ®
+    //ë¬¸ Active ìš”ì²­ ì´ë²¤íŠ¸
     public static event Action<string> OnRoomGateActive;
-    //¹® DeActive ¿äÃ» ÀÌº¥Æ®
+    //ë¬¸ DeActive ìš”ì²­ ì´ë²¤íŠ¸
     public static event Action<string> OnRoomGateDeActive;
 
-    //º¸½ºÀü ½ÃÀÛµÉ ¶§ ÀÌº¥Æ®
+    //ë³´ìŠ¤ì „ ì‹œì‘ë  ë•Œ ì´ë²¤íŠ¸
     public static event Action<string, Transform> OnBossFightStart;
-    //º¸½ºÀü ³¡³¯ ¶§ ÀÌº¥Æ®
+    //ë³´ìŠ¤ì „ ëë‚  ë•Œ ì´ë²¤íŠ¸
     public static event Action OnBossFightEnd;
 
-    //µµÀü ±¸¿ª(Trial Area) ½ÃÀÛµÉ ¶§ ÀÌº¥Æ®
+    //ë„ì „ êµ¬ì—­(Trial Area) ì‹œì‘ë  ë•Œ ì´ë²¤íŠ¸
     public static event Action<string> OnTrialAreaStart;
-    //µµÀü ±¸¿ª(Trial Area) ³¡³¯ ¶§ ÀÌº¥Æ®
+    //ë„ì „ êµ¬ì—­(Trial Area) ëë‚  ë•Œ ì´ë²¤íŠ¸
     public static event Action<GameObject> OnTrialAreaEnd;
 
 
-    //¹® Active ¿äÃ» ÀÌº¥Æ®
+    //ë¬¸ Active ìš”ì²­ ì´ë²¤íŠ¸
     public static void InvokeRoomGateActive(string gameEventID)
     {
         OnRoomGateActive?.Invoke(gameEventID);
     }
-    //¹® DeActive ¿äÃ» ÀÌº¥Æ®
+    //ë¬¸ DeActive ìš”ì²­ ì´ë²¤íŠ¸
     public static void InvokeRoomGateDeActive(string gameEventID)
     {
         OnRoomGateDeActive?.Invoke(gameEventID);
     }
 
-    //º¸½ºÀü ½ÃÀÛµÉ ¶§ ÀÌº¥Æ®
+    //ë³´ìŠ¤ì „ ì‹œì‘ë  ë•Œ ì´ë²¤íŠ¸
     public static void InvokeBossFightStart(string gameEventID, Transform bossTransform)
     {
         OnBossFightStart?.Invoke(gameEventID, bossTransform);
     }
-    //º¸½ºÀü ³¡³¯ ¶§ ÀÌº¥Æ®
+    //ë³´ìŠ¤ì „ ëë‚  ë•Œ ì´ë²¤íŠ¸
     public static void InvokeBossFightEnd()
     {
         OnBossFightEnd?.Invoke();
     }
 
-    //µµÀü ±¸¿ª(Trial Area) ½ÃÀÛµÉ ¶§ ÀÌº¥Æ®
+    //ë„ì „ êµ¬ì—­(Trial Area) ì‹œì‘ë  ë•Œ ì´ë²¤íŠ¸
     public static void InvokeTrialAreaStart(string gameEventID)
     {
         OnTrialAreaStart?.Invoke(gameEventID);
     }
-    //µµÀü ±¸¿ª(Trial Area) ³¡³¯ ¶§ ÀÌº¥Æ®
+    //ë„ì „ êµ¬ì—­(Trial Area) ëë‚  ë•Œ ì´ë²¤íŠ¸
     public static void InvokeTrialAreaEnd(GameObject rewardObject)
     {
         OnTrialAreaEnd?.Invoke(rewardObject);

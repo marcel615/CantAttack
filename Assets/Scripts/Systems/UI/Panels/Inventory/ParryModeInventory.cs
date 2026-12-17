@@ -1,18 +1,18 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ParryModeInventory : MonoBehaviour
 {
-    //´Ù¸¥ ¿ÀºêÁ§Æ®
+    //ë‹¤ë¥¸ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private InventoryManager inventoryManager;
     [SerializeField] private PlayerParryModeHandler playerParryModeHandler;
 
-    //ºÎ¸ğ ¿ÀºêÁ§Æ®
+    //ë¶€ëª¨ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private GameObject InventoryPanel;
 
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private GameObject ParryMode_EquipPanel;
     [SerializeField] private List<Button> EquipSlotButtons;
     [SerializeField] private List<GameObject> EquipSlotContainers;
@@ -20,15 +20,15 @@ public class ParryModeInventory : MonoBehaviour
     [SerializeField] private GameObject ParryMode_InventoryPanel;
     [SerializeField] private List<Button> InventorySlotButtons;
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     InputContext thisContext = InputContext.ParryModeInventory;
     InputContext beforeContext;
 
-    //ParryModeInventory Á¶ÀÛ °ü·Ã º¯¼ö
+    //ParryModeInventory ì¡°ì‘ ê´€ë ¨ ë³€ìˆ˜
     Stack<GameObject> panelStack = new Stack<GameObject>();
     GameObject currentPanel;
 
-    //ÀåÂøÇÏ´Â ·ÎÁ÷
+    //ì¥ì°©í•˜ëŠ” ë¡œì§
     bool isEquiping;
     ParryModeDataSO equipParryModeDataSO;
     int equipIndex;
@@ -38,20 +38,20 @@ public class ParryModeInventory : MonoBehaviour
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (ParryMode_EquipPanel == null) ParryMode_EquipPanel = transform.Find("ParryMode_EquipPanel")?.gameObject;
         if (ParryMode_InventoryPanel == null) ParryMode_InventoryPanel = transform.Find("ParryMode_InventoryPanel")?.gameObject;
 
     }
     public void Init()
     {
-        //°¢ ÀåÂø ¹öÆ°¿¡ ¾Öµå¸®½º³Ê ´Ş¾ÆÁÖ±â
+        //ê° ì¥ì°© ë²„íŠ¼ì— ì• ë“œë¦¬ìŠ¤ë„ˆ ë‹¬ì•„ì£¼ê¸°
         for (int i = 0; i < EquipSlotButtons.Count; i++)
         {
             int index = i;
             EquipSlotButtons[i].onClick.AddListener(() => OnClickEquipSlot(index));
         }
-        //°¢ ÀÎº¥Åä¸® ¹öÆ°¿¡ ¾Öµå¸®½º³Ê ´Ş¾ÆÁÖ±â
+        //ê° ì¸ë²¤í† ë¦¬ ë²„íŠ¼ì— ì• ë“œë¦¬ìŠ¤ë„ˆ ë‹¬ì•„ì£¼ê¸°
         for (int i = 0; i < InventorySlotButtons.Count; i++)
         {
             int index = i;
@@ -60,22 +60,22 @@ public class ParryModeInventory : MonoBehaviour
     }
     private void OnEnable()
     {
-        //ÀÎº¥Åä¸® UI ÄÑÁö±â Àü¿¡ UI ¸®¼Â ¸ÕÀú ½ÇÇà
+        //ì¸ë²¤í† ë¦¬ UI ì¼œì§€ê¸° ì „ì— UI ë¦¬ì…‹ ë¨¼ì € ì‹¤í–‰
         ResetUI();
-        //ÀÎº¥Åä¸® UI ÄÑÁú¶§ ÀÎº¥Åä¸® ½½·Ôµé °¡Á®¿Í¼­ º¸¿©ÁÖ±â
+        //ì¸ë²¤í† ë¦¬ UI ì¼œì§ˆë•Œ ì¸ë²¤í† ë¦¬ ìŠ¬ë¡¯ë“¤ ê°€ì ¸ì™€ì„œ ë³´ì—¬ì£¼ê¸°
         UpdateEquipSlot();
         UpdateInventory();
 
-        //ParryModeSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+        //ParryModeSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnParryModeSlotUpdated += UpdateEquipSlot;
     }
     private void OnDisable()
     {
-        //ParryModeSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+        //ParryModeSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnParryModeSlotUpdated -= UpdateEquipSlot;
     }
 
-    //¾îµğ¼±°¡ ParryModeInventory ÆĞ³ÎÀ» ¿­¾úÀ» ¶§
+    //ì–´ë””ì„ ê°€ ParryModeInventory íŒ¨ë„ì„ ì—´ì—ˆì„ ë•Œ
     public void ParryModeInventoryOpen(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
@@ -83,11 +83,11 @@ public class ParryModeInventory : MonoBehaviour
         InputEvents.InvokeContextUpdate(thisContext);
 
     }
-    //¾îµğ¼±°¡ ParryModeInventory ÆĞ³ÎÀ» ´İ¾ÒÀ» ¶§
+    //ì–´ë””ì„ ê°€ ParryModeInventory íŒ¨ë„ì„ ë‹«ì•˜ì„ ë•Œ
     public void ParryModeInventoryClose(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
-        //´İ±â
+        //ë‹«ê¸°
         UIPanelController.Close(ref currentPanel, InventoryPanel);
     }
 
@@ -96,12 +96,12 @@ public class ParryModeInventory : MonoBehaviour
     {
         if (panelStack.Count > 0)
         {
-            //µÚ·Î°¡±â
+            //ë’¤ë¡œê°€ê¸°
             UIPanelController.Back(panelStack, ref currentPanel);
         }
         else
         {
-            //´İ±â
+            //ë‹«ê¸°
             UIPanelController.Close(ref currentPanel, InventoryPanel);
             if (beforeContext == InputContext.SavePointMenu)
             {
@@ -156,34 +156,34 @@ public class ParryModeInventory : MonoBehaviour
     }
     void OnClickEquipSlot(int index)
     {
-        //ÀåÂø ½½·Ô ÀÎµ¦½º ÀúÀå
+        //ì¥ì°© ìŠ¬ë¡¯ ì¸ë±ìŠ¤ ì €ì¥
         equipIndex = index;
 
-        //½½·Ô ±³Ã¼ ÀÌÀü
+        //ìŠ¬ë¡¯ êµì²´ ì´ì „
         if (!isEquiping)
         {
             isEquiping = true;
 
-            //ÀåÂø ½½·Ô ¹öÆ°µé ºñÈ°¼ºÈ­
+            //ì¥ì°© ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ ë¹„í™œì„±í™”
             foreach (var btn in EquipSlotButtons)
                 btn.interactable = false;
 
-            //»óÈ£ÀÛ¿ë °¡´ÉÇÑ ¹öÆ° Æ÷Ä¿½º µÇµµ·Ï
+            //ìƒí˜¸ì‘ìš© ê°€ëŠ¥í•œ ë²„íŠ¼ í¬ì»¤ìŠ¤ ë˜ë„ë¡
             InputEvents.InvokeSelectFirstSelectable(ParryMode_InventoryPanel);
         }
-        else //½½·Ô ±³Ã¼
+        else //ìŠ¬ë¡¯ êµì²´
         {
-            //½½·Ô ±³Ã¼ ÇØ´Ş¶ó°í ÀÌº¥Æ® ¹ßÇà
+            //ìŠ¬ë¡¯ êµì²´ í•´ë‹¬ë¼ê³  ì´ë²¤íŠ¸ ë°œí–‰
             PlayerEvents.InvokeRequestEquipParryMode(equipParryModeDataSO, equipIndex);
 
-            //ÀÎº¥Åä¸® ½½·Ô ¹öÆ°µé È°¼ºÈ­
+            //ì¸ë²¤í† ë¦¬ ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ í™œì„±í™”
             foreach (var btn in InventorySlotButtons)
                 btn.interactable = true;
 
-            //Áö±İ ¸· ±³Ã¼µÈ ½½·Ô¿¡ Æ÷Ä¿½ºµÇµµ·Ï
+            //ì§€ê¸ˆ ë§‰ êµì²´ëœ ìŠ¬ë¡¯ì— í¬ì»¤ìŠ¤ë˜ë„ë¡
             EquipSlotButtons[equipIndex].GetComponent<Selectable>().Select();
 
-            //º¯¼ö ÃÊ±âÈ­
+            //ë³€ìˆ˜ ì´ˆê¸°í™”
             equipIndex = 0;
             equipParryModeDataSO = null;
             isEquiping = false;
@@ -191,37 +191,37 @@ public class ParryModeInventory : MonoBehaviour
     }
     void OnClickInventorySlot(int index)
     {
-        //ÀåÂø µ¥ÀÌÅÍ ÀúÀå
+        //ì¥ì°© ë°ì´í„° ì €ì¥
         if (index < inventoryManager.GetParryModeInventory().Count)
             equipParryModeDataSO = inventoryManager.GetParryModeInventory()[index];
         else
             equipParryModeDataSO = EmptyParryModeSO;
 
-        //½½·Ô ±³Ã¼ ÀÌÀü
+        //ìŠ¬ë¡¯ êµì²´ ì´ì „
         if (!isEquiping)
         {
             isEquiping = true;
 
-            //ÀÎº¥Åä¸® ½½·Ô ¹öÆ°µé ºñÈ°¼ºÈ­
+            //ì¸ë²¤í† ë¦¬ ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ ë¹„í™œì„±í™”
             foreach (var btn in InventorySlotButtons)
                 btn.interactable = false;
 
-            //»óÈ£ÀÛ¿ë °¡´ÉÇÑ ¹öÆ° Æ÷Ä¿½º µÇµµ·Ï
+            //ìƒí˜¸ì‘ìš© ê°€ëŠ¥í•œ ë²„íŠ¼ í¬ì»¤ìŠ¤ ë˜ë„ë¡
             InputEvents.InvokeSelectFirstSelectable(ParryMode_EquipPanel);
         }
-        else //½½·Ô ±³Ã¼
+        else //ìŠ¬ë¡¯ êµì²´
         {
-            //½½·Ô ±³Ã¼ ÇØ´Ş¶ó°í ÀÌº¥Æ® ¹ßÇà
+            //ìŠ¬ë¡¯ êµì²´ í•´ë‹¬ë¼ê³  ì´ë²¤íŠ¸ ë°œí–‰
             PlayerEvents.InvokeRequestEquipParryMode(equipParryModeDataSO, equipIndex);
 
-            //ÀåÂø ½½·Ô ¹öÆ°µé È°¼ºÈ­
+            //ì¥ì°© ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ í™œì„±í™”
             foreach (var btn in EquipSlotButtons)
                 btn.interactable = true;
 
-            //Áö±İ ¸· ±³Ã¼µÈ ½½·Ô¿¡ Æ÷Ä¿½ºµÇµµ·Ï
+            //ì§€ê¸ˆ ë§‰ êµì²´ëœ ìŠ¬ë¡¯ì— í¬ì»¤ìŠ¤ë˜ë„ë¡
             EquipSlotButtons[equipIndex].GetComponent<Selectable>().Select();
 
-            //º¯¼ö ÃÊ±âÈ­
+            //ë³€ìˆ˜ ì´ˆê¸°í™”
             equipIndex = 0;
             equipParryModeDataSO = null;
             isEquiping = false;
@@ -229,16 +229,16 @@ public class ParryModeInventory : MonoBehaviour
     }
     void ResetUI()
     {
-        //º¯¼ö ÃÊ±âÈ­
+        //ë³€ìˆ˜ ì´ˆê¸°í™”
         equipIndex = 0;
         equipParryModeDataSO = null;
         isEquiping = false;
 
-        //ÀåÂø ½½·Ô ¹öÆ°µé È°¼ºÈ­
+        //ì¥ì°© ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ í™œì„±í™”
         foreach (var btn in EquipSlotButtons)
             btn.interactable = true;
 
-        //ÀÎº¥Åä¸® ½½·Ô ¹öÆ°µé È°¼ºÈ­
+        //ì¸ë²¤í† ë¦¬ ìŠ¬ë¡¯ ë²„íŠ¼ë“¤ í™œì„±í™”
         foreach (var btn in InventorySlotButtons)
             btn.interactable = true;
     }

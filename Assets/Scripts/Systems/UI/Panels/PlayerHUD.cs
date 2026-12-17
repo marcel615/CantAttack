@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -6,34 +6,34 @@ using UnityEngine.UI;
 
 public class PlayerHUD : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     [SerializeField] CanvasGroup hudCanvasGroup;
 
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®µé
+    //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤
     [SerializeField] private GameObject StatusPanel;
     public GameObject Portrait;
     public GameObject HPContainer;
     [SerializeField] private GameObject ShieldSlotPanel;
     [SerializeField] private GameObject ShieldContainer;
 
-    //HP ¾ÆÀÌÄÜ ÇÁ¸®ÆÕ
+    //HP ì•„ì´ì½˜ í”„ë¦¬íŒ¹
     public GameObject HPOnCellPrefab;
     public GameObject HPOffCellPrefab;
 
-    //EmptyShield ¾ÆÀÌÄÜ ÇÁ¸®ÆÕ
+    //EmptyShield ì•„ì´ì½˜ í”„ë¦¬íŒ¹
     public GameObject EmptyShieldPrefab;
 
-    //ÇöÀç HP ÂüÁ¶
+    //í˜„ì¬ HP ì°¸ì¡°
     int CurrentHP;
     int MaxHP;
 
-    //ShieldSlot ÇÏÀÌ¶óÀÌÆ® °ü·Ã
+    //ShieldSlot í•˜ì´ë¼ì´íŠ¸ ê´€ë ¨
     GameObject selectedIcon;
 
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (StatusPanel == null) StatusPanel = transform.Find("StatusPanel")?.gameObject;
         if (Portrait == null) Portrait = transform.Find("StatusPanel/Portrait")?.gameObject;
         if (HPContainer == null) HPContainer = transform.Find("StatusPanel/HPContainer")?.gameObject;
@@ -41,33 +41,33 @@ public class PlayerHUD : MonoBehaviour
         if (ShieldContainer == null) ShieldContainer = transform.Find("ShieldSlotPanel/ShieldContainer")?.gameObject;
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //ÇÃ·¹ÀÌ¾î ½ºÆù ÀÌº¥Æ® ±¸µ¶
+        //í”Œë ˆì´ì–´ ìŠ¤í° ì´ë²¤íŠ¸ êµ¬ë…
         PlayerEvents.OnPlayerSpawned_HPUIManager += SetHP;
-        //ÇÃ·¹ÀÌ¾î µ¥¹ÌÁö ÀÌº¥Æ® ±¸µ¶
+        //í”Œë ˆì´ì–´ ë°ë¯¸ì§€ ì´ë²¤íŠ¸ êµ¬ë…
         PlayerEvents.OnPlayerDamaged_HPUIManager += SetHP;
 
-        //PlayerShieldSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+        //PlayerShieldSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnShieldSlotUpdated += SetShieldSlot;
-        //ShieldSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+        //ShieldSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
         PlayerEvents.OnShieldSlotSelected += HighlightShieldSlot;
     }
     private void OnDisable()
     {
-        //ÇÃ·¹ÀÌ¾î ½ºÆù ÀÌº¥Æ® ±¸µ¶
+        //í”Œë ˆì´ì–´ ìŠ¤í° ì´ë²¤íŠ¸ êµ¬ë…
         PlayerEvents.OnPlayerSpawned_HPUIManager -= SetHP;
-        //ÇÃ·¹ÀÌ¾î µ¥¹ÌÁö ÀÌº¥Æ® ±¸µ¶
+        //í”Œë ˆì´ì–´ ë°ë¯¸ì§€ ì´ë²¤íŠ¸ êµ¬ë…
         PlayerEvents.OnPlayerDamaged_HPUIManager -= SetHP;
 
-        //PlayerShieldSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+        //PlayerShieldSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnShieldSlotUpdated -= SetShieldSlot;
-        //ShieldSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+        //ShieldSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
         PlayerEvents.OnShieldSlotSelected -= HighlightShieldSlot;
     }
 
-    //PlayerHUD UI¸¦ º¸ÀÌ°Ô ÇÒÁö Á¶ÀıÇÏ±â À§ÇÑ ¸Ş¼­µå
+    //PlayerHUD UIë¥¼ ë³´ì´ê²Œ í• ì§€ ì¡°ì ˆí•˜ê¸° ìœ„í•œ ë©”ì„œë“œ
     public void PlayerHUDVisible(bool visible)
     {
         hudCanvasGroup.alpha = visible ? 1f : 0f;
@@ -75,19 +75,19 @@ public class PlayerHUD : MonoBehaviour
         hudCanvasGroup.blocksRaycasts = visible;
     }
 
-    //HPÄ­ Ã¤¿ì±â
+    //HPì¹¸ ì±„ìš°ê¸°
     void SetHP(int maxHP, int currentHP)
     {
-        //ÀÌº¥Æ®·Î ¹ŞÀº Á¤º¸ °¡Á®¿À±â
+        //ì´ë²¤íŠ¸ë¡œ ë°›ì€ ì •ë³´ ê°€ì ¸ì˜¤ê¸°
         MaxHP = maxHP;
         CurrentHP = currentHP;
 
-        //ÀÏ´Ü HPPrefabµé ´Ù Á¦°Å
+        //ì¼ë‹¨ HPPrefabë“¤ ë‹¤ ì œê±°
         foreach (Transform child in HPContainer.transform)
         {
             Destroy(child.gameObject);
         }
-        //HPPrefab Ã¤¿ì±â
+        //HPPrefab ì±„ìš°ê¸°
         for (int i = 0; i < CurrentHP; i++)
         {
             Instantiate(HPOnCellPrefab, HPContainer.transform);
@@ -98,7 +98,7 @@ public class PlayerHUD : MonoBehaviour
         }
     }
 
-    //PlayerShieldSlotÀÌ ¾÷µ¥ÀÌÆ®µÇ¾úÀ» ¶§
+    //PlayerShieldSlotì´ ì—…ë°ì´íŠ¸ë˜ì—ˆì„ ë•Œ
     void SetShieldSlot(ShieldDataSO[] slots)
     {
         for (int i = 0; i < slots.Length; i++)
@@ -112,12 +112,12 @@ public class PlayerHUD : MonoBehaviour
         }
 
         /*
-        //ÀÏ´Ü shieldPrefabµé ´Ù Á¦°Å
+        //ì¼ë‹¨ shieldPrefabë“¤ ë‹¤ ì œê±°
         foreach (Transform child in ShieldContainer.transform)
         {
             Destroy(child.gameObject);
         }
-        //shieldPrefabµé Ã¤¿ì±â
+        //shieldPrefabë“¤ ì±„ìš°ê¸°
         for (int i = 0; i < slots.Length; i++)
         {
             if(slots[i] != null)
@@ -132,17 +132,17 @@ public class PlayerHUD : MonoBehaviour
         */
     }
 
-    //ShieldSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+    //ShieldSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
     void HighlightShieldSlot(int index)
     {
-        //ÀÌÀü¿¡ ¼±ÅÃµÈ ¾ÆÀÌÄÜ ÇÏÀÌ¶óÀÌÆ® ÃÊ±âÈ­
+        //ì´ì „ì— ì„ íƒëœ ì•„ì´ì½˜ í•˜ì´ë¼ì´íŠ¸ ì´ˆê¸°í™”
         if(selectedIcon != null) 
             selectedIcon.transform.localScale = Vector3.one;
 
-        //»õ·Ó°Ô ¼±ÅÃµÈ ¾ÆÀÌÄÜ
+        //ìƒˆë¡­ê²Œ ì„ íƒëœ ì•„ì´ì½˜
         selectedIcon = ShieldContainer.transform.GetChild(index).gameObject;
 
-        //¼±ÅÃµÈ ¾ÆÀÌÄÜ ÇÏÀÌ¶óÀÌÆ®
+        //ì„ íƒëœ ì•„ì´ì½˜ í•˜ì´ë¼ì´íŠ¸
         selectedIcon.transform.localScale = Vector3.one * 1.2f;
     }
 }

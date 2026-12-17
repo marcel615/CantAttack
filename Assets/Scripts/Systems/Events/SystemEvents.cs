@@ -1,84 +1,84 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class SystemEvents
 {
-    //SaveManagerÀÇ µñ¼Å³Ê¸® ¼³Á¤ ÀÌº¥Æ®
+    //SaveManagerì˜ ë”•ì…”ë„ˆë¦¬ ì„¤ì • ì´ë²¤íŠ¸
     public static event Action<SaveManager> OnSaveDicKeyRequest;
 
-    //SavePoint¿¡¼­ ÀúÀåÇÏ±â Á÷Àü¿¡ º¸³»´Â ÀÌº¥Æ®
+    //SavePointì—ì„œ ì €ì¥í•˜ê¸° ì§ì „ì— ë³´ë‚´ëŠ” ì´ë²¤íŠ¸
     public static event Action<SavePointSO> OnSavePointNotice;
 
-    //ÀúÀåÇÏ¶ó´Â ÀÌº¥Æ®
+    //ì €ì¥í•˜ë¼ëŠ” ì´ë²¤íŠ¸
     public static event Action OnSaveRequest;
-    //ÀúÀåÀÌ ³¡³µ´Ù´Â ÀÌº¥Æ®
+    //ì €ì¥ì´ ëë‚¬ë‹¤ëŠ” ì´ë²¤íŠ¸
     public static event Action OnSaveEnd;
 
-    //¼¼ÀÌºêÆÄÀÏ ·Îµå ½ÃÀÛÇÏ¶ó´Â ÀÌº¥Æ®
+    //ì„¸ì´ë¸ŒíŒŒì¼ ë¡œë“œ ì‹œì‘í•˜ë¼ëŠ” ì´ë²¤íŠ¸
     public static event Action<int> OnDataLoadStart;
-    //¼¼ÀÌºêÆÄÀÏ ·Îµå ³¡³µ´Ù´Â ÀÌº¥Æ®
+    //ì„¸ì´ë¸ŒíŒŒì¼ ë¡œë“œ ëë‚¬ë‹¤ëŠ” ì´ë²¤íŠ¸
     public static event Action OnDataLoadFinished;
 
-    //¼¼ÀÌºêÆÄÀÏÀÌ ¾ø´Ù¸é »ı¼ºÇÏ°í, ÀÖ´Ù¸é °¡Àå ÃÖ±Ù ¼¼ÀÌºêÆÄÀÏ ¿­µµ·Ï ÇÏ´Â ÀÌº¥Æ®
+    //ì„¸ì´ë¸ŒíŒŒì¼ì´ ì—†ë‹¤ë©´ ìƒì„±í•˜ê³ , ìˆë‹¤ë©´ ê°€ì¥ ìµœê·¼ ì„¸ì´ë¸ŒíŒŒì¼ ì—´ë„ë¡ í•˜ëŠ” ì´ë²¤íŠ¸
     public static event Action ONNewGameORLatestSave;
 
-    //MapManager¿¡¼­ ÇØ´ç Scene¿¡¼­ÀÇ mapÀÇ minpos¿Í maxpos¸¦ °è»ê¿Ï·áÇß´Ù´Â ÀÌº¥Æ®
+    //MapManagerì—ì„œ í•´ë‹¹ Sceneì—ì„œì˜ mapì˜ minposì™€ maxposë¥¼ ê³„ì‚°ì™„ë£Œí–ˆë‹¤ëŠ” ì´ë²¤íŠ¸
     public static event Action<Vector3, Vector3> OnGetMapPos;
 
-    //GameManagerÇÑÅ× TimeScale ¹Ù²ã´Ş¶ó°í ¿äÃ»ÇÏ´Â ÀÌº¥Æ®
+    //GameManagerí•œí…Œ TimeScale ë°”ê¿”ë‹¬ë¼ê³  ìš”ì²­í•˜ëŠ” ì´ë²¤íŠ¸
     public static event Action<float> OnChangeTimeScale;
 
 
 
-    //SaveManagerÀÇ µñ¼Å³Ê¸® ¼³Á¤ ÀÌº¥Æ® ¹ßÇà
+    //SaveManagerì˜ ë”•ì…”ë„ˆë¦¬ ì„¤ì • ì´ë²¤íŠ¸ ë°œí–‰
     public static void InvokeSaveDicKeyRequested(SaveManager saveManager)
     {
         OnSaveDicKeyRequest?.Invoke(saveManager);
     }
 
-    //SavePoint¿¡¼­ ÀúÀåÇÏ±â Á÷Àü¿¡ º¸³»´Â ÀÌº¥Æ®
+    //SavePointì—ì„œ ì €ì¥í•˜ê¸° ì§ì „ì— ë³´ë‚´ëŠ” ì´ë²¤íŠ¸
     public static void InvokeSavePointNotice(SavePointSO savePointSO)
     {
         OnSavePointNotice?.Invoke(savePointSO);
     }
 
-    //ÀúÀåÇÏ¶ó´Â ÀÌº¥Æ®
+    //ì €ì¥í•˜ë¼ëŠ” ì´ë²¤íŠ¸
     public static void InvokeSaveRequest()
     {
         OnSaveRequest?.Invoke();
     }
-    //ÀúÀåÀÌ ³¡³µ´Ù´Â ÀÌº¥Æ®
+    //ì €ì¥ì´ ëë‚¬ë‹¤ëŠ” ì´ë²¤íŠ¸
     public static void InvokeSaveEnd()
     {
         OnSaveEnd?.Invoke();
     }
 
-    //¼¼ÀÌºêÆÄÀÏ ·Îµå ½ÃÀÛÇÏ¶ó´Â ÀÌº¥Æ®
+    //ì„¸ì´ë¸ŒíŒŒì¼ ë¡œë“œ ì‹œì‘í•˜ë¼ëŠ” ì´ë²¤íŠ¸
     public static void InvokeDataLoadStart(int num)
     {
         OnDataLoadStart?.Invoke(num);
     }
-    //¼¼ÀÌºêÆÄÀÏ ·Îµå ³¡³µ´Ù´Â ÀÌº¥Æ®
+    //ì„¸ì´ë¸ŒíŒŒì¼ ë¡œë“œ ëë‚¬ë‹¤ëŠ” ì´ë²¤íŠ¸
     public static void InvokeDataLoadFinished()
     {
         OnDataLoadFinished?.Invoke();
     }
 
-    //¼¼ÀÌºêÆÄÀÏÀÌ ¾ø´Ù¸é »ı¼ºÇÏ°í, ÀÖ´Ù¸é °¡Àå ÃÖ±Ù ¼¼ÀÌºêÆÄÀÏ ¿­µµ·Ï ÇÏ´Â ÀÌº¥Æ®
+    //ì„¸ì´ë¸ŒíŒŒì¼ì´ ì—†ë‹¤ë©´ ìƒì„±í•˜ê³ , ìˆë‹¤ë©´ ê°€ì¥ ìµœê·¼ ì„¸ì´ë¸ŒíŒŒì¼ ì—´ë„ë¡ í•˜ëŠ” ì´ë²¤íŠ¸
     public static void InvokeNewGameORLatestSave()
     {
         ONNewGameORLatestSave?.Invoke();
     }
     
-    //MapManager¿¡¼­ ÇØ´ç Scene¿¡¼­ÀÇ mapÀÇ minpos¿Í maxpos¸¦ °è»ê¿Ï·áÇß´Ù´Â ÀÌº¥Æ®
+    //MapManagerì—ì„œ í•´ë‹¹ Sceneì—ì„œì˜ mapì˜ minposì™€ maxposë¥¼ ê³„ì‚°ì™„ë£Œí–ˆë‹¤ëŠ” ì´ë²¤íŠ¸
     public static void InvokeGetMapPos(Vector3 minPos, Vector3 maxPos)
     {
         OnGetMapPos?.Invoke(minPos, maxPos);
     }
 
-    //GameManagerÇÑÅ× TimeScale ¹Ù²ã´Ş¶ó°í ¿äÃ»ÇÏ´Â ÀÌº¥Æ®
+    //GameManagerí•œí…Œ TimeScale ë°”ê¿”ë‹¬ë¼ê³  ìš”ì²­í•˜ëŠ” ì´ë²¤íŠ¸
     public static void InvokeChangeTimeScale(float timeScale)
     {
         OnChangeTimeScale?.Invoke(timeScale);

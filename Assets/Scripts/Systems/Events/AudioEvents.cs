@@ -1,29 +1,29 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class AudioEvents
 {
-    //SFX ¿äÃ»ÇÒ ¶§
+    //SFX ìš”ì²­í•  ë•Œ
     public static event Action<SFXType, Transform> OnSFXRequest;
-    //BGM ¿äÃ»ÇÒ ¶§
+    //BGM ìš”ì²­í•  ë•Œ
     public static event Action<BGMType, string> OnBGMRequest;
-    //ÇöÀç BGM Á¾·á ¿äÃ»ÇÒ ¶§
+    //í˜„ìž¬ BGM ì¢…ë£Œ ìš”ì²­í•  ë•Œ
     public static event Action OnBGMEnd;
 
 
-    //SFX ¿äÃ»ÇÒ ¶§
+    //SFX ìš”ì²­í•  ë•Œ
     public static void InvokeSFXRequest(SFXType key, Transform requestTransform)
     {
         OnSFXRequest?.Invoke(key, requestTransform);
     }
-    //BGM ¿äÃ»ÇÒ ¶§
+    //BGM ìš”ì²­í•  ë•Œ
     public static void InvokeBGMRequest(BGMType type, string key)
     {
         OnBGMRequest?.Invoke(type, key);
     }
-    //ÇöÀç BGM Á¾·á ¿äÃ»ÇÒ ¶§
+    //í˜„ìž¬ BGM ì¢…ë£Œ ìš”ì²­í•  ë•Œ
     public static void InvokeBGMEnd()
     {
         OnBGMEnd?.Invoke();

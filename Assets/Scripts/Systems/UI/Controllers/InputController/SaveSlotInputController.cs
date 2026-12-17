@@ -1,71 +1,71 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SaveSlotInputController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private SaveSlot saveSlot;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (saveSlot == null) saveSlot = transform.Find("UICanvas/SaveSlotPanel")?.GetComponent<SaveSlot>();
 
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //SaveSlotOpen ÀÌº¥Æ® ±¸µ¶
+        //SaveSlotOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnSaveSlotOpen += SaveSlotOpen;
-        //SaveSlotClose ÀÌº¥Æ® ±¸µ¶
+        //SaveSlotClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnSaveSlotClose += SaveSlotClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnCancel += ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnSubmit += Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnInteract += E;
     }
     private void OnDisable()
     {
-        //SaveSlotOpen ÀÌº¥Æ® ±¸µ¶
+        //SaveSlotOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnSaveSlotOpen -= SaveSlotOpen;
-        //SaveSlotClose ÀÌº¥Æ® ±¸µ¶
+        //SaveSlotClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnSaveSlotClose -= SaveSlotClose;
-        //ÀÌµ¿ ÀÌº¥Æ® ±¸µ¶
+        //ì´ë™ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnCancel -= ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnSubmit -= Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SaveSlot.OnInteract -= E;
     }
 
-    //SaveSlotOpen ÀÌº¥Æ® ±¸µ¶
+    //SaveSlotOpen ì´ë²¤íŠ¸ êµ¬ë…
     void SaveSlotOpen(InputContext sourceInputContext)
     {
         saveSlot.SaveSlotOpen(sourceInputContext);
     }
-    //SaveSlotClose ÀÌº¥Æ® ±¸µ¶
+    //SaveSlotClose ì´ë²¤íŠ¸ êµ¬ë…
     void SaveSlotClose(InputContext sourceInputContext)
     {
         saveSlot.SaveSlotClose(sourceInputContext);
     }
 
-    //Cancel ÀÌº¥Æ® ±¸µ¶
+    //Cancel ì´ë²¤íŠ¸ êµ¬ë…
     void ESC(bool esc)
     {
         if (esc)
             saveSlot.ESC(esc);
     }
-    //Submit ÀÌº¥Æ® ±¸µ¶
+    //Submit ì´ë²¤íŠ¸ êµ¬ë…
     void Enter(bool enter)
     {
         if (enter)
             saveSlot.Enter(enter);
     }
-    //Interact ÀÌº¥Æ® ±¸µ¶
+    //Interact ì´ë²¤íŠ¸ êµ¬ë…
     void E(bool e)
     {
         if (e)

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,13 +9,13 @@ public class EnemyReactionHandler : MonoBehaviour
     SpriteRenderer spriteRenderer;
     Animator animator;
 
-    //³Ë¹é °ü·Ã º¯¼ö
-    Vector2 KnockbackDir; //³Ë¹é ¹æÇâ
+    //ë„‰ë°± ê´€ë ¨ ë³€ìˆ˜
+    Vector2 KnockbackDir; //ë„‰ë°± ë°©í–¥
     float KnockbackPower;
 
-    //ÇÇ°İ »ö º¯°æµÇ´Â ½Ã°£ ÄÚ·çÆ¾
+    //í”¼ê²© ìƒ‰ ë³€ê²½ë˜ëŠ” ì‹œê°„ ì½”ë£¨í‹´
     Coroutine hitColorCoroutine;
-    //ÇÃ·¡±× º¯°æµÇ´Â ½Ã°£ ÄÚ·çÆ¾
+    //í”Œë˜ê·¸ ë³€ê²½ë˜ëŠ” ì‹œê°„ ì½”ë£¨í‹´
     Coroutine KnockbackFlagCouroutine;
 
 
@@ -30,22 +30,22 @@ public class EnemyReactionHandler : MonoBehaviour
     {
         KnockbackPower = FSM.enemyController.knockbackPower;
 
-        //³Ë¹é¹æÇâ ¼³Á¤
+        //ë„‰ë°±ë°©í–¥ ì„¤ì •
         SetKnockbackDir(hittedPos);
-        //³Ë¹é ÁÖ±â
+        //ë„‰ë°± ì£¼ê¸°
         rigid.AddForce(KnockbackDir * KnockbackPower, ForceMode2D.Impulse);
-        //³Ë¹é ÇÃ·¡±× º¯È­
+        //ë„‰ë°± í”Œë˜ê·¸ ë³€í™”
         CancelChangeFlag();
         KnockbackFlagCouroutine = StartCoroutine(ChangeKnockbackFlag());
 
-        // Åõ¸íµµ º¯È­
-        CancelhitColor(); //¸¸¾à ¿¬¼ÓÀ¸·Î ÇÇ°İµÉ °æ¿ì ÄÚ·çÆ¾ °ãÄ¡´Â°Å ¹æÁö
+        // íˆ¬ëª…ë„ ë³€í™”
+        CancelhitColor(); //ë§Œì•½ ì—°ì†ìœ¼ë¡œ í”¼ê²©ë  ê²½ìš° ì½”ë£¨í‹´ ê²¹ì¹˜ëŠ”ê±° ë°©ì§€
         hitColorCoroutine = StartCoroutine(ChangeColor(hitColorTime));
     }
     public void HitWithoutKnockback(float hitColorTime)
     {
-        // Åõ¸íµµ º¯È­
-        CancelhitColor(); //¸¸¾à ¿¬¼ÓÀ¸·Î ÇÇ°İµÉ °æ¿ì ÄÚ·çÆ¾ °ãÄ¡´Â°Å ¹æÁö
+        // íˆ¬ëª…ë„ ë³€í™”
+        CancelhitColor(); //ë§Œì•½ ì—°ì†ìœ¼ë¡œ í”¼ê²©ë  ê²½ìš° ì½”ë£¨í‹´ ê²¹ì¹˜ëŠ”ê±° ë°©ì§€
         StartCoroutine(ChangeColor(hitColorTime));
     }
     void SetKnockbackDir(Vector2 hittedPos)
@@ -54,18 +54,18 @@ public class EnemyReactionHandler : MonoBehaviour
     }
     IEnumerator ChangeKnockbackFlag()
     {
-        //ÇÇ°İ ½Ã ³Ë¹é»óÅÂÇÃ·¡±× ¼³Á¤
+        //í”¼ê²© ì‹œ ë„‰ë°±ìƒíƒœí”Œë˜ê·¸ ì„¤ì •
         FSM.enemyController.isKnockbacked = true;
 
-        // knockbackCantMoveTime¸¸Å­ ±â´Ù·È´Ù°¡
+        // knockbackCantMoveTimeë§Œí¼ ê¸°ë‹¤ë ¸ë‹¤ê°€
         yield return new WaitForSeconds(FSM.enemyController.knockbackCantMoveTime);
 
-        //³Ë¹é»óÅÂÇÃ·¡±× ¾÷µ¥ÀÌÆ®
+        //ë„‰ë°±ìƒíƒœí”Œë˜ê·¸ ì—…ë°ì´íŠ¸
         FSM.enemyController.isKnockbacked = false;
     }
     void CancelChangeFlag()
     {
-        // ±âÁ¸ Å¸ÀÌ¸Ó Ãë¼Ò
+        // ê¸°ì¡´ íƒ€ì´ë¨¸ ì·¨ì†Œ
         if (KnockbackFlagCouroutine != null)
         {
             StopCoroutine(KnockbackFlagCouroutine);
@@ -73,18 +73,18 @@ public class EnemyReactionHandler : MonoBehaviour
     }
     IEnumerator ChangeColor(float hitColorTime)
     {
-        //ÇÇ°İ ½Ã ¹İÅõ¸íÇÏ°Ô µÊ
+        //í”¼ê²© ì‹œ ë°˜íˆ¬ëª…í•˜ê²Œ ë¨
         spriteRenderer.color = new Color(1, 1, 1, 0.4f);
 
-        // hitColorTime¸¸Å­ ±â´Ù·È´Ù°¡
+        // hitColorTimeë§Œí¼ ê¸°ë‹¤ë ¸ë‹¤ê°€
         yield return new WaitForSeconds(hitColorTime);
 
-        //ÇÇ°İ ½Ã ¹İÅõ¸íÇÏ°Ô µÇ¾ú´ø°Å µÇµ¹¸®±â
+        //í”¼ê²© ì‹œ ë°˜íˆ¬ëª…í•˜ê²Œ ë˜ì—ˆë˜ê±° ë˜ëŒë¦¬ê¸°
         spriteRenderer.color = new Color(1, 1, 1, 1f);
     }
     void CancelhitColor()
     {
-        // ±âÁ¸ Å¸ÀÌ¸Ó Ãë¼Ò
+        // ê¸°ì¡´ íƒ€ì´ë¨¸ ì·¨ì†Œ
         if (hitColorCoroutine != null)
         {
             StopCoroutine(hitColorCoroutine);

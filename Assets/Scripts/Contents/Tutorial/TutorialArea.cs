@@ -1,14 +1,14 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TutorialArea : MonoBehaviour
 {
-    //µî·ÏµÈ Æ©Åä¸®¾ó ¸Ş½ÃÁö
+    //ë“±ë¡ëœ íŠœí† ë¦¬ì–¼ ë©”ì‹œì§€
     public TutorialMessageSO tutorialMessage;
     bool isPlayerInside;
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
         InputEvents.OnContextUpdate += CheckTutorialUIReOpen;
@@ -18,7 +18,7 @@ public class TutorialArea : MonoBehaviour
         InputEvents.OnContextUpdate -= CheckTutorialUIReOpen;
 
     }
-    //Context°¡ ¹Ù²ğ ¶§ ±×°Ô Player¿´°í, ÇÃ·¹ÀÌ¾î°¡ Trigger ¾È¿¡ À§Ä¡ÇÒ ¶§ ´Ù½Ã Æ©Åä¸®¾ó ¸Ş½ÃÁö ¶ßµµ·Ï ÇÏ´Â ¸Ş¼Òµå
+    //Contextê°€ ë°”ë€” ë•Œ ê·¸ê²Œ Playerì˜€ê³ , í”Œë ˆì´ì–´ê°€ Trigger ì•ˆì— ìœ„ì¹˜í•  ë•Œ ë‹¤ì‹œ íŠœí† ë¦¬ì–¼ ë©”ì‹œì§€ ëœ¨ë„ë¡ í•˜ëŠ” ë©”ì†Œë“œ
     void CheckTutorialUIReOpen(InputContext context)
     {
         if((context == InputContext.Player) && isPlayerInside)

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -7,27 +7,27 @@ using UnityEngine.UI;
 
 public class Fade : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private Image image;
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     public InputContext thisContext = InputContext.Fade;
 
-    //Fade Á¶ÀÛ °ü·Ã º¯¼ö
+    //Fade ì¡°ì‘ ê´€ë ¨ ë³€ìˆ˜
     Stack<GameObject> panelStack = new Stack<GameObject>();
     GameObject currentPanel;
 
-    //Fade½Ã°£
+    //Fadeì‹œê°„
     float fadeTime;
 
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (image == null) image = transform.Find("Image")?.GetComponent<Image>();
     }
 
-    //¾îµğ¼±°¡ Fade ÆĞ³ÎÀ» ¿­¾úÀ» ¶§
+    //ì–´ë””ì„ ê°€ Fade íŒ¨ë„ì„ ì—´ì—ˆì„ ë•Œ
     public void FadeOpen(float fadeT, FadeDirection fadeDirection)
     {
         UIPanelController.OpenPanel(panelStack, ref currentPanel, gameObject, gameObject);
@@ -35,12 +35,12 @@ public class Fade : MonoBehaviour
         fadeTime = fadeT;
         if(fadeDirection == FadeDirection.FadeOut)
         {
-            //ÆäÀÌµå ¾Æ¿ô
+            //í˜ì´ë“œ ì•„ì›ƒ
             StartCoroutine(StartFade(0f, 1f, fadeTime, FadeDirection.FadeOut));
         }
         else
         {
-            //ÆäÀÌµå ÀÎ
+            //í˜ì´ë“œ ì¸
             StartCoroutine(StartFade(1f, 0f, fadeTime, FadeDirection.FadeIn));
         }
 
@@ -62,18 +62,18 @@ public class Fade : MonoBehaviour
 
         while (elapsed < fadeTime)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
             float t = elapsed / fadeTime;
             color.a = Mathf.Lerp(startAlpha, endAlpha, t);
             image.color = color;
             yield return null;
         }
 
-        // ¸¶Áö¸· ¾ËÆÄ Á¤È®È÷ ÁöÁ¤
+        // ë§ˆì§€ë§‰ ì•ŒíŒŒ ì •í™•íˆ ì§€ì •
         color.a = endAlpha;
         image.color = color;
 
-        //ÆäÀÌµåÀÎÀÏ °æ¿ì
+        //í˜ì´ë“œì¸ì¼ ê²½ìš°
         if(fadeDir == FadeDirection.FadeIn)
         {
             FadeClose();

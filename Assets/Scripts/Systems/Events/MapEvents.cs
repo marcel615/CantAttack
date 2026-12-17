@@ -1,45 +1,45 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class MapEvents
 {
-    //MapManager°¡ ½ºÆùµÉ ¶§
+    //MapManagerê°€ ìŠ¤í°ë  ë•Œ
     public static event Action<MapManager> OnMapManagerInstance;
-    //LocalMapManager°¡ ½ºÆùµÉ ¶§
+    //LocalMapManagerê°€ ìŠ¤í°ë  ë•Œ
     public static event Action<LocalMapManager> OnLocalMapManagerInit;
 
-    //»õ·Î ÁøÀÔÇÑ ¾À¿¡¼­ PlayerPosition°ª »õ·Î È¹µæÇßÀ» ¶§
+    //ìƒˆë¡œ ì§„ì…í•œ ì”¬ì—ì„œ PlayerPositionê°’ ìƒˆë¡œ íšë“í–ˆì„ ë•Œ
     public static event Action<Vector2> OnGetPlayerPos;
-    //¼¼ÀÌºê½½·Ô¿¡¼­ °ÔÀÓ¾ÀÀ¸·Î ·Îµå°¡ ¿Ï·áµÇ¾úÀ» ¶§
+    //ì„¸ì´ë¸ŒìŠ¬ë¡¯ì—ì„œ ê²Œì„ì”¬ìœ¼ë¡œ ë¡œë“œê°€ ì™„ë£Œë˜ì—ˆì„ ë•Œ
     public static event Action OnSavedSceneLoaded;
-    //ÇÃ·¹ÀÌ¾î°¡ ¸®½ºÆùÇØ¼­ °ÔÀÓ¾ÀÀ¸·Î ·Îµå°¡ ¿Ï·áµÇ¾úÀ» ¶§
+    //í”Œë ˆì´ì–´ê°€ ë¦¬ìŠ¤í°í•´ì„œ ê²Œì„ì”¬ìœ¼ë¡œ ë¡œë“œê°€ ì™„ë£Œë˜ì—ˆì„ ë•Œ
     public static event Action OnRespawnSceneLoaded;
 
 
-    //LocalMapManager°¡ ½ºÆùµÉ ¶§
+    //LocalMapManagerê°€ ìŠ¤í°ë  ë•Œ
     public static void InvokeMapManagerInstance(MapManager mapManager)
     {
         OnMapManagerInstance?.Invoke(mapManager);
     }
-    //LocalMapManager°¡ ½ºÆùµÉ ¶§
+    //LocalMapManagerê°€ ìŠ¤í°ë  ë•Œ
     public static void InvokeLocalMapManagerInit(LocalMapManager localMapManager)
     {
         OnLocalMapManagerInit?.Invoke(localMapManager);
     }
 
-    //»õ·Î ÁøÀÔÇÑ ¾À¿¡¼­ PlayerPosition°ª »õ·Î È¹µæÇßÀ» ¶§
+    //ìƒˆë¡œ ì§„ì…í•œ ì”¬ì—ì„œ PlayerPositionê°’ ìƒˆë¡œ íšë“í–ˆì„ ë•Œ
     public static void InvokeGetPlayerPos(Vector2 playerPos)
     {
         OnGetPlayerPos?.Invoke(playerPos);
     }
-    //¼¼ÀÌºê½½·Ô¿¡¼­ °ÔÀÓ¾ÀÀ¸·Î ·Îµå°¡ ¿Ï·áµÇ¾úÀ» ¶§
+    //ì„¸ì´ë¸ŒìŠ¬ë¡¯ì—ì„œ ê²Œì„ì”¬ìœ¼ë¡œ ë¡œë“œê°€ ì™„ë£Œë˜ì—ˆì„ ë•Œ
     public static void InvokeSavedSceneLoaded()
     {
         OnSavedSceneLoaded?.Invoke();
     }
-    //ÇÃ·¹ÀÌ¾î°¡ ¸®½ºÆùÇØ¼­ °ÔÀÓ¾ÀÀ¸·Î ·Îµå°¡ ¿Ï·áµÇ¾úÀ» ¶§
+    //í”Œë ˆì´ì–´ê°€ ë¦¬ìŠ¤í°í•´ì„œ ê²Œì„ì”¬ìœ¼ë¡œ ë¡œë“œê°€ ì™„ë£Œë˜ì—ˆì„ ë•Œ
     public static void InvokeRespawnSceneLoaded()
     {
         OnRespawnSceneLoaded?.Invoke();

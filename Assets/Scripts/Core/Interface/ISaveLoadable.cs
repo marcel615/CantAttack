@@ -1,8 +1,8 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//ÀúÀå ¹× ·Îµå ±â´É ÀÎÅÍÆäÀÌ½º
+//ì €ì¥ ë° ë¡œë“œ ê¸°ëŠ¥ ì¸í„°í˜ì´ìŠ¤
 public interface ISaveLoadable
 {
     string DicKey { get; }

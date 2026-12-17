@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,7 +7,7 @@ public class BootInitializer : MonoBehaviour
 {
     private void Start()
     {
-        // ¸Å´ÏÀú ÃÊ±âÈ­
+        // ë§¤ë‹ˆì € ì´ˆê¸°í™”
         //GameManager.Instance.Init();
         UIManager.Instance.Init();
         //SaveManager.Instance.Init();
@@ -18,7 +18,7 @@ public class BootInitializer : MonoBehaviour
         //EventManager.Instance.Init();
         //SceneTransitionManager.Instance.Init();
 
-        // ¸ŞÀÎ¸Ş´º ·Îµå
+        // ë©”ì¸ë©”ë‰´ ë¡œë“œ
         //StartCoroutine(OpenMainMenuAfterFade(SceneTransitionManager.Instance.fadeTime));
         SceneManager.LoadScene("MainMenu");
     }

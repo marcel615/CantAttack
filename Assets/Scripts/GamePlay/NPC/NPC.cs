@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,10 +7,10 @@ public class NPC : MonoBehaviour
     public GameObject interactableText;
     public string npcID;
 
-    //µî·ÏµÈ Æ©Åä¸®¾ó ¸Ş½ÃÁöµé
+    //ë“±ë¡ëœ íŠœí† ë¦¬ì–¼ ë©”ì‹œì§€ë“¤
     public List<NPCMessageSO> NPCMessages;
 
-    //ÇÃ·¹ÀÌ¾î¿Í ´ëÈ­ °ü·Ã º¯¼ö
+    //í”Œë ˆì´ì–´ì™€ ëŒ€í™” ê´€ë ¨ ë³€ìˆ˜
     Vector3 originalLocalScale;
     public bool isDialogueStart;
 
@@ -50,7 +50,7 @@ public class NPC : MonoBehaviour
         transform.localScale = scale;
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
         InputEvents.Dialogue.OnDialogueClose += OnDialogueClose;

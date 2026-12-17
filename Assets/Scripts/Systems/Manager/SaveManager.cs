@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -9,33 +9,33 @@ using UnityEngine.SceneManagement;
 
 public class SaveManager : MonoBehaviour
 {
-    //¿ÀºêÁ§Æ® Áßº¹Ã¼Å©¸¦ À§ÇÑ ÀÎ½ºÅÏ½º »ı¼º
+    //ì˜¤ë¸Œì íŠ¸ ì¤‘ë³µì²´í¬ë¥¼ ìœ„í•œ ì¸ìŠ¤í„´ìŠ¤ ìƒì„±
     public static SaveManager Instance;
 
-    //µñ¼Å³Ê¸®·Î SaveData ³» ¿©·¯ DataºĞ·ù °¡´ÉÇÏ°Ô ÇÏ±â
+    //ë”•ì…”ë„ˆë¦¬ë¡œ SaveData ë‚´ ì—¬ëŸ¬ Dataë¶„ë¥˜ ê°€ëŠ¥í•˜ê²Œ í•˜ê¸°
     Dictionary<string, ISaveLoadable> SaveLoadDic;
 
-    //ISaveLoadable ÀÎÅÍÆäÀÌ½º »ó¼ÓÇÑ ¿ÀºêÁ§Æ® °³¼ö
+    //ISaveLoadable ì¸í„°í˜ì´ìŠ¤ ìƒì†í•œ ì˜¤ë¸Œì íŠ¸ ê°œìˆ˜
     int ISaveLoadableSum;
     int ISaveLoadableCount = 0;
 
 
-    //Å×½ºÆ®ÀÎÁö È®ÀÎ 
+    //í…ŒìŠ¤íŠ¸ì¸ì§€ í™•ì¸
     bool isTestSave;
-    public int slotCount = 30; //¼¼ÀÌºêÆÄÀÏ °³¼ö 
+    public int slotCount = 30; //ì„¸ì´ë¸ŒíŒŒì¼ ê°œìˆ˜
 
-    //¼¼ÀÌºê&·Îµå Path °ü·Ã
-    string TestSavePath => Path.Combine(Application.dataPath, "TestSaveFolder");  //Å×½ºÆ® °æ·Î
-    string RealSavePath => Application.persistentDataPath;                        //½ÇÁ¦ °æ·Î
+    //ì„¸ì´ë¸Œ&ë¡œë“œ Path ê´€ë ¨
+    string TestSavePath => Path.Combine(Application.dataPath, "TestSaveFolder");  //í…ŒìŠ¤íŠ¸ ê²½ë¡œ
+    string RealSavePath => Application.persistentDataPath;                        //ì‹¤ì œ ê²½ë¡œ
 
-    //ÃÊ±â ¼¼ÀÌºê µ¥ÀÌÅÍ
-    public SaveDataSO testSaveData; //Å×½ºÆ® µ¥ÀÌÅÍ
-    public SaveDataSO realSaveData; //½ÇÁ¦ µ¥ÀÌÅÍ
+    //ì´ˆê¸° ì„¸ì´ë¸Œ ë°ì´í„°
+    public SaveDataSO testSaveData; //í…ŒìŠ¤íŠ¸ ë°ì´í„°
+    public SaveDataSO realSaveData; //ì‹¤ì œ ë°ì´í„°
 
 
-    //ÇöÀç Á¤ÇØÁø ¼¼ÀÌºê&·Îµå Path 
+    //í˜„ì¬ ì •í•´ì§„ ì„¸ì´ë¸Œ&ë¡œë“œ Path
     string NowSavePath;
-    //ÇöÀç ¼¼ÀÌºê&·Îµå¿¡ »ç¿ëµÉ µ¥ÀÌÅÍ
+    //í˜„ì¬ ì„¸ì´ë¸Œ&ë¡œë“œì— ì‚¬ìš©ë  ë°ì´í„°
     SaveData saveData;
 
 
@@ -43,44 +43,44 @@ public class SaveManager : MonoBehaviour
 
     private void Awake()
     {
-        // ±âÁ¸ ÀÎ½ºÅÏ½º°¡ Á¸ÀçÇÒ ¶§ && Áö±İ »õ·Î¿î ÀÎ½ºÅÏ½º°¡ »ı¼ºµÇ·Á°í ÇÒ ¶§
+        // ê¸°ì¡´ ì¸ìŠ¤í„´ìŠ¤ê°€ ì¡´ì¬í•  ë•Œ && ì§€ê¸ˆ ìƒˆë¡œìš´ ì¸ìŠ¤í„´ìŠ¤ê°€ ìƒì„±ë˜ë ¤ê³  í•  ë•Œ
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);    //Áßº¹µÇÁö ¾Êµµ·Ï Áö±İ »õ·Ó°Ô »ı¼ºµÇ´Â ³ğÀº ÆÄ±«½ÃÅ²´Ù
+            Destroy(gameObject);    //ì¤‘ë³µë˜ì§€ ì•Šë„ë¡ ì§€ê¸ˆ ìƒˆë¡­ê²Œ ìƒì„±ë˜ëŠ” ë†ˆì€ íŒŒê´´ì‹œí‚¨ë‹¤
             return;
         }
-        // ÀÎ½ºÅÏ½º Ã³À½ ÇÒ´ç
+        // ì¸ìŠ¤í„´ìŠ¤ ì²˜ìŒ í• ë‹¹
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        //µñ¼Å³Ê¸® ÃÊ±âÈ­
+        //ë”•ì…”ë„ˆë¦¬ ì´ˆê¸°í™”
         SaveLoadDic = new Dictionary<string, ISaveLoadable>();
 
-        //ISaveLoadable »ó¼ÓÇÑ ¿ÀºêÁ§Æ® ÃÑ °³¼ö ±¸ÇÏ±â
+        //ISaveLoadable ìƒì†í•œ ì˜¤ë¸Œì íŠ¸ ì´ ê°œìˆ˜ êµ¬í•˜ê¸°
         ISaveLoadableSum = GetSaveUnitCount();
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        SystemEvents.OnDataLoadStart += SaveFileLoadStart; //¼¼ÀÌºêÆÄÀÏ ·Îµå ½ÃÀÛÇÏ¶ó´Â ÀÌº¥Æ® ±¸µ¶
-        SystemEvents.OnSaveRequest += Save;     //ÀúÀåÇÏ¶ó´Â ÀÌº¥Æ® ±¸µ¶
+        SystemEvents.OnDataLoadStart += SaveFileLoadStart; //ì„¸ì´ë¸ŒíŒŒì¼ ë¡œë“œ ì‹œì‘í•˜ë¼ëŠ” ì´ë²¤íŠ¸ êµ¬ë…
+        SystemEvents.OnSaveRequest += Save;     //ì €ì¥í•˜ë¼ëŠ” ì´ë²¤íŠ¸ êµ¬ë…
         
-        SystemEvents.ONNewGameORLatestSave += NewGameORLatestSave; //¼¼ÀÌºêÆÄÀÏÀÌ ¾ø´Ù¸é »ı¼ºÇÏ°í, ÀÖ´Ù¸é °¡Àå ÃÖ±Ù ¼¼ÀÌºêÆÄÀÏ ¿­µµ·Ï ÇÏ´Â ÀÌº¥Æ®
+        SystemEvents.ONNewGameORLatestSave += NewGameORLatestSave; //ì„¸ì´ë¸ŒíŒŒì¼ì´ ì—†ë‹¤ë©´ ìƒì„±í•˜ê³ , ìˆë‹¤ë©´ ê°€ì¥ ìµœê·¼ ì„¸ì´ë¸ŒíŒŒì¼ ì—´ë„ë¡ í•˜ëŠ” ì´ë²¤íŠ¸
     }
     private void OnDisable()
     {
-        SystemEvents.OnDataLoadStart -= SaveFileLoadStart; //¼¼ÀÌºêÆÄÀÏ ·Îµå ½ÃÀÛÇÏ¶ó´Â ÀÌº¥Æ® ±¸µ¶
-        SystemEvents.OnSaveRequest -= Save;     //ÀúÀåÇÏ¶ó´Â ÀÌº¥Æ® ±¸µ¶
+        SystemEvents.OnDataLoadStart -= SaveFileLoadStart; //ì„¸ì´ë¸ŒíŒŒì¼ ë¡œë“œ ì‹œì‘í•˜ë¼ëŠ” ì´ë²¤íŠ¸ êµ¬ë…
+        SystemEvents.OnSaveRequest -= Save;     //ì €ì¥í•˜ë¼ëŠ” ì´ë²¤íŠ¸ êµ¬ë…
 
-        SystemEvents.ONNewGameORLatestSave -= NewGameORLatestSave; //¼¼ÀÌºêÆÄÀÏÀÌ ¾ø´Ù¸é »ı¼ºÇÏ°í, ÀÖ´Ù¸é °¡Àå ÃÖ±Ù ¼¼ÀÌºêÆÄÀÏ ¿­µµ·Ï ÇÏ´Â ÀÌº¥Æ®
+        SystemEvents.ONNewGameORLatestSave -= NewGameORLatestSave; //ì„¸ì´ë¸ŒíŒŒì¼ì´ ì—†ë‹¤ë©´ ìƒì„±í•˜ê³ , ìˆë‹¤ë©´ ê°€ì¥ ìµœê·¼ ì„¸ì´ë¸ŒíŒŒì¼ ì—´ë„ë¡ í•˜ëŠ” ì´ë²¤íŠ¸
     }
     /// <Load>
-    //¼¼ÀÌºêÆÄÀÏ ·Îµå ½ÃÀÛ
+    //ì„¸ì´ë¸ŒíŒŒì¼ ë¡œë“œ ì‹œì‘
     void SaveFileLoadStart(int num)
     {
         isTestSave = GameManager.Instance.isTest;
-        //ÃÊ±â°ªÀ¸·Î Å×½ºÆ® or ½ÇÁ¦ ¼±ÅÃÇÏ°í NowSavePath ÁöÁ¤ ÈÄ CheckSaveFile() ½ÇÇà
+        //ì´ˆê¸°ê°’ìœ¼ë¡œ í…ŒìŠ¤íŠ¸ or ì‹¤ì œ ì„ íƒí•˜ê³  NowSavePath ì§€ì • í›„ CheckSaveFile() ì‹¤í–‰
         if (isTestSave)
         {
             string fileName = $"TestSaveFile{num}.json";
@@ -95,7 +95,7 @@ public class SaveManager : MonoBehaviour
         }
 
     }
-    //Json ÆÄÀÏÀÌ °æ·Î¿¡ ÀÖÀ¸¸é saveData ÇÒ´ç, ¾øÀ¸¸é jsonÆÄÀÏ »ı¼ºÇÏ°í saveData ÇÒ´ç
+    //Json íŒŒì¼ì´ ê²½ë¡œì— ìˆìœ¼ë©´ saveData í• ë‹¹, ì—†ìœ¼ë©´ jsoníŒŒì¼ ìƒì„±í•˜ê³  saveData í• ë‹¹
     void CheckSaveFile(SaveData saveDataSO)
     {
         if (File.Exists(NowSavePath))
@@ -113,10 +113,10 @@ public class SaveManager : MonoBehaviour
     }
     void MakeDicKeyAndLoad()
     {
-        //µñ¼Å³Ê¸® ¿Ï¼ºÀ» À§ÇØ ÀÌº¥Æ® ¹ßÇà
+        //ë”•ì…”ë„ˆë¦¬ ì™„ì„±ì„ ìœ„í•´ ì´ë²¤íŠ¸ ë°œí–‰
         SystemEvents.InvokeSaveDicKeyRequested(this);
     }
-    //µñ¼Å³Ê¸® ¼³Á¤
+    //ë”•ì…”ë„ˆë¦¬ ì„¤ì •
     public void GetDicKey(ISaveLoadable saveLoadable)
     {
         if (!SaveLoadDic.ContainsKey(saveLoadable.DicKey))
@@ -125,17 +125,17 @@ public class SaveManager : MonoBehaviour
         }
         else
         {
-            //SaveLoadDicÀÇ ÀúÀåµÈ key°¡ Áßº¹µÉ °æ¿ì
+            //SaveLoadDicì˜ ì €ì¥ëœ keyê°€ ì¤‘ë³µë  ê²½ìš°
         }
         ISaveLoadableCount++;
-        //¸ğµç ÀÎÅÍÆäÀÌ½º µñ¼Å³Ê¸® ¿Ï¼ºµÇ¸é Load() ½ÇÇàÇÏµµ·Ï
+        //ëª¨ë“  ì¸í„°í˜ì´ìŠ¤ ë”•ì…”ë„ˆë¦¬ ì™„ì„±ë˜ë©´ Load() ì‹¤í–‰í•˜ë„ë¡
         if (ISaveLoadableCount == ISaveLoadableSum)
         {
             Load(saveData);
             ISaveLoadableCount = 0;
         }
     }
-    //saveData ·ÎµåÇÏ±â
+    //saveData ë¡œë“œí•˜ê¸°
     public void Load(SaveData saveData)
     {
         SaveLoadDic["PlayerSaveHandler"].Load(saveData.playerSaveData);
@@ -144,27 +144,27 @@ public class SaveManager : MonoBehaviour
         SaveLoadDic["GameEventSaveHandler"].Load(saveData.gameEventSaveData);
 
 
-        //Debug.Log("·Îµå ¿Ï!");
+        //Debug.Log("ë¡œë“œ ì™„!");
         //Test
         //SceneManager.LoadScene("Map1");
-        //µ¥ÀÌÅÍ ·Îµå ¿Ï·áÇß´Ù´Â ÀÌº¥Æ® ¹ßÇà
+        //ë°ì´í„° ë¡œë“œ ì™„ë£Œí–ˆë‹¤ëŠ” ì´ë²¤íŠ¸ ë°œí–‰
         SystemEvents.InvokeDataLoadFinished();
     }
     /// </Load>
 
     /// <Save>
-    //ÀúÀåÇÏ¶ó´Â ÀÌº¥Æ® µé¾î¿À¸é ½ÇÇà
+    //ì €ì¥í•˜ë¼ëŠ” ì´ë²¤íŠ¸ ë“¤ì–´ì˜¤ë©´ ì‹¤í–‰
     void Save()
     {
         saveData = GetSaveData();
-        //saveData¸¦ JsonÆÄÀÏ¿¡ µ¤¾î¾²±â ÀÛ¾÷
+        //saveDataë¥¼ JsoníŒŒì¼ì— ë®ì–´ì“°ê¸° ì‘ì—…
         string json = JsonUtility.ToJson(saveData, true);
         File.WriteAllText(NowSavePath, json);
 
-        //¼¼ÀÌºê ³¡³ª¸é ÀÌº¥Æ® ¹ßÇà
+        //ì„¸ì´ë¸Œ ëë‚˜ë©´ ì´ë²¤íŠ¸ ë°œí–‰
         SystemEvents.InvokeSaveEnd();
     }
-    //ºĞ»êµÈ SaveData °¡Á®¿Í¼­ Á¤½Ä SaveData ¸¸µé±â
+    //ë¶„ì‚°ëœ SaveData ê°€ì ¸ì™€ì„œ ì •ì‹ SaveData ë§Œë“¤ê¸°
     public SaveData GetSaveData()
     {
         return new SaveData
@@ -179,7 +179,7 @@ public class SaveManager : MonoBehaviour
     /// </Save>
     
 
-    //¼¼ÀÌºêÆÄÀÏÀÌ ¾ø´Ù¸é »ı¼ºÇÏ°í, ÀÖ´Ù¸é °¡Àå ÃÖ±Ù ¼¼ÀÌºêÆÄÀÏ ¿­µµ·Ï ÇÏ´Â ÀÌº¥Æ®
+    //ì„¸ì´ë¸ŒíŒŒì¼ì´ ì—†ë‹¤ë©´ ìƒì„±í•˜ê³ , ìˆë‹¤ë©´ ê°€ì¥ ìµœê·¼ ì„¸ì´ë¸ŒíŒŒì¼ ì—´ë„ë¡ í•˜ëŠ” ì´ë²¤íŠ¸
     void NewGameORLatestSave()
     {
         isTestSave = GameManager.Instance.isTest;
@@ -190,7 +190,7 @@ public class SaveManager : MonoBehaviour
 
         DateTime latestTime = DateTime.MinValue;
 
-        //°¡Àå ÃÖ±Ù ¼¼ÀÌºêÆÄÀÏÀÌ Á¸ÀçÇÏ¸é latestIndex°ª °»½Å
+        //ê°€ì¥ ìµœê·¼ ì„¸ì´ë¸ŒíŒŒì¼ì´ ì¡´ì¬í•˜ë©´ latestIndexê°’ ê°±ì‹ 
         for (int i = 1; i < slotCount + 1; i++)
         {
             if (isTestSave)
@@ -213,12 +213,12 @@ public class SaveManager : MonoBehaviour
                 }
             }
         }
-        //New Game ÀÏ ¶§
+        //New Game ì¼ ë•Œ
         if (latestIndex == -1)
         {
             SystemEvents.InvokeDataLoadStart(1);
         }
-        //°¡Àå ÃÖ±Ù ¼¼ÀÌºêÆÄÀÏ ¿­ ¶§
+        //ê°€ì¥ ìµœê·¼ ì„¸ì´ë¸ŒíŒŒì¼ ì—´ ë•Œ
         else
         {
             SystemEvents.InvokeDataLoadStart(latestIndex);
@@ -226,7 +226,7 @@ public class SaveManager : MonoBehaviour
 
     }
 
-    //SaveData ³»¿¡ ISaveLoadable »ó¼ÓÇÑ ¿ÀºêÁ§Æ® °³¼ö ±¸ÇÏ±â
+    //SaveData ë‚´ì— ISaveLoadable ìƒì†í•œ ì˜¤ë¸Œì íŠ¸ ê°œìˆ˜ êµ¬í•˜ê¸°
     int GetSaveUnitCount()
     {
         var fields = typeof(SaveData).GetFields(BindingFlags.Public | BindingFlags.Instance);

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -6,30 +6,30 @@ using UnityEngine;
 public class Dialogue : MonoBehaviour
 {
 
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private TextMeshProUGUI TextArea;
 
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     InputContext thisContext = InputContext.Dialogue;
     InputContext beforeContext;
 
-    //Dialogue Á¶ÀÛ °ü·Ã º¯¼ö
+    //Dialogue ì¡°ì‘ ê´€ë ¨ ë³€ìˆ˜
     Stack<GameObject> panelStack = new Stack<GameObject>();
     GameObject currentPanel;
 
-    //Ãâ·ÂÇÒ ¸Ş½ÃÁöµé
+    //ì¶œë ¥í•  ë©”ì‹œì§€ë“¤
     List<string> messages = new List<string>();
     int messagesCount;
     int messagesMax;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (TextArea == null) TextArea = transform.Find("DialgueMessage")?.GetComponent<TextMeshProUGUI>();
     }
 
-    //¾îµğ¼±°¡ Dialogue ÆĞ³ÎÀ» ¿­¾úÀ» ¶§
+    //ì–´ë””ì„ ê°€ Dialogue íŒ¨ë„ì„ ì—´ì—ˆì„ ë•Œ
     public void DialogueOpen(InputContext sourceInputContext, List<string> msg)
     {
         beforeContext = sourceInputContext;
@@ -46,18 +46,18 @@ public class Dialogue : MonoBehaviour
     {
         if (panelStack.Count > 0)
         {
-            //µÚ·Î°¡±â
+            //ë’¤ë¡œê°€ê¸°
             UIPanelController.Back(panelStack, ref currentPanel);
         }
         else
         {
-            //´İ±â
+            //ë‹«ê¸°
             InputEvents.Dialogue.InvokeDialogueClose();
             UIPanelController.Close(ref currentPanel, gameObject);
             InputEvents.InvokeContextUpdate(InputContext.Player);
         }
     }
-    //Enter¶û E µÑ ´Ù ´ë»ç ³Ñ±â±â ÀÛ¾÷ ±¸ÇöÇÏ±â
+    //Enterë‘ E ë‘˜ ë‹¤ ëŒ€ì‚¬ ë„˜ê¸°ê¸° ì‘ì—… êµ¬í˜„í•˜ê¸°
     public void Enter(bool enter)
     {
         CheckMessageMax();
@@ -80,7 +80,7 @@ public class Dialogue : MonoBehaviour
     }
     void CheckMessageMax()
     {
-        //message ´Ù ÀĞÀ½
+        //message ë‹¤ ì½ìŒ
         if (messagesCount == (messagesMax - 1))
         {
             messagesCount = 0;

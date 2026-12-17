@@ -1,45 +1,45 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class ShieldInventoryInputEvents
 {
-    //ShieldInventory UI¿¡ Á¢±ÙÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //ShieldInventory UIì— ì ‘ê·¼í•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public event Action<InputContext> OnShieldInventoryOpen;
-    //ShieldInventory UI¸¦ ´İ±â À§ÇÑ ÀÌº¥Æ®
+    //ShieldInventory UIë¥¼ ë‹«ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public event Action<InputContext> OnShieldInventoryClose;
 
-    //ESC ÀÌº¥Æ® (³ª°¡±â, ¸Ş´º ¿­±â)
+    //ESC ì´ë²¤íŠ¸ (ë‚˜ê°€ê¸°, ë©”ë‰´ ì—´ê¸°)
     public event Action<bool> OnCancel;
-    //Enter ÀÌº¥Æ® (¼±ÅÃ)
+    //Enter ì´ë²¤íŠ¸ (ì„ íƒ)
     public event Action<bool> OnSubmit;
-    //E ÀÌº¥Æ® (È¹µæ, ¼±ÅÃ)
+    //E ì´ë²¤íŠ¸ (íšë“, ì„ íƒ)
     public event Action<bool> OnInteract;
 
 
-    //ShieldInventory UI¿¡ Á¢±ÙÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //ShieldInventory UIì— ì ‘ê·¼í•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public void InvokeShieldInventoryOpen(InputContext sourceInputContext)
     {
         OnShieldInventoryOpen?.Invoke(sourceInputContext);
     }
-    //ShieldInventory UI¸¦ ´İ±â À§ÇÑ ÀÌº¥Æ®
+    //ShieldInventory UIë¥¼ ë‹«ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public void InvokeShieldInventoryClose(InputContext sourceInputContext)
     {
         OnShieldInventoryClose?.Invoke(sourceInputContext);
     }
 
-    //ESC ÀÌº¥Æ® (³ª°¡±â, ¸Ş´º ¿­±â)
+    //ESC ì´ë²¤íŠ¸ (ë‚˜ê°€ê¸°, ë©”ë‰´ ì—´ê¸°)
     public void InvokeCancel(bool esc)
     {
         OnCancel?.Invoke(esc);
     }
-    //Enter ÀÌº¥Æ® (¼±ÅÃ)
+    //Enter ì´ë²¤íŠ¸ (ì„ íƒ)
     public void InvokeSubmit(bool enter)
     {
         OnSubmit?.Invoke(enter);
     }
-    //E ÀÌº¥Æ® (È¹µæ, ¼±ÅÃ)
+    //E ì´ë²¤íŠ¸ (íšë“, ì„ íƒ)
     public void InvokeInteract(bool e)
     {
         OnInteract?.Invoke(e);

@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+ï»¿#if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
 
@@ -9,22 +9,22 @@ public class ParryModeDataSOEditor : Editor
     {
         var so = (ParryModeDataSO)target;
 
-        //°øÅë ÇÊµå
-        EditorGUILayout.LabelField("ÆĞ¸® ¸ğµå ±âº» Á¤º¸", EditorStyles.boldLabel);
+        //ê³µí†µ í•„ë“œ
+        EditorGUILayout.LabelField("íŒ¨ë¦¬ ëª¨ë“œ ê¸°ë³¸ ì •ë³´", EditorStyles.boldLabel);
 
-        so.parryModeID = EditorGUILayout.TextField("ÆĞ¸® ¸ğµå ID", so.parryModeID);
-        so.parryModeType = (ParryModeType)EditorGUILayout.EnumPopup("ÆĞ¸® ¸ğµå Å¸ÀÔ", so.parryModeType);
-        so.equipIconPrefab = (GameObject)EditorGUILayout.ObjectField("ÆĞ¸® ¸ğµå ÀåÂø ¾ÆÀÌÄÜ", so.equipIconPrefab, typeof(GameObject), false);
-        so.inventoryIconPrefab = (GameObject)EditorGUILayout.ObjectField("ÆĞ¸® ¸ğµå ÀÎº¥Åä¸® ¾ÆÀÌÄÜ", so.inventoryIconPrefab, typeof(GameObject), false);
+        so.parryModeID = EditorGUILayout.TextField("íŒ¨ë¦¬ ëª¨ë“œ ID", so.parryModeID);
+        so.parryModeType = (ParryModeType)EditorGUILayout.EnumPopup("íŒ¨ë¦¬ ëª¨ë“œ íƒ€ì…", so.parryModeType);
+        so.equipIconPrefab = (GameObject)EditorGUILayout.ObjectField("íŒ¨ë¦¬ ëª¨ë“œ ì¥ì°© ì•„ì´ì½˜", so.equipIconPrefab, typeof(GameObject), false);
+        so.inventoryIconPrefab = (GameObject)EditorGUILayout.ObjectField("íŒ¨ë¦¬ ëª¨ë“œ ì¸ë²¤í† ë¦¬ ì•„ì´ì½˜", so.inventoryIconPrefab, typeof(GameObject), false);
 
         EditorGUILayout.Space();
 
         switch (so.parryModeType)
         {
             case ParryModeType.Directional:
-                so.directional.slowModeScale = EditorGUILayout.FloatField("½½·Î¿ì ¸ğµå Á¤µµ", so.directional.slowModeScale);
-                so.directional.confirmDelay = EditorGUILayout.FloatField("¹æÇâ È®Á¤ ½Ã°£", so.directional.confirmDelay);
-                so.directional.maxWaitTime = EditorGUILayout.FloatField("ÃÖ´ë ÀÔ·Â ´ë±â ½Ã°£", so.directional.maxWaitTime);
+                so.directional.slowModeScale = EditorGUILayout.FloatField("ìŠ¬ë¡œìš° ëª¨ë“œ ì •ë„", so.directional.slowModeScale);
+                so.directional.confirmDelay = EditorGUILayout.FloatField("ë°©í–¥ í™•ì • ì‹œê°„", so.directional.confirmDelay);
+                so.directional.maxWaitTime = EditorGUILayout.FloatField("ìµœëŒ€ ì…ë ¥ ëŒ€ê¸° ì‹œê°„", so.directional.maxWaitTime);
                 break;
         }
 

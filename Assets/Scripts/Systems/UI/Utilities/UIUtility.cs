@@ -1,17 +1,17 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public static class UIUtility
 {
-    //EÅ°¸¦ EnterÅ°¿Í ¶È°°ÀÌ »ç¿ëÇÏ´Â °æ¿ì¿¡ »ç¿ë
+    //Eí‚¤ë¥¼ Enterí‚¤ì™€ ë˜‘ê°™ì´ ì‚¬ìš©í•˜ëŠ” ê²½ìš°ì— ì‚¬ìš©
     public static void TriggerSelectAction()
     {
-        //Æ÷Ä¿½ÌµÈ ¿ÀºêÁ§Æ® ÇÒ´ç
+        //í¬ì»¤ì‹±ëœ ì˜¤ë¸Œì íŠ¸ í• ë‹¹
         GameObject selected = EventSystem.current.currentSelectedGameObject;
         Button selectedButton = selected?.GetComponent<Button>();
 
-        //Æ÷Ä¿½ÌµÈ ¿ÀºêÁ§Æ® Å¬¸¯
+        //í¬ì»¤ì‹±ëœ ì˜¤ë¸Œì íŠ¸ í´ë¦­
         if (selectedButton != null)
         {
             selectedButton?.onClick.Invoke();

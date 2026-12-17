@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,37 +13,37 @@ public class RoomGate : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //¹® Active ¿äÃ» ÀÌº¥Æ®
+        //ë¬¸ Active ìš”ì²­ ì´ë²¤íŠ¸
         GameEvents.OnRoomGateActive += OnGateActive;
-        //¹® DeActive ¿äÃ» ÀÌº¥Æ®
+        //ë¬¸ DeActive ìš”ì²­ ì´ë²¤íŠ¸
         GameEvents.OnRoomGateDeActive += OnGateDeActive;
     }
     private void OnDisable()
     {
-        //¹® Active ¿äÃ» ÀÌº¥Æ®
+        //ë¬¸ Active ìš”ì²­ ì´ë²¤íŠ¸
         GameEvents.OnRoomGateActive -= OnGateActive;
-        //¹® DeActive ¿äÃ» ÀÌº¥Æ®
+        //ë¬¸ DeActive ìš”ì²­ ì´ë²¤íŠ¸
         GameEvents.OnRoomGateDeActive -= OnGateDeActive;
     }
     void OnGateActive(string eventID)
     {
-        //SFX Àç»ı
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.DoorClose, transform);
 
-        //¹® ´İÈû
+        //ë¬¸ ë‹«í˜
         animator.SetTrigger("isActivate");
         deActivatedCollider.enabled = false;
         ActivatedCollider.enabled = true;
     }
     void OnGateDeActive(string eventID)
     {
-        //SFX Àç»ı
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.DoorOpen, transform);
 
-        //¹® ¿­¸²
+        //ë¬¸ ì—´ë¦¼
         animator.SetTrigger("isDeActivate");
         deActivatedCollider.enabled = true;
         ActivatedCollider.enabled = false;

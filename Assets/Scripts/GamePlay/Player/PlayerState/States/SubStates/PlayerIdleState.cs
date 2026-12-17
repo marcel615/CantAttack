@@ -1,16 +1,16 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerIdleState : PlayerState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
 
-    //idle °ü·Ã Controller º¯¼ö
+    //idle ê´€ë ¨ Controller ë³€ìˆ˜
 
-    //idle °ü·Ã º¯¼ö
+    //idle ê´€ë ¨ ë³€ìˆ˜
 
     private void Awake()
     {
@@ -28,7 +28,7 @@ public class PlayerIdleState : PlayerState
     {
         if (FSM.playerController.H == 0)
         {
-            rigid.velocity = new Vector2(0, rigid.velocity.y);
+            rigid.linearVelocity = new Vector2(0, rigid.linearVelocity.y);
             animator.SetBool("isMoving", false);
         }
         //rigid.velocity = new Vector2(0, rigid.velocity.y);

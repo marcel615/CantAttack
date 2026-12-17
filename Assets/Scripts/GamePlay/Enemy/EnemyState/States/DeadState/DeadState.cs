@@ -1,10 +1,10 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class DeadState : EnemyState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     SpriteRenderer spriteRenderer; 
     Animator animator;
 
@@ -17,14 +17,14 @@ public class DeadState : EnemyState
 
     public override void Enter()
     {
-        //SFX Àç»ı
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.Enemy_Dead, transform);
 
-        //Äİ¶óÀÌ´õ ²ô±â
+        //ì½œë¼ì´ë” ë„ê¸°
         FSM.enemyController.DeadDisableColliders();
-        //Dead ½Ã ¹İÅõ¸íÇÏ°Ô µÊ
+        //Dead ì‹œ ë°˜íˆ¬ëª…í•˜ê²Œ ë¨
         spriteRenderer.color = new Color(1, 1, 1, 0.4f);
-        //Dead ¾Ö´Ï¸ŞÀÌ¼Ç ½ÇÇà
+        //Dead ì• ë‹ˆë©”ì´ì…˜ ì‹¤í–‰
         animator.SetBool("isDead", true);
     }
     public override void UpdateState()

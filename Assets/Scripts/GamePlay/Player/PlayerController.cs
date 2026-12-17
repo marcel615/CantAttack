@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -7,80 +7,80 @@ using UnityEngine.XR;
 
 public class PlayerController : MonoBehaviour
 {
-    //¿ÀºêÁ§Æ® Áßº¹Ã¼Å©¸¦ À§ÇÑ ÀÎ½ºÅÏ½º »ı¼º
+    //ì˜¤ë¸Œì íŠ¸ ì¤‘ë³µì²´í¬ë¥¼ ìœ„í•œ ì¸ìŠ¤í„´ìŠ¤ ìƒì„±
     public static PlayerController Instance;
 
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     SpriteRenderer spriteRenderer;
     PlayerFSM FSM;
 
-    //³» ÀÚ½Ä ¿ÀºêÁ§Æ® °ü·Ã
+    //ë‚´ ìì‹ ì˜¤ë¸Œì íŠ¸ ê´€ë ¨
     public Transform groundCheckObj;
     public CapsuleCollider2D playerHitBoxCollider;
     public Transform cameraFollowTransform;
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     public InputContext thisContext = InputContext.Player;
 
-    //¼¼ÀÌºê, ·Îµå º¯¼ö
+    //ì„¸ì´ë¸Œ, ë¡œë“œ ë³€ìˆ˜
     public int MaxHP;
     public int CurrentHP;
     public Vector2 savePosition;
     public bool isDoubleJumpUnlocked;
 
-    //»óÅÂ °ü·Ã Á¤º¸
+    //ìƒíƒœ ê´€ë ¨ ì •ë³´
 
-    //¹«Àû °ü·Ã º¯¼ö
+    //ë¬´ì  ê´€ë ¨ ë³€ìˆ˜
     public bool isInvincible;
     public float InvincibleTimer;
 
-    //¶¥ À§ÀÎÁö Ã¼Å© °ü·Ã º¯¼ö
-    public bool isGrounded;         //¹Ù´Ú Ã¼Å© ÇÃ·¡±×
+    //ë•… ìœ„ì¸ì§€ ì²´í¬ ê´€ë ¨ ë³€ìˆ˜
+    public bool isGrounded;         //ë°”ë‹¥ ì²´í¬ í”Œë˜ê·¸
 
-    //Move °ü·Ã º¯¼ö
-    public bool isMoveInput;        //Horizontal ÀÔ·ÂÀÌ µé¾î¿À°í ÀÖ´ÂÁö ÇÃ·¡±×
+    //Move ê´€ë ¨ ë³€ìˆ˜
+    public bool isMoveInput;        //Horizontal ì…ë ¥ì´ ë“¤ì–´ì˜¤ê³  ìˆëŠ”ì§€ í”Œë˜ê·¸
     public float H;
     public float normalSpeed = 6f;
-    public float isHeadToRight = 1f; //Ä³¸¯ÅÍ°¡ ¹Ù¶óº¸´Â ¹æÇâ(1ÀÌ¸é ¿À¸¥ÂÊ, -1ÀÌ¸é ¿ŞÂÊ)
+    public float isHeadToRight = 1f; //ìºë¦­í„°ê°€ ë°”ë¼ë³´ëŠ” ë°©í–¥(1ì´ë©´ ì˜¤ë¥¸ìª½, -1ì´ë©´ ì™¼ìª½)
 
-    //Á¡ÇÁ °ü·Ã º¯¼ö
+    //ì í”„ ê´€ë ¨ ë³€ìˆ˜
     public bool isJumpEvent;
     public bool isJumpHoldEvent;
-    public bool isJumping;          //Á¡ÇÁ °ü·Ã ÇÃ·¡±×
-    public int jumpCount;           //Á¡ÇÁ È½¼ö º¯¼ö
+    public bool isJumping;          //ì í”„ ê´€ë ¨ í”Œë˜ê·¸
+    public int jumpCount;           //ì í”„ íšŸìˆ˜ ë³€ìˆ˜
     public float MaxJumpTime = 0.35f;
     public float normalJumpPower = 10f;
     public float doubleJumpPower = 20f;
 
-    //³«ÇÏ »óÅÂÀÎÁö Ã¼Å© °ü·Ã º¯¼ö
-    public bool isFalling;          //³«ÇÏ »óÅÂ ÇÃ·¡±×
+    //ë‚™í•˜ ìƒíƒœì¸ì§€ ì²´í¬ ê´€ë ¨ ë³€ìˆ˜
+    public bool isFalling;          //ë‚™í•˜ ìƒíƒœ í”Œë˜ê·¸
 
-    //´ë½Ã °ü·Ã º¯¼ö
-    public bool isDashing;          //È¸ÇÇ °ü·Ã ÇÃ·¡±×
-    public bool isDashedInAir;      //°øÁß¿¡¼­ ÀÌ¹Ì ´ë½ÃÇß´ÂÁö ¿©ºÎ
+    //ëŒ€ì‹œ ê´€ë ¨ ë³€ìˆ˜
+    public bool isDashing;          //íšŒí”¼ ê´€ë ¨ í”Œë˜ê·¸
+    public bool isDashedInAir;      //ê³µì¤‘ì—ì„œ ì´ë¯¸ ëŒ€ì‹œí–ˆëŠ”ì§€ ì—¬ë¶€
     public float dashSpeed = 12f;
     public float dashTime = 0.4f;
     public float dashCoolTimer;
     public float dashCoolTime = 1f;
     public bool isDashCoolTime;
 
-    //ÆĞ¸® °ü·Ã º¯¼ö
-    public bool isParrying;         //ÆĞ¸µ °ü·Ã ÇÃ·¡±×
-    public bool isParriedInAir;     //°øÁß¿¡¼­ ÀÌ¹Ì ÆĞ¸µÇß´ÂÁö ¿©ºÎ
+    //íŒ¨ë¦¬ ê´€ë ¨ ë³€ìˆ˜
+    public bool isParrying;         //íŒ¨ë§ ê´€ë ¨ í”Œë˜ê·¸
+    public bool isParriedInAir;     //ê³µì¤‘ì—ì„œ ì´ë¯¸ íŒ¨ë§í–ˆëŠ”ì§€ ì—¬ë¶€
     public float parryTime = 0.2f;
     public float parryCoolTimer;
     public float parryCoolTime = 1f;
-    public bool isParryCoolTime;           //ÆĞ¸® ÄğÅ¸ÀÓ
+    public bool isParryCoolTime;           //íŒ¨ë¦¬ ì¿¨íƒ€ì„
     public float parrySuccessInvincibleTime = 0.4f;
-    public CircleCollider2D playerParryCollider;    //ÆĞ¸® Äİ¶óÀÌ´õ
-    public GameObject parryEffect;  //ÆĞ¸® ÀÌÆåÆ® ÇÁ¸®ÆÕ
-    //ÇöÀç ¼±ÅÃµÈ ¹æÆĞ ¹× ÆĞ¸® ¸ğµå
+    public CircleCollider2D playerParryCollider;    //íŒ¨ë¦¬ ì½œë¼ì´ë”
+    public GameObject parryEffect;  //íŒ¨ë¦¬ ì´í™íŠ¸ í”„ë¦¬íŒ¹
+    //í˜„ì¬ ì„ íƒëœ ë°©íŒ¨ ë° íŒ¨ë¦¬ ëª¨ë“œ
     public ShieldDataSO currentShield;
     public ParryModeDataSO currentParryMode;
 
-    //ÇÇ°İµÇ¾úÀ» ¶§ °ü·Ã º¯¼ö
-    public bool isKnockbacked;      //ÇÇ°İ ½Ã ³Ë¹é °ü·Ã ÇÃ·¡±×
+    //í”¼ê²©ë˜ì—ˆì„ ë•Œ ê´€ë ¨ ë³€ìˆ˜
+    public bool isKnockbacked;      //í”¼ê²© ì‹œ ë„‰ë°± ê´€ë ¨ í”Œë˜ê·¸
     public Vector2 hittedPos;
     public int hittedDamage;
     public float knockbackTime = 0.3f;
@@ -88,59 +88,59 @@ public class PlayerController : MonoBehaviour
     public float InvincibleTime_Hitted = 1.5f;
     public bool isKnockbackInvincible;
 
-    //»ç¸Á °ü·Ã º¯¼ö
+    //ì‚¬ë§ ê´€ë ¨ ë³€ìˆ˜
     public float deadSequenceTime = 2f;
     public float deadSlowMotionTime = 1.2f;
     public float deadSlowMotionTimeScale = 0.2f;
     public GameObject bloodEffectPrefab;
 
-    //½ºÆù °ü·Ã
+    //ìŠ¤í° ê´€ë ¨
     public bool isSaveSceneLoaded;
     public bool isRespawned;
 
-    //Æ÷Å» ÀÌµ¿ °ü·Ã º¯¼ö
+    //í¬íƒˆ ì´ë™ ê´€ë ¨ ë³€ìˆ˜
     public float portalMoveTime = 0.3f;
-    public PortalWalkDirection walkDir;    //Æ÷Å» ¹«ºê ¹æÇâ
+    public PortalWalkDirection walkDir;    //í¬íƒˆ ë¬´ë¸Œ ë°©í–¥
 
-    //»óÈ£ÀÛ¿ë °ü·Ã
+    //ìƒí˜¸ì‘ìš© ê´€ë ¨
     public IInteractable interactableTarget;
 
 
-    //¹ß ¹Ø¿¡ ¶¥ÀÌ ÀÖ´ÂÁö Ã¼Å© °ü·Ã º¯¼öµé
+    //ë°œ ë°‘ì— ë•…ì´ ìˆëŠ”ì§€ ì²´í¬ ê´€ë ¨ ë³€ìˆ˜ë“¤
     LayerMask groundLayer;
     Vector2 checkSize;
 
 
     private void Awake()
     {
-        // ±âÁ¸ ÀÎ½ºÅÏ½º°¡ Á¸ÀçÇÒ ¶§ && Áö±İ »õ·Î¿î ÀÎ½ºÅÏ½º°¡ »ı¼ºµÇ·Á°í ÇÒ ¶§
+        // ê¸°ì¡´ ì¸ìŠ¤í„´ìŠ¤ê°€ ì¡´ì¬í•  ë•Œ && ì§€ê¸ˆ ìƒˆë¡œìš´ ì¸ìŠ¤í„´ìŠ¤ê°€ ìƒì„±ë˜ë ¤ê³  í•  ë•Œ
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);    //Áßº¹µÇÁö ¾Êµµ·Ï Áö±İ »õ·Ó°Ô »ı¼ºµÇ´Â ³ğÀº ÆÄ±«½ÃÅ²´Ù
+            Destroy(gameObject);    //ì¤‘ë³µë˜ì§€ ì•Šë„ë¡ ì§€ê¸ˆ ìƒˆë¡­ê²Œ ìƒì„±ë˜ëŠ” ë†ˆì€ íŒŒê´´ì‹œí‚¨ë‹¤
             return;
         }
-        // ÀÎ½ºÅÏ½º Ã³À½ ÇÒ´ç
+        // ì¸ìŠ¤í„´ìŠ¤ ì²˜ìŒ í• ë‹¹
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        //³» ÄÄÆ÷³ÍÆ® ¿¬°á
+        //ë‚´ ì»´í¬ë„ŒíŠ¸ ì—°ê²°
         rigid = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         FSM = GetComponent<PlayerFSM>();
 
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
-        //HitBoxÀÇ Collider ¿¬°á
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
+        //HitBoxì˜ Collider ì—°ê²°
         if (playerHitBoxCollider == null) playerHitBoxCollider = transform.Find("HitBox")?.GetComponent<CapsuleCollider2D>();
-        //¶¥ Ã¼Å© ¿ÀºêÁ§Æ® ¿¬°á
+        //ë•… ì²´í¬ ì˜¤ë¸Œì íŠ¸ ì—°ê²°
         if (groundCheckObj == null) groundCheckObj = transform.Find("GroundCheckObject")?.GetComponent<Transform>();
         
-        //¶¥ Ã¼Å© °ü·Ã
+        //ë•… ì²´í¬ ê´€ë ¨
         groundLayer = LayerMask.GetMask("Ground");
         checkSize = new Vector2(0.85f, 0.02f);
     }
     private void Update()
     {
-        //¹«Àû °ü·Ã
+        //ë¬´ì  ê´€ë ¨
         if (isInvincible)
         {
             playerHitBoxCollider.enabled = false;
@@ -149,7 +149,7 @@ public class PlayerController : MonoBehaviour
         {
             playerHitBoxCollider.enabled = true;
 
-            //³Ë¹éÀ¸·Î ÀÎÇÑ ¹«ÀûÀÌ¾ú´Ù¸é ¹İÅõ¸íÇÏ°Ô µÇ´ø°Å ¿ø»óº¹±¸
+            //ë„‰ë°±ìœ¼ë¡œ ì¸í•œ ë¬´ì ì´ì—ˆë‹¤ë©´ ë°˜íˆ¬ëª…í•˜ê²Œ ë˜ë˜ê±° ì›ìƒë³µêµ¬
             if (isKnockbackInvincible)
             {
                 isKnockbackInvincible = false;
@@ -157,24 +157,24 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        //Move °ü·Ã
+        //Move ê´€ë ¨
         if (H != 0) isMoveInput = true;
         else isMoveInput = false;
 
-        //¶¥ À§¿¡ ÀÖ´ÂÁö Ã¼Å©
+        //ë•… ìœ„ì— ìˆëŠ”ì§€ ì²´í¬
         isGrounded = Physics2D.OverlapBox(groundCheckObj.position, checkSize, 0f, groundLayer);
         if (isGrounded)
         {
             if (FSM.currentState.CanChangeState(FSM.groundState))
                 FSM.ChangeState(FSM.groundState);
 
-            //¶¥¿¡ ´êÀ¸¸é °øÁß´ë½Ã ÇÃ·¡±× ÃÊ±âÈ­ 
-            //³ªÁß¿¡ ÀÌ·± ÇÃ·¡±×µéÀº ¸ù¶¥ ´Ù¸¥ °÷¿¡¼­ ÄÁÆ®·ÑÇÏÀÚ
+            //ë•…ì— ë‹¿ìœ¼ë©´ ê³µì¤‘ëŒ€ì‹œ í”Œë˜ê·¸ ì´ˆê¸°í™”
+            //ë‚˜ì¤‘ì— ì´ëŸ° í”Œë˜ê·¸ë“¤ì€ ëª½ë•… ë‹¤ë¥¸ ê³³ì—ì„œ ì»¨íŠ¸ë¡¤í•˜ì
             isDashedInAir = false;
             isParriedInAir = false;
         }
-        //³«ÇÏ »óÅÂÀÎÁö Ã¼Å©
-        if (rigid.velocity.y < -0.1f)
+        //ë‚™í•˜ ìƒíƒœì¸ì§€ ì²´í¬
+        if (rigid.linearVelocity.y < -0.1f)
         {
             isFalling = true;
             if (FSM.currentState.CanChangeState(FSM.inAirState))
@@ -185,39 +185,39 @@ public class PlayerController : MonoBehaviour
             isFalling = false;
         }
     }
-    //Á¡ÇÁ ÀÔ·Â ÀÌº¥Æ®
+    //ì í”„ ì…ë ¥ ì´ë²¤íŠ¸
     public void OnJump(bool j)
     {
         isJumpEvent = j;
     }
-    //Á¡ÇÁ È¦µù ÀÔ·Â ÀÌº¥Æ®
+    //ì í”„ í™€ë”© ì…ë ¥ ì´ë²¤íŠ¸
     public void OnJumpHold(bool j_Hold)
     {
         isJumpHoldEvent = j_Hold;
     }
-    //´ë½Ã ÀÔ·Â ÀÌº¥Æ®
+    //ëŒ€ì‹œ ì…ë ¥ ì´ë²¤íŠ¸
     public void OnDash(bool d)
     {
         if (!isDashedInAir && !isDashCoolTime && FSM.currentState.CanChangeState(FSM.dashState))
             FSM.ChangeState(FSM.dashState);
     }
-    //ÆĞ¸µ ÀÔ·Â ÀÌº¥Æ®
+    //íŒ¨ë§ ì…ë ¥ ì´ë²¤íŠ¸
     public void OnParry(bool p)
     {
         if (!isParriedInAir && !isParryCoolTime && FSM.currentState.CanChangeState(FSM.parryState))
             FSM.ChangeState(FSM.parryState);
     }
 
-    //ESC ÀÔ·Â ÀÌº¥Æ® (½Ã½ºÅÛ ¸Ş´º ¿­±â)
+    //ESC ì…ë ¥ ì´ë²¤íŠ¸ (ì‹œìŠ¤í…œ ë©”ë‰´ ì—´ê¸°)
     public void OnCancel(bool esc)
     {
-        //SystemMenu ¿ÀÇÂ
+        //SystemMenu ì˜¤í”ˆ
         InputEvents.SystemMenu.InvokeSystemMenuOpen(thisContext);
 
-        //ÀÌ ¶§ Æ©Åä¸®¾óÀÌ ¿­·ÁÀÖ¾ú´Ù¸é ´İµµ·Ï ÇØ¾ß ÇÏ±â ¶§¹®¿¡ ½ÇÇà
+        //ì´ ë•Œ íŠœí† ë¦¬ì–¼ì´ ì—´ë ¤ìˆì—ˆë‹¤ë©´ ë‹«ë„ë¡ í•´ì•¼ í•˜ê¸° ë•Œë¬¸ì— ì‹¤í–‰
         TutorialEvents.InvokeTutorialClose();
     }
-    //Interact ÀÔ·Â ÀÌº¥Æ®
+    //Interact ì…ë ¥ ì´ë²¤íŠ¸
     public void OnInteract(bool e)
     {
         if (interactableTarget == null) return;
@@ -225,17 +225,17 @@ public class PlayerController : MonoBehaviour
             FSM.ChangeState(FSM.interactionState);
     }
 
-    //Tab ÀÔ·Â ÀÌº¥Æ® (ParryMode ÆĞ³Î ¿­±â)
+    //Tab ì…ë ¥ ì´ë²¤íŠ¸ (ParryMode íŒ¨ë„ ì—´ê¸°)
     public void OnTab(bool tab)
     {
-        //ParryMode ¿ÀÇÂ
+        //ParryMode ì˜¤í”ˆ
         InputEvents.ParryMode.InvokeParryModeOpen(thisContext);
 
-        //ÀÌ ¶§ Æ©Åä¸®¾óÀÌ ¿­·ÁÀÖ¾ú´Ù¸é ´İµµ·Ï ÇØ¾ß ÇÏ±â ¶§¹®¿¡ ½ÇÇà
+        //ì´ ë•Œ íŠœí† ë¦¬ì–¼ì´ ì—´ë ¤ìˆì—ˆë‹¤ë©´ ë‹«ë„ë¡ í•´ì•¼ í•˜ê¸° ë•Œë¬¸ì— ì‹¤í–‰
         TutorialEvents.InvokeTutorialClose();
     }
 
-    //ÇÇ°İ ÀÌº¥Æ®
+    //í”¼ê²© ì´ë²¤íŠ¸
     public void OnDamaged(Vector2 hitTargetPos, int damage)
     {
         hittedPos = hitTargetPos;
@@ -244,44 +244,45 @@ public class PlayerController : MonoBehaviour
         if (!isInvincible && FSM.currentState.CanChangeState(FSM.hitState))
             FSM.ChangeState(FSM.hitState);
     }
-    //Dead ÀÌº¥Æ®
+    //Dead ì´ë²¤íŠ¸
     public void OnPlayerDead()
     {
         if (FSM.currentState.CanChangeState(FSM.deadState))
             FSM.ChangeState(FSM.deadState);
     }
-    //¼¼ÀÌºêÆÄÀÏ ·Îµå ÀÌº¥Æ®
+    //ì„¸ì´ë¸ŒíŒŒì¼ ë¡œë“œ ì´ë²¤íŠ¸
     public void OnSavedSceneLoaded()
     {
         isSaveSceneLoaded = true;
         FSM.ChangeState(FSM.spawnState);
     }
-    //¸®½ºÆù ÀÌº¥Æ®
+    //ë¦¬ìŠ¤í° ì´ë²¤íŠ¸
     public void OnRespawnSceneLoaded()
     {
         isRespawned = true;
         if (FSM.currentState.CanChangeState(FSM.spawnState))
             FSM.ChangeState(FSM.spawnState);
     }
-    //Æ÷Å» ÁøÀÔ ÀÌº¥Æ®
-    public void OnPortalEnter(string enterP, string targetS, string targetP, PortalWalkDirection walkD)
+    //í¬íƒˆ ì§„ì… ì´ë²¤íŠ¸
+    public bool TryEnterPortal(PortalWalkDirection direction)
     {
-        walkDir = walkD;
-        if (FSM.currentState.CanChangeState(FSM.portalState))
-            FSM.ChangeState(FSM.portalState);
+        if (!FSM.currentState.CanChangeState(FSM.portalState)) return false;
+        walkDir = direction;
+        FSM.ChangeState(FSM.portalState);
+        return true;
     }
-    //¼¼ÀÌºêÆ÷ÀÎÆ®¿¡¼­ ÀúÀå Àü °øÁö ÀÌº¥Æ®
+    //ì„¸ì´ë¸Œí¬ì¸íŠ¸ì—ì„œ ì €ì¥ ì „ ê³µì§€ ì´ë²¤íŠ¸
     public void SavePlayerPos(SavePointSO savePointSO)
     {
         savePosition = savePointSO.position;
     }
-    //´õºíÁ¡ÇÁ ÇØ±İ
+    //ë”ë¸”ì í”„ í•´ê¸ˆ
     public void UnlockDoubleJump()
     {
         isDoubleJumpUnlocked = true;
     }
 
-    //BootInitializer¿¡¼­ ½ÇÇàÇÏ´Â ÃÊ±âÈ­ ÇÔ¼ö
+    //BootInitializerì—ì„œ ì‹¤í–‰í•˜ëŠ” ì´ˆê¸°í™” í•¨ìˆ˜
     public void Init()
     {
         PlayerEvents.InvokePlayerControllerInstance(this);

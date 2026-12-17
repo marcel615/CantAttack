@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,16 +8,16 @@ public class TrialAreaTrigger : MonoBehaviour
     [SerializeField] private GameEventDataSO gameEventDataSO;
     //[SerializeField] private Transform bossTransform;
 
-    //ÇÃ·¹ÀÌ¾î °¨Áö º¯¼ö
+    //í”Œë ˆì´ì–´ ê°ì§€ ë³€ìˆ˜
     GameObject detectedTarget;
 
-    //°ÔÀÓÀÌº¥Æ® °ü·Ã
+    //ê²Œì„ì´ë²¤íŠ¸ ê´€ë ¨
     bool isCompleted;
     bool isStarted;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //ÇÃ·¹ÀÌ¾î °¨Áö ½Ã detectedTarget¿¡ ÀúÀå
+        //í”Œë ˆì´ì–´ ê°ì§€ ì‹œ detectedTargetì— ì €ì¥
         if (collision.CompareTag("Player"))
         {
             detectedTarget = collision.gameObject;

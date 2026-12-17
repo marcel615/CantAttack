@@ -1,19 +1,19 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SystemSaveHandler : MonoBehaviour, ISaveLoadable
 {
-    //¼¼ÀÌºêµ¥ÀÌÅÍ ÀúÀå ¹× ºÒ·¯¿À±â ´ë»óµé
+    //ì„¸ì´ë¸Œë°ì´í„° ì €ì¥ ë° ë¶ˆëŸ¬ì˜¤ê¸° ëŒ€ìƒë“¤
     [SerializeField] GameManager gameManager;
 
     private void Awake()
     {
-        //³» ÄÄÆ÷³ÍÆ® ¿¬°á
+        //ë‚´ ì»´í¬ë„ŒíŠ¸ ì—°ê²°
         gameManager = GetComponent<GameManager>();
     }
 
-    //ISaveLoadable ÀÎÅÍÆäÀÌ½º ±¸Çö
+    //ISaveLoadable ì¸í„°í˜ì´ìŠ¤ êµ¬í˜„
     public string DicKey => "SystemSaveHandler";
 
     public object Save()
@@ -31,7 +31,7 @@ public class SystemSaveHandler : MonoBehaviour, ISaveLoadable
             //gameManager.slotCount = systemSaveData.slotCount;
         }
     }
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
 
     private void OnEnable()
     {
@@ -41,7 +41,7 @@ public class SystemSaveHandler : MonoBehaviour, ISaveLoadable
     {
         SystemEvents.OnSaveDicKeyRequest -= SaveDicKey;
     }
-    //SaveManager¿¡¼­ µñ¼Å³Ê¸® ±¸¼ºÇÏ´Â °úÁ¤
+    //SaveManagerì—ì„œ ë”•ì…”ë„ˆë¦¬ êµ¬ì„±í•˜ëŠ” ê³¼ì •
     void SaveDicKey(SaveManager saveManager)
     {
         saveManager.GetDicKey(this);

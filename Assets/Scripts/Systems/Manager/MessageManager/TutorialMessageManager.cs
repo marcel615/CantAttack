@@ -1,12 +1,12 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TutorialMessageManager : MonoBehaviour
 {
-    //µî·ÏµÈ Æ©Åä¸®¾ó ¸Ş½ÃÁöµé
+    //ë“±ë¡ëœ íŠœí† ë¦¬ì–¼ ë©”ì‹œì§€ë“¤
     public List<TutorialMessageSO> tutorialMessages;
-    //¸Ş½ÃÁöµé·Î µñ¼Å³Ê¸® ¸¸µé±â
+    //ë©”ì‹œì§€ë“¤ë¡œ ë”•ì…”ë„ˆë¦¬ ë§Œë“¤ê¸°
     private Dictionary<string, string> messageDict;
 
 
@@ -32,13 +32,13 @@ public class TutorialMessageManager : MonoBehaviour
         {
             Message = msgSO.messageKor;
         }
-        //Tutorial ¿­°í ¸Ş½ÃÁöµµ Àü´ŞÇÏµµ·Ï ±¸Çö
+        //Tutorial ì—´ê³  ë©”ì‹œì§€ë„ ì „ë‹¬í•˜ë„ë¡ êµ¬í˜„
         TutorialEvents.InvokeTutorialOpen(Message);
     }
     public void HideMessage(TutorialMessageSO msgSO)
     {
 
-        //Tutorial ´İµµ·Ï ±¸Çö
+        //Tutorial ë‹«ë„ë¡ êµ¬í˜„
         TutorialEvents.InvokeTutorialClose();
     }
 

@@ -1,71 +1,71 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SavePointMenuInputController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private SavePointMenu savePointMenu;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (savePointMenu == null) savePointMenu = transform.Find("UICanvas/SavePointMenuPanel")?.GetComponent<SavePointMenu>();
 
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //SavePointMenuOpen ÀÌº¥Æ® ±¸µ¶
+        //SavePointMenuOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnSavePointMenuOpen += SavePointMenuOpen;
-        //SavePointMenuClose ÀÌº¥Æ® ±¸µ¶
+        //SavePointMenuClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnSavePointMenuClose += SavePointMenuClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnCancel += ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnSubmit += Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnInteract += E;
     }
     private void OnDisable()
     {
-        //SavePointMenuOpen ÀÌº¥Æ® ±¸µ¶
+        //SavePointMenuOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnSavePointMenuOpen -= SavePointMenuOpen;
-        //SavePointMenuClose ÀÌº¥Æ® ±¸µ¶
+        //SavePointMenuClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnSavePointMenuClose -= SavePointMenuClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnCancel -= ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnSubmit -= Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SavePointMenu.OnInteract -= E;
     }
 
-    //SavePointMenuOpen ÀÌº¥Æ® ±¸µ¶
+    //SavePointMenuOpen ì´ë²¤íŠ¸ êµ¬ë…
     void SavePointMenuOpen(InputContext sourceInputContext)
     {
         savePointMenu.SavePointMenuOpen(sourceInputContext);
     }
-    //SavePointMenuClose ÀÌº¥Æ® ±¸µ¶
+    //SavePointMenuClose ì´ë²¤íŠ¸ êµ¬ë…
     void SavePointMenuClose(InputContext sourceInputContext)
     {
         savePointMenu.SavePointMenuClose(sourceInputContext);
     }
 
-    //Cancel ÀÌº¥Æ® ±¸µ¶
+    //Cancel ì´ë²¤íŠ¸ êµ¬ë…
     void ESC(bool esc)
     {
         if (esc)
             savePointMenu.ESC(esc);
     }
-    //Submit ÀÌº¥Æ® ±¸µ¶
+    //Submit ì´ë²¤íŠ¸ êµ¬ë…
     void Enter(bool enter)
     {
         if (enter)
             savePointMenu.Enter(enter);
     }
-    //Interact ÀÌº¥Æ® ±¸µ¶
+    //Interact ì´ë²¤íŠ¸ êµ¬ë…
     void E(bool e)
     {
         if (e)

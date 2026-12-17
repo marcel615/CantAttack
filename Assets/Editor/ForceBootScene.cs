@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+ï»¿#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
@@ -7,7 +7,7 @@ public class ForceBootScene
 {
     static ForceBootScene()
     {
-        // BootScene °æ·Î´Â ³× ÇÁ·ÎÁ§Æ® ±âÁØÀ¸·Î ¹Ù²ãÁà
+        // BootScene ê²½ë¡œëŠ” ë„¤ í”„ë¡œì íŠ¸ ê¸°ì¤€ìœ¼ë¡œ ë°”ê¿”ì¤˜
         string bootScenePath = "Assets/Scenes/BootScene.unity";
 
         EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(bootScenePath);

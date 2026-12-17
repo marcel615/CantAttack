@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,339 +6,259 @@ public class PlayerParryActionHandler : MonoBehaviour
 {
     PlayerController playerController;
 
-    //ÆĞ¸® ¼º°ø ´ç½Ã Á¤º¸µé
-    ProjectileBase parriedProjectile; //ÆĞ¸® ¼º°øÇÑ Åõ»çÃ¼
-    Vector2 parriedPosition;          //ÆĞ¸® ¼º°øÇÑ À§Ä¡
-    GameObject parriedProjectileSender; //ÆĞ¸®ÇÑ Åõ»çÃ¼¸¦ ¹ß»çÇß´ø °÷
-    GameObject parriedProjectileCopy; //ÆĞ¸® ¼º°øÇÑ Åõ»çÃ¼ º¹»çº»
+    // ì¡°ì¤€ ì¤‘ì—ëŠ” íŒ¨ë§ ì„±ê³µ ì‹œì ì˜ ì¥ë¹„ë¥¼ ìœ ì§€í•œë‹¤.
+    Coroutine aiming;
+    GameObject reflected;
+    float aimScale;
+    float previousScale;
 
-    //ÇöÀç ¼±ÅÃµÈ ¹æÆĞ ¹× ÆĞ¸® ¸ğµå
-    ShieldDataSO currentShield;
-    ParryModeDataSO currentParryMode;
-
-    //Proximity ÆĞ¸®¸ğµå °ü·Ã
-    float ProximityMaxRadius = 10f;
-    LayerMask EnemyAndTrapLayerMask;
+    //Proximity íŒ¨ë¦¬ëª¨ë“œ ê´€ë ¨
+    const float ProximityMaxRadius = 10f;
+    readonly List<Collider2D> proximityHits = new List<Collider2D>(16);
+    ContactFilter2D proximityFilter;
 
     private void Awake()
     {
         playerController = GetComponent<PlayerController>();
-        EnemyAndTrapLayerMask = LayerMask.GetMask("Enemy", "Trap");
+        proximityFilter.SetLayerMask(LayerMask.GetMask("Enemy", "Trap"));
     }
     private void OnEnable()
     {
-        //ÇöÀç ¼±ÅÃµÈ ¹æÆĞ°¡ ¾÷µ¥ÀÌÆ® µÇ¾úÀ» ¶§
+        //í˜„ì¬ ì„ íƒëœ ë°©íŒ¨ê°€ ì—…ë°ì´íŠ¸ ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnCurrentShieldUpdated += CurrentShieldUpdated;
 
-        //ÇöÀç ¼±ÅÃµÈ ÆĞ¸®¸ğµå°¡ ¾÷µ¥ÀÌÆ® µÇ¾úÀ» ¶§
+        //í˜„ì¬ ì„ íƒëœ íŒ¨ë¦¬ëª¨ë“œê°€ ì—…ë°ì´íŠ¸ ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnCurrentParryModeUpdated += CurrentParryModeUpdated;
 
-        //PlayerParry°¡ ¼º°øÇßÀ» ¶§
+        //PlayerParryê°€ ì„±ê³µí–ˆì„ ë•Œ
         PlayerEvents.OnPlayerParrySuccess += ParrySuccess;
+        PlayerEvents.OnPlayerDead += CancelAim;
 
-        //PlayerParry°¡ Åõ»çÃ¼ ÆĞ¸µ¿¡ ¼º°øÇßÀ» ¶§
+        //PlayerParryê°€ íˆ¬ì‚¬ì²´ íŒ¨ë§ì— ì„±ê³µí–ˆì„ ë•Œ
         PlayerEvents.OnProjectileParried += ProjectileParried;
 
     }
     private void OnDisable()
     {
-        //ÇöÀç ¼±ÅÃµÈ ¹æÆĞ°¡ ¾÷µ¥ÀÌÆ® µÇ¾úÀ» ¶§
+        //í˜„ì¬ ì„ íƒëœ ë°©íŒ¨ê°€ ì—…ë°ì´íŠ¸ ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnCurrentShieldUpdated -= CurrentShieldUpdated;
 
-        //ÇöÀç ¼±ÅÃµÈ ÆĞ¸®¸ğµå°¡ ¾÷µ¥ÀÌÆ® µÇ¾úÀ» ¶§
+        //í˜„ì¬ ì„ íƒëœ íŒ¨ë¦¬ëª¨ë“œê°€ ì—…ë°ì´íŠ¸ ë˜ì—ˆì„ ë•Œ
         PlayerEvents.OnCurrentParryModeUpdated -= CurrentParryModeUpdated;
 
-        //PlayerParry°¡ ¼º°øÇßÀ» ¶§
+        //PlayerParryê°€ ì„±ê³µí–ˆì„ ë•Œ
         PlayerEvents.OnPlayerParrySuccess -= ParrySuccess;
+        PlayerEvents.OnPlayerDead -= CancelAim;
 
-        //PlayerParry°¡ Åõ»çÃ¼ ÆĞ¸µ¿¡ ¼º°øÇßÀ» ¶§
+        //PlayerParryê°€ íˆ¬ì‚¬ì²´ íŒ¨ë§ì— ì„±ê³µí–ˆì„ ë•Œ
         PlayerEvents.OnProjectileParried -= ProjectileParried;
+        CancelAim();
     }
-    //ÇöÀç ¼±ÅÃµÈ ¹æÆĞ°¡ ¾÷µ¥ÀÌÆ® µÇ¾úÀ» ¶§
+    //í˜„ì¬ ì„ íƒëœ ë°©íŒ¨ê°€ ì—…ë°ì´íŠ¸ ë˜ì—ˆì„ ë•Œ
     void CurrentShieldUpdated(ShieldDataSO curShield, int curIndex)
     {
-        currentShield = curShield;
         playerController.currentShield = curShield;
     }
-    //ÇöÀç ¼±ÅÃµÈ ÆĞ¸®¸ğµå°¡ ¾÷µ¥ÀÌÆ® µÇ¾úÀ» ¶§
+    //í˜„ì¬ ì„ íƒëœ íŒ¨ë¦¬ëª¨ë“œê°€ ì—…ë°ì´íŠ¸ ë˜ì—ˆì„ ë•Œ
     void CurrentParryModeUpdated(ParryModeDataSO curParryMode, int curIndex)
     {
-        currentParryMode = curParryMode;
         playerController.currentParryMode = curParryMode;
     }
 
-    //PlayerParry°¡ ¼º°øÇßÀ» ¶§
+    //PlayerParryê°€ ì„±ê³µí–ˆì„ ë•Œ
     void ParrySuccess()
     {
-        //ÆĞ¸® ¼º°ø º¸»ó
-        //ÀÏ½ÃÀû ¹«Àû
+        //íŒ¨ë¦¬ ì„±ê³µ ë³´ìƒ
+        //ì¼ì‹œì  ë¬´ì 
         playerController.InvincibleTimer = playerController.parrySuccessInvincibleTime;
         playerController.isInvincible = true;
-        //°øÁß¿¡¼­ ±â¼ú »ç¿ëÈ½¼ö ÃÊ±âÈ­
+        //ê³µì¤‘ì—ì„œ ê¸°ìˆ  ì‚¬ìš©íšŸìˆ˜ ì´ˆê¸°í™”
         playerController.isParriedInAir = false;
         playerController.isDashedInAir = false;
         playerController.jumpCount = 1;
     }
 
-    //PlayerParry°¡ Åõ»çÃ¼ ÆĞ¸µ¿¡ ¼º°øÇßÀ» ¶§
+    //PlayerParryê°€ íˆ¬ì‚¬ì²´ íŒ¨ë§ì— ì„±ê³µí–ˆì„ ë•Œ
     void ProjectileParried(ProjectileBase prefab, GameObject sender)
     {
-        parriedProjectile = prefab;
-        parriedPosition = prefab.gameObject.transform.position;
-        parriedProjectileSender = sender;
-
-        if(currentShield.shieldType == ShieldType.Reflect && currentParryMode.parryModeType != ParryModeType.Absorb && currentParryMode.parryModeType != ParryModeType.Empty)
-            parriedProjectileCopy = Instantiate(prefab.gameObject, parriedPosition, Quaternion.identity);
-
-        //¹æÆĞ°¡ EmptyShieldÀÏ °æ¿ì ¿¹¿ÜÃ³¸®
-        if (currentShield.shieldType == ShieldType.Empty)
-        {
-            Debug.Log("Shield Unselected");
+        var shield = playerController.currentShield;
+        var mode = playerController.currentParryMode;
+        if (!shield || !mode || shield.shieldType == ShieldType.Empty ||
+            mode.parryModeType == ParryModeType.Empty || mode.parryModeType == ParryModeType.Absorb)
             return;
+
+        CancelAim();
+        Vector2 position = prefab.transform.position;
+        if (shield.shieldType == ShieldType.Reflect)
+        {
+            reflected = Instantiate(prefab.gameObject, position, Quaternion.identity);
+            reflected.SetActive(false);
         }
 
-        HandleParryMode();
-    }
-    //ParryMode¿¡ µû¶ó¼­ Direction È¤Àº Target °è»ê
-    void HandleParryMode()
-    {
         GameObject target = null;
-        Vector2 direction = Vector2.zero;
-
-        //°è»ê ÁøÇà
-        switch (currentParryMode.parryModeType)
+        switch (mode.parryModeType)
         {
             case ParryModeType.Counter:
-
-                if (parriedProjectileSender != null)                
-                    target = parriedProjectileSender;                
-                else
-                    direction = new Vector2(playerController.isHeadToRight, 0);
-
-                HandleShieldType(target, direction);
-
+                target = sender;
                 break;
-
             case ParryModeType.Proximity:
                 target = FindProximityObject(ProximityMaxRadius);
-
-                if (target == null)
-                    direction = new Vector2(playerController.isHeadToRight, 0);
-
-                HandleShieldType(target, direction);
-
                 break;
-
             case ParryModeType.Directional:
-
-                StartCoroutine(FindDirection());
-
-                break;
-
-            case ParryModeType.Absorb:
-                Debug.Log("Attack Absorbed!");
-
-                break;
-
-            case ParryModeType.Empty:
-                Debug.Log("ParryMode Unselected");
-
-                break;
+                aiming = StartCoroutine(Aim(shield, mode, position));
+                return;
         }
+
+        Fire(shield, position, target, target ? Vector2.zero : Facing);
     }
-    //ÆĞ¸®¸ğµå°¡ ProximityÀÏ ¶§ ¹üÀ§ ³» °¡Àå °¡±î¿î Àû Ã£´Â ¸Ş¼­µå
+
+    Vector2 Facing => new Vector2(playerController.isHeadToRight, 0);
+
+    //íŒ¨ë¦¬ëª¨ë“œê°€ Proximityì¼ ë•Œ ë²”ìœ„ ë‚´ ê°€ì¥ ê°€ê¹Œìš´ ì  ì°¾ëŠ” ë©”ì„œë“œ
     GameObject FindProximityObject(float radius)
     {
-        Collider2D[] Objects = Physics2D.OverlapCircleAll(transform.position, radius, EnemyAndTrapLayerMask);
+        Vector3 origin = transform.position;
+        proximityFilter.useTriggers = Physics2D.queriesHitTriggers;
+        Physics2D.OverlapCircle(origin, radius, proximityFilter, proximityHits);
 
-        GameObject ProximityObject = null;
-        float minDistance = -1;
-        if (Objects.Length != 0)
+        GameObject nearest = null;
+        float minDistance = float.PositiveInfinity;
+        foreach (Collider2D candidate in proximityHits)
         {
-            ProximityObject = Objects[0].gameObject;
-            minDistance = (Objects[0].transform.position - transform.position).sqrMagnitude;
-        }
-        foreach (Collider2D candidate in Objects)
-        {
-            float distance = (candidate.transform.position - transform.position).sqrMagnitude;
+            float distance = (candidate.transform.position - origin).sqrMagnitude;
             if (distance < minDistance)
             {
-                ProximityObject = candidate.gameObject;
+                nearest = candidate.gameObject;
                 minDistance = distance;
             }
         }
 
-        return ProximityObject;
+        proximityHits.Clear();
+        return nearest;
     }
-    //ÆĞ¸®¸ğµå°¡ DirectionalÀÏ ¶§ ¹æÇâ °è»êÇÏ´Â ÄÚ·çÆ¾ ¸Ş¼­µå
-    IEnumerator FindDirection()
+    public void CancelAim()
     {
-        //SO¿¡¼­ º¯¼ö °¡Á®¿À±â
-        float slowModeScale = currentParryMode.directional.slowModeScale;
-        float confirmDelay = currentParryMode.directional.confirmDelay;
-        float maxWaitTime = currentParryMode.directional.maxWaitTime;
-
-        //½½·Î¿ì ¸ğµå ¼³Á¤
-        Time.timeScale = slowModeScale;
-
-        //ÀÔ·Â¹ŞÀ» ¹æÇâº¤ÅÍµé »ı¼º
-        Vector2 inputDir = Vector2.zero;
-        Vector2 finalDir = Vector2.zero;
-
-        //º¯¼öµé »ı¼º
-        bool firstInputDetected = false;
-        float waitTimer = 0f;
-        float confirmTimer = 0f;
-
-        //ÀÏ´Ü ÀÔ·Â °¡´É »óÅÂ±îÁö Àá±ñ ´ë±â
-        yield return new WaitForSecondsRealtime(0.5f);
-
-        //ÃÖ´ë ´ë±â ½Ã°£µ¿¾È ¹æÇâ ÀÔ·Â ¹Ş±â
-        while (waitTimer < maxWaitTime)
+        if (aiming != null)
         {
-            Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            StopCoroutine(aiming);
+            EndAim();
+        }
+        if (reflected) Destroy(reflected);
+        reflected = null;
+    }
 
-            // Ã¹ ÀÔ·Â °¨Áö
-            if (!firstInputDetected && input.sqrMagnitude > 0.01f)
-            {
-                inputDir = input.normalized;
-                finalDir = inputDir;
+    void EndAim()
+    {
+        aiming = null;
+        // ë©”ë‰´ ì •ì§€ë‚˜ ì‚¬ë§ ì—°ì¶œì´ ì ìš©í•œ ì‹œê°„ ë°°ìœ¨ì„ ë®ì–´ì“°ì§€ ì•ŠëŠ”ë‹¤.
+        if (Mathf.Approximately(Time.timeScale, aimScale)) Time.timeScale = previousScale;
+    }
 
-                firstInputDetected = true;
-                confirmTimer = 0f; // confirmDelay Ä«¿îÆ®´Ù¿î ½ÃÀÛ
-            }
+    IEnumerator Aim(ShieldDataSO shield, ParryModeDataSO mode, Vector2 position)
+    {
+        previousScale = Time.timeScale;
+        aimScale = mode.directional.slowModeScale;
+        Time.timeScale = aimScale;
 
-            // Ã¹ ÀÔ·ÂÀÌ °¨ÁöµÈ ÀÌÈÄ
-            if (firstInputDetected)
-            {
-                // 0.2ÃÊ µ¿¾È ¹æÇâ °»½Å
-                if (confirmTimer < confirmDelay)
-                {
-                    confirmTimer += Time.unscaledDeltaTime;
-                    if (input.sqrMagnitude > 0.01f)
-                    {
-                        inputDir = input.normalized;
-                        finalDir = inputDir;
-                    }
-                }
-                else // 0.2ÃÊ Áö³² ¡æ ¹æÇâ È®Á¤ ¹× ¹ß»ç
-                {
-                    break;
-                }
-            }
-
-            waitTimer += Time.unscaledDeltaTime;
+        // ì§ì „ì— ëˆ„ë¥¸ ì´ë™ í‚¤ë¥¼ ë¬´ì‹œí•˜ê³ , ì²« ë°©í–¥ ì…ë ¥ í›„ ì§§ê²Œ ìˆ˜ì •í•  ìˆ˜ ìˆë‹¤.
+        float elapsed = -0.5f;
+        float deadline = mode.directional.maxWaitTime;
+        Vector2 direction = Vector2.zero;
+        while (elapsed < deadline)
+        {
             yield return null;
+            if (Time.timeScale == 0f && aimScale > 0f) continue;
+            if (Time.timeScale == 1f) Time.timeScale = aimScale;
+            elapsed += Time.unscaledDeltaTime;
+            if (elapsed < 0f) continue;
+
+            Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            if (input.sqrMagnitude <= 0.01f) continue;
+            if (direction == Vector2.zero)
+                deadline = Mathf.Min(deadline, elapsed + mode.directional.confirmDelay);
+            direction = input.normalized;
         }
 
-        // ÃÖ´ë ´ë±â ½Ã°£ µ¿¾È ÀÔ·ÂÀÌ ¾ø¾ú´ø °æ¿ì
-        if (!firstInputDetected)
-        {
-            finalDir = new Vector2(playerController.isHeadToRight, 0); // ±âº» ¹æÇâ
-        }
-
-        //½½·Î¿ì ¸ğµå ÇØÁ¦
-        Time.timeScale = 1f;
-
-        //´ÙÀ½ ´Ü°è·Î ³Ñ¾î°¨ (Åõ»çÃ¼ »ı¼º ´Ü°è)
-        HandleShieldType(null, finalDir);
-
+        EndAim();
+        Fire(shield, position, null, direction == Vector2.zero ? Facing : direction);
     }
-    //°è»êµÈ Direction È¤Àº TargetÀ¸·Î Åõ»çÃ¼ ¸¸µé±â
-    void HandleShieldType(GameObject target, Vector2 direction)
+
+    void Fire(ShieldDataSO shield, Vector2 position, GameObject target, Vector2 direction)
     {
-        //¸¸µé Åõ»çÃ¼
-        GameObject projectile = null;
-
-        //Åõ»çÃ¼ »ı¼º
-        switch (currentShield.shieldType)
+        ProjectileBase shot;
+        switch (shield.shieldType)
         {
-            case ShieldType.Flame:
-                projectile = Instantiate(currentShield.parryProjectilePrefab, parriedPosition, Quaternion.identity);
-
-                ShootParryAction(projectile, target, direction);
-
-                break;
-
-            case ShieldType.Reflect:
-                projectile = parriedProjectileCopy;
-                projectile.layer = LayerMask.NameToLayer("PlayerAttack");
-                projectile.GetComponent<Collider2D>().enabled = true;
-
-                ShootParryAction(projectile, target, direction);
-
-                break;
-
             case ShieldType.Impact:
-                projectile = Instantiate(currentShield.parryProjectilePrefab, transform.position, Quaternion.identity);
-
-                ShootParryAction(projectile, target, direction);
-
-                break;
-
+                // ì‹¤ì œ ë°˜ë™ì€ PlayerParryStateê°€ í•œ ë²ˆë§Œ ì ìš©í•œë‹¤.
+                if (target) PlayerEvents.InvokeParryActionTargetSet(target);
+                else PlayerEvents.InvokeParryActionDirectionSet(direction);
+                return;
             case ShieldType.Scatter:
-
-                //ÇöÀç ¹æÆĞ¿¡¼­ °ª °¡Á®¿À±â
-                int pelletCount = currentShield.scatter.pelletCount;
-                float spreadDeg = currentShield.scatter.spreadDeg;
-                float jitterDeg = currentShield.scatter.jitterDeg;
-                float speedVariance = currentShield.scatter.speedVariance;
-
-                // ±âº» ¹æÇâ ¼³Á¤
-                Vector2 baseDir = (direction == Vector2.zero)
-                    ? (target.transform.position - transform.position).normalized
-                    : direction.normalized;
-
-                //ÀüÃ¼ ÆÛÁü °¢µµ(spreadDeg)ÀÇ Àı¹İ ±¸ÇÏ±â
-                float half = spreadDeg * 0.5f;
-                //Æç¸´¸¶´ÙÀÇ °£°İ ±¸ÇÏ±â
-                float step = pelletCount > 1 ? spreadDeg / (pelletCount - 1) : 0f;
-
-                //Æç¸´ °³¼ö¸¸Å­ ¹İº¹ »ı¼ºÇÏ±â
-                for (int i = 0; i < pelletCount; i++)
-                {
-                    float angle = -half + (step * i) + Random.Range(-jitterDeg, jitterDeg);
-                    Quaternion rot = Quaternion.AngleAxis(angle, Vector3.forward);
-                    Vector2 shotDir = rot * baseDir;
-
-                    // °³º° ÅºÈ¯ »ı¼º
-                    var pellet = Instantiate(currentShield.parryProjectilePrefab, parriedPosition, rot);
-                    var proj = pellet.GetComponent<ProjectileBase>();
-
-                    // ¼Óµµ ·£´ı Àû¿ë
-                    proj.speed *= Random.Range(1f - speedVariance, 1f + speedVariance);
-
-                    // ¹ß»ç Ã³¸® (°¢ pellet¸¶´Ù)
-                    ShootParryAction(pellet, target, shotDir);
-                }
-
+                Scatter(shield, position, target, direction);
+                return;
+            case ShieldType.Reflect:
+                if (!reflected) return;
+                reflected.layer = LayerMask.NameToLayer("PlayerAttack");
+                reflected.GetComponent<Collider2D>().enabled = true;
+                shot = reflected.GetComponent<ProjectileBase>();
+                reflected.SetActive(true);
+                reflected = null;
                 break;
-        }
-    }
-    // ¸¸µé¾îÁø Åõ»çÃ¼¸¦ ¹ß»çÇÏ±â
-    void ShootParryAction(GameObject projectile, GameObject target, Vector2 direction)
-    {
-        // Scatter ½¯µå´Â Ç×»ó ¹æÇâ ±â¹İÀ¸·Î ½÷¾ß ÇÑ´Ù
-        if (currentShield.shieldType == ShieldType.Scatter)
-        {
-            projectile.GetComponent<ProjectileBase>().SetDirection(direction, gameObject);
-            PlayerEvents.InvokeParryActionDirectionSet(direction);
-            return;
+            case ShieldType.Flame:
+                shot = Instantiate(shield.parryProjectilePrefab, position, Quaternion.identity)
+                    .GetComponent<ProjectileBase>();
+                break;
+            default:
+                return;
         }
 
-        if (target != null)
+        if (target)
         {
-            projectile.GetComponent<ProjectileBase>().SetTarget(target, gameObject);
+            shot.SetTarget(target, gameObject);
             PlayerEvents.InvokeParryActionTargetSet(target);
         }
-        else if (direction != Vector2.zero)
+        else
         {
-            projectile.GetComponent<ProjectileBase>().SetDirection(direction, gameObject);
+            shot.SetDirection(direction, gameObject);
             PlayerEvents.InvokeParryActionDirectionSet(direction);
         }
-
     }
 
+    void Scatter(ShieldDataSO shield, Vector2 position, GameObject target, Vector2 direction)
+    {
+        //í˜„ì¬ ë°©íŒ¨ì—ì„œ ê°’ ê°€ì ¸ì˜¤ê¸°
+        int pelletCount = shield.scatter.pelletCount;
+        float spreadDeg = shield.scatter.spreadDeg;
+        float jitterDeg = shield.scatter.jitterDeg;
+        float speedVariance = shield.scatter.speedVariance;
 
+        // ê¸°ë³¸ ë°©í–¥ ì„¤ì •
+        Vector2 baseDir = (direction == Vector2.zero)
+            ? (target.transform.position - transform.position).normalized
+            : direction.normalized;
 
+        //ì „ì²´ í¼ì§ ê°ë„(spreadDeg)ì˜ ì ˆë°˜ êµ¬í•˜ê¸°
+        float half = spreadDeg * 0.5f;
+        //í ë¦¿ë§ˆë‹¤ì˜ ê°„ê²© êµ¬í•˜ê¸°
+        float step = pelletCount > 1 ? spreadDeg / (pelletCount - 1) : 0f;
+
+        //í ë¦¿ ê°œìˆ˜ë§Œí¼ ë°˜ë³µ ìƒì„±í•˜ê¸°
+        for (int i = 0; i < pelletCount; i++)
+        {
+            float angle = -half + (step * i) + Random.Range(-jitterDeg, jitterDeg);
+            Quaternion rot = Quaternion.AngleAxis(angle, Vector3.forward);
+            Vector2 shotDir = rot * baseDir;
+
+            // ê°œë³„ íƒ„í™˜ ìƒì„±
+            var pellet = Instantiate(shield.parryProjectilePrefab, position, rot);
+            var proj = pellet.GetComponent<ProjectileBase>();
+
+            // ì†ë„ ëœë¤ ì ìš©
+            proj.speed *= Random.Range(1f - speedVariance, 1f + speedVariance);
+
+            // ë°œì‚¬ ì²˜ë¦¬ (ê° pelletë§ˆë‹¤)
+            proj.SetDirection(shotDir, gameObject);
+            PlayerEvents.InvokeParryActionDirectionSet(shotDir);
+        }
+    }
 }

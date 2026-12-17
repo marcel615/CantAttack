@@ -1,10 +1,10 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class UIPanelController
 {
-    //UI¿¡¼­ »õ PanelÀ» ¿­ ¶§ »ç¿ëµÇ´Â ¸Ş¼Òµå
+    //UIì—ì„œ ìƒˆ Panelì„ ì—´ ë•Œ ì‚¬ìš©ë˜ëŠ” ë©”ì†Œë“œ
     public static void OpenPanel(Stack<GameObject> panelStack, ref GameObject currentPanel, GameObject newPanel, GameObject rootPanel)
     {
         if (currentPanel != null)
@@ -21,7 +21,7 @@ public static class UIPanelController
         InputEvents.InvokeSelectFirstSelectable(currentPanel);
 
     }
-    //UI¿¡¼­ ÀÌÀü PanelÀ» ¿­ ¶§ »ç¿ëµÇ´Â ¸Ş¼Òµå
+    //UIì—ì„œ ì´ì „ Panelì„ ì—´ ë•Œ ì‚¬ìš©ë˜ëŠ” ë©”ì†Œë“œ
     public static void Back(Stack<GameObject> panelStack, ref GameObject currentPanel)
     {
         currentPanel.SetActive(false);
@@ -29,10 +29,10 @@ public static class UIPanelController
         currentPanel.SetActive(true);
         InputEvents.InvokeSelectFirstSelectable(currentPanel);
     }
-    //UI¿¡¼­ ÇöÀç PanelÀ» ´İÀ» ¶§ »ç¿ëµÇ´Â ¸Ş¼Òµå 
+    //UIì—ì„œ í˜„ì¬ Panelì„ ë‹«ì„ ë•Œ ì‚¬ìš©ë˜ëŠ” ë©”ì†Œë“œ
     public static void Close(ref GameObject currentPanel, GameObject rootPanel)
     {
-        currentPanel.SetActive(false);
+        if (currentPanel != null) currentPanel.SetActive(false);
         currentPanel = null;
         rootPanel.SetActive(false);
     }

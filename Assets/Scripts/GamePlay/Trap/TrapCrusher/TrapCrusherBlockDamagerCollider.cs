@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +6,7 @@ public class TrapCrusherBlockDamagerCollider : MonoBehaviour
 {
     [SerializeField] private TrapCrusherBlock crusherBlock;
 
-    //ÇÃ·¹ÀÌ¾î ¹× Àûµé°úÀÇ Ãæµ¹ ½Ã ·ÎÁ÷ ±¸Çö
+    //í”Œë ˆì´ì–´ ë° ì ë“¤ê³¼ì˜ ì¶©ëŒ ì‹œ ë¡œì§ êµ¬í˜„
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.TryGetComponent<IDamageable>(out IDamageable target))

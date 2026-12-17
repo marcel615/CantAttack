@@ -1,4 +1,4 @@
-using Unity.Cinemachine;
+ï»¿using Unity.Cinemachine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,18 +7,18 @@ using UnityEngine;
 
 public class LocalMapManager : MonoBehaviour
 {
-    //Ä«¸Ş¶ó °ü·Ã
+    //ì¹´ë©”ë¼ ê´€ë ¨
     public CinemachineVirtualCameraBase CineCamera;
     [SerializeField] private PolygonCollider2D CameraBounds;
 
-    //¸Ê µ¥ÀÌÅÍ
+    //ë§µ ë°ì´í„°
     public MapDataSO mapDataSO;
 
-    //Æ÷Å» °ü·Ã
+    //í¬íƒˆ ê´€ë ¨
     public List<PortalDataSO> portalList;
     public Dictionary<string, PortalDataSO> portalDict;
 
-    //GameEvent °ü·Ã
+    //GameEvent ê´€ë ¨
     string currentEventID;
     Transform bossTransform;
 
@@ -27,39 +27,39 @@ public class LocalMapManager : MonoBehaviour
     private void Awake()
     {
         MapEvents.InvokeLocalMapManagerInit(this);
-        //Æ÷Å» Dic ÃÊ±âÈ­
+        //í¬íƒˆ Dic ì´ˆê¸°í™”
         portalDict = new Dictionary<string, PortalDataSO>();
         SetPortalDic();
     }
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //º¸½ºÀü ½ÃÀÛ °ÔÀÓÀÌº¥Æ®
+        //ë³´ìŠ¤ì „ ì‹œì‘ ê²Œì„ì´ë²¤íŠ¸
         GameEvents.OnBossFightStart += OnBossFightStart;
-        //º¸½ºÀü ³¡³¯ ¶§ ÀÌº¥Æ®
+        //ë³´ìŠ¤ì „ ëë‚  ë•Œ ì´ë²¤íŠ¸
         GameEvents.OnBossFightEnd += OnBossFightEnd;
 
-        //µµÀü ±¸¿ª(Trial Area) ½ÃÀÛµÉ ¶§ ÀÌº¥Æ®
+        //ë„ì „ êµ¬ì—­(Trial Area) ì‹œì‘ë  ë•Œ ì´ë²¤íŠ¸
         GameEvents.OnTrialAreaStart += OnTrialAreaStart;
-        //µµÀü ±¸¿ª(Trial Area) ³¡³¯ ¶§ ÀÌº¥Æ®
+        //ë„ì „ êµ¬ì—­(Trial Area) ëë‚  ë•Œ ì´ë²¤íŠ¸
         GameEvents.OnTrialAreaEnd += OnTrialAreaEnd;
 
     }
     private void OnDisable()
     {
-        //º¸½ºÀü ½ÃÀÛ °ÔÀÓÀÌº¥Æ®
+        //ë³´ìŠ¤ì „ ì‹œì‘ ê²Œì„ì´ë²¤íŠ¸
         GameEvents.OnBossFightStart -= OnBossFightStart;
-        //º¸½ºÀü ³¡³¯ ¶§ ÀÌº¥Æ®
+        //ë³´ìŠ¤ì „ ëë‚  ë•Œ ì´ë²¤íŠ¸
         GameEvents.OnBossFightEnd -= OnBossFightEnd;
 
-        //µµÀü ±¸¿ª(Trial Area) ½ÃÀÛµÉ ¶§ ÀÌº¥Æ®
+        //ë„ì „ êµ¬ì—­(Trial Area) ì‹œì‘ë  ë•Œ ì´ë²¤íŠ¸
         GameEvents.OnTrialAreaStart -= OnTrialAreaStart;
-        //µµÀü ±¸¿ª(Trial Area) ³¡³¯ ¶§ ÀÌº¥Æ®
+        //ë„ì „ êµ¬ì—­(Trial Area) ëë‚  ë•Œ ì´ë²¤íŠ¸
         GameEvents.OnTrialAreaEnd -= OnTrialAreaEnd;
     }
     void OnBossFightStart(string eventID, Transform bossT)
     {
-        //µé¾î¿Â EventID°¡ ¿©±â¼­ °¡Áö°í ÀÖ´Â Eventµé Áß¿¡ ÀÖÀ» ¶§
+        //ë“¤ì–´ì˜¨ EventIDê°€ ì—¬ê¸°ì„œ ê°€ì§€ê³  ìˆëŠ” Eventë“¤ ì¤‘ì— ìˆì„ ë•Œ
         if (mapDataSO.gameEvents.Any(e => e.gameEventID == eventID))
         {
             //Debug.Log("BossFight Start!");
@@ -67,28 +67,28 @@ public class LocalMapManager : MonoBehaviour
             bossTransform = bossT;
             StartCoroutine(BossFightStartSequence(1f));
 
-            //BGM Àç»ı
+            //BGM ì¬ìƒ
             AudioEvents.InvokeBGMRequest(BGMType.Boss, eventID);
         }
     }
     private IEnumerator BossFightStartSequence(float sequenceTime)
     {
-        //ÇÃ·¹ÀÌ¾î Á¶ÀÛ ¸ØÃß°í(ÄÁÅØ½ºÆ® º¯°æ)
+        //í”Œë ˆì´ì–´ ì¡°ì‘ ë©ˆì¶”ê³ (ì»¨í…ìŠ¤íŠ¸ ë³€ê²½)
         InputEvents.InvokeContextUpdate(InputContext.Sequence);
 
-        //º¸½º¹æ ¹® ´İ°í
+        //ë³´ìŠ¤ë°© ë¬¸ ë‹«ê³ 
         GameEvents.InvokeRoomGateActive(currentEventID);
 
-        //Ä«¸Ş¶ó Àá½Ã º¸½º FollowÇÏµµ·Ï
+        //ì¹´ë©”ë¼ ì ì‹œ ë³´ìŠ¤ Followí•˜ë„ë¡
         CameraEvents.InvokeCameraFollowChange(bossTransform);
 
-        //¿¬Ãâ ½Ã°£ ÈÄ
+        //ì—°ì¶œ ì‹œê°„ í›„
         yield return new WaitForSeconds(sequenceTime);
 
-        //Ä«¸Ş¶ó ´Ù½Ã ÇÃ·¹ÀÌ¾î FollowÇÏµµ·Ï
+        //ì¹´ë©”ë¼ ë‹¤ì‹œ í”Œë ˆì´ì–´ Followí•˜ë„ë¡
         CameraEvents.InvokeCameraFollowPlayer();
 
-        //ÇÃ·¹ÀÌ¾î Á¶ÀÛ Àç°³(ÄÁÅØ½ºÆ® º¯°æ)
+        //í”Œë ˆì´ì–´ ì¡°ì‘ ì¬ê°œ(ì»¨í…ìŠ¤íŠ¸ ë³€ê²½)
         InputEvents.InvokeContextUpdate(InputContext.Player);
     }
     void OnBossFightEnd()
@@ -97,51 +97,51 @@ public class LocalMapManager : MonoBehaviour
 
         StartCoroutine(BossFightEndSequence(2f));
 
-        //ÇØ´ç ÀÌº¥Æ® ¿Ï·áµÇ¾ú´Ù°í Ãß°¡
+        //í•´ë‹¹ ì´ë²¤íŠ¸ ì™„ë£Œë˜ì—ˆë‹¤ê³  ì¶”ê°€
         GameEventManager.Instance.AddGameEventCompleted(currentEventID);
     }
     private IEnumerator BossFightEndSequence(float sequenceTime)
     {
-        //ÇÃ·¹ÀÌ¾î Á¶ÀÛ ¸ØÃß°í(ÄÁÅØ½ºÆ® º¯°æ)
+        //í”Œë ˆì´ì–´ ì¡°ì‘ ë©ˆì¶”ê³ (ì»¨í…ìŠ¤íŠ¸ ë³€ê²½)
         InputEvents.InvokeContextUpdate(InputContext.Sequence);
 
-        //Ä«¸Ş¶ó Àá½Ã º¸½º FollowÇÏµµ·Ï
+        //ì¹´ë©”ë¼ ì ì‹œ ë³´ìŠ¤ Followí•˜ë„ë¡
         CameraEvents.InvokeCameraFollowChange(bossTransform);
 
-        //½½·Î¿ì¸ğ¼Ç ÁøÇà
+        //ìŠ¬ë¡œìš°ëª¨ì…˜ ì§„í–‰
         Time.timeScale = 0.2f;
         yield return new WaitForSecondsRealtime(2f);
         Time.timeScale = 1f;
 
-        //¿¬Ãâ ½Ã°£ ÈÄ
+        //ì—°ì¶œ ì‹œê°„ í›„
         yield return new WaitForSeconds(sequenceTime);
 
-        //Ä«¸Ş¶ó ´Ù½Ã ÇÃ·¹ÀÌ¾î FollowÇÏµµ·Ï
+        //ì¹´ë©”ë¼ ë‹¤ì‹œ í”Œë ˆì´ì–´ Followí•˜ë„ë¡
         CameraEvents.InvokeCameraFollowPlayer();
 
-        //º¸½º¹æ ¹® ¿­°í
+        //ë³´ìŠ¤ë°© ë¬¸ ì—´ê³ 
         GameEvents.InvokeRoomGateDeActive(currentEventID);
 
-        //ÇÃ·¹ÀÌ¾î Á¶ÀÛ Àç°³(ÄÁÅØ½ºÆ® º¯°æ)
+        //í”Œë ˆì´ì–´ ì¡°ì‘ ì¬ê°œ(ì»¨í…ìŠ¤íŠ¸ ë³€ê²½)
         InputEvents.InvokeContextUpdate(InputContext.Player);
 
-        //BGM Á¾·á
+        //BGM ì¢…ë£Œ
         AudioEvents.InvokeBGMEnd();
 
     }
 
     void OnTrialAreaStart(string eventID)
     {
-        //µé¾î¿Â EventID°¡ ¿©±â¼­ °¡Áö°í ÀÖ´Â Eventµé Áß¿¡ ÀÖÀ» ¶§
+        //ë“¤ì–´ì˜¨ EventIDê°€ ì—¬ê¸°ì„œ ê°€ì§€ê³  ìˆëŠ” Eventë“¤ ì¤‘ì— ìˆì„ ë•Œ
         if (mapDataSO.gameEvents.Any(e => e.gameEventID == eventID))
         {
             //Debug.Log("Trial Start!");
             currentEventID = eventID;
 
-            //µµÀü¹æ ¹® ´İ°í
+            //ë„ì „ë°© ë¬¸ ë‹«ê³ 
             GameEvents.InvokeRoomGateActive(currentEventID);
 
-            //BGM Àç»ı
+            //BGM ì¬ìƒ
             AudioEvents.InvokeBGMRequest(BGMType.TrialArea, eventID);
         }
     }
@@ -151,35 +151,35 @@ public class LocalMapManager : MonoBehaviour
 
         StartCoroutine(TrialAreaEndSequence(1f, rewardObject));
 
-        //ÇØ´ç ÀÌº¥Æ® ¿Ï·áµÇ¾ú´Ù°í Ãß°¡
+        //í•´ë‹¹ ì´ë²¤íŠ¸ ì™„ë£Œë˜ì—ˆë‹¤ê³  ì¶”ê°€
         GameEventManager.Instance.AddGameEventCompleted(currentEventID);
     }
     private IEnumerator TrialAreaEndSequence(float sequenceTime, GameObject rewardObject)
     {
-        //µµÀü¹æ ¹® ¿­°í
+        //ë„ì „ë°© ë¬¸ ì—´ê³ 
         GameEvents.InvokeRoomGateDeActive(currentEventID);
 
         if (rewardObject != null)
         {
             rewardObject.SetActive(true);
 
-            //ÇÃ·¹ÀÌ¾î Á¶ÀÛ ¸ØÃß°í(ÄÁÅØ½ºÆ® º¯°æ)
+            //í”Œë ˆì´ì–´ ì¡°ì‘ ë©ˆì¶”ê³ (ì»¨í…ìŠ¤íŠ¸ ë³€ê²½)
             InputEvents.InvokeContextUpdate(InputContext.Sequence);
 
-            //¿¬Ãâ ½Ã°£ ÈÄ
+            //ì—°ì¶œ ì‹œê°„ í›„
             yield return new WaitForSeconds(sequenceTime);
 
-            //ÇÃ·¹ÀÌ¾î Á¶ÀÛ Àç°³(ÄÁÅØ½ºÆ® º¯°æ)
+            //í”Œë ˆì´ì–´ ì¡°ì‘ ì¬ê°œ(ì»¨í…ìŠ¤íŠ¸ ë³€ê²½)
             InputEvents.InvokeContextUpdate(InputContext.Player);
 
-            //º¸»ó ¾ÆÀÌÅÛÀÇ OnAcquire() ¸Ş¼­µå ½ÇÇà
+            //ë³´ìƒ ì•„ì´í…œì˜ OnAcquire() ë©”ì„œë“œ ì‹¤í–‰
             rewardObject.GetComponent<ItemBase>().OnAcquire();
         }
-        //BGM Á¾·á
+        //BGM ì¢…ë£Œ
         AudioEvents.InvokeBGMEnd();
     }
 
-    //Æ÷Å» °ü·Ã
+    //í¬íƒˆ ê´€ë ¨
     void SetPortalDic()
     {
         foreach (PortalDataSO portal in portalList)
@@ -190,7 +190,7 @@ public class LocalMapManager : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning($"Áßº¹µÈ PortalID ¹ß°ß: {portal.portalID} - ¹«½ÃµÊ");
+                Debug.LogWarning($"ì¤‘ë³µëœ PortalID ë°œê²¬: {portal.portalID} - ë¬´ì‹œë¨");
             }
         }
     }
