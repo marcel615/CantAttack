@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,7 +9,7 @@ public class SkillItem : ItemBase
         List<string> skillMessages = new List<string>();
         skillMessages.Add(itemDataSO.description);
 
-        //Dialogue ¿­°í ½ºÅ³ ¼³¸í ¸®½ºÆ®µµ Àü´ŞÇÏµµ·Ï ±¸Çö
+        //Dialogue ì—´ê³  ìŠ¤í‚¬ ì„¤ëª… ë¦¬ìŠ¤íŠ¸ë„ ì „ë‹¬í•˜ë„ë¡ êµ¬í˜„
         InputEvents.Dialogue.InvokeDialogueOpen(InputContext.Player, skillMessages);
 
         if(itemDataSO.itemName == "DoubleJump")

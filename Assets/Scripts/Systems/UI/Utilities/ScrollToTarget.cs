@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,15 +6,15 @@ using UnityEngine.UI;
 
 public class ScrollToTarget : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     [SerializeField] private ScrollRect scrollRect;
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private RectTransform viewPort;
 
     private void Awake()
     {
         scrollRect = GetComponent<ScrollRect>();
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (viewPort == null) viewPort = transform.Find("Viewport")?.GetComponent<RectTransform>();
 
     }
@@ -37,12 +37,12 @@ public class ScrollToTarget : MonoBehaviour
         Vector3[] itemCorners = new Vector3[4];
         selected.GetWorldCorners(itemCorners);
 
-        // ¾Æ·¡·Î ¹ş¾î³²
+        // ì•„ë˜ë¡œ ë²—ì–´ë‚¨
         if (itemCorners[0].y < viewportCorners[0].y)
         {
             scrollRect.verticalNormalizedPosition -= 0.001f;
         }
-        // À§·Î ¹ş¾î³²
+        // ìœ„ë¡œ ë²—ì–´ë‚¨
         else if (itemCorners[1].y > viewportCorners[1].y)
         {
             scrollRect.verticalNormalizedPosition += 0.001f;

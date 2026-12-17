@@ -1,40 +1,40 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PortalLoadingController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private PortalLoading portalLoading;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (portalLoading == null) portalLoading = transform.Find("LoadingPanel/PortalLoadingPanel")?.GetComponent<PortalLoading>();
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //PortalLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //PortalLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnPortalLoadingOpen += PortalLoadingOpen;
-        //PortalLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //PortalLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnPortalLoadingClose += PortalLoadingClose;
     }
     private void OnDisable()
     {
-        //PortalLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //PortalLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnPortalLoadingOpen -= PortalLoadingOpen;
-        //PortalLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //PortalLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnPortalLoadingClose -= PortalLoadingClose;
     }
 
-    //PortalLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //PortalLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     void PortalLoadingOpen(float fadeTime, string targetScene)
     {
         portalLoading.PortalLoadingOpen(fadeTime, targetScene);
     }
-    //PortalLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //PortalLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     void PortalLoadingClose()
     {
         portalLoading.PortalLoadingClose();

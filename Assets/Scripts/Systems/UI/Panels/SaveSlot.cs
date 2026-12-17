@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -6,42 +6,42 @@ using UnityEngine.UI;
 
 public class SaveSlot : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private GameObject ActionHintPanel;
     [SerializeField] private GameObject SaveSlotScrollViewPanel;
     [SerializeField] private GameObject ContentPanel;
 
-    //SaveSlot ÇÁ¸®ÆÕ
+    //SaveSlot í”„ë¦¬íŒ¹
     [SerializeField] private GameObject SlotPrefab;
     private List<SaveSlotPrefab> slotList = new List<SaveSlotPrefab>();
     int slotCount;
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     InputContext thisContext = InputContext.SaveSlot;
     InputContext beforeContext;
 
-    //SaveSlot Á¶ÀÛ °ü·Ã º¯¼ö
+    //SaveSlot ì¡°ì‘ ê´€ë ¨ ë³€ìˆ˜
     Stack<GameObject> panelStack = new Stack<GameObject>();
     GameObject currentPanel;
 
-    //Å×½ºÆ®ÀÎÁö È®ÀÎ 
+    //í…ŒìŠ¤íŠ¸ì¸ì§€ í™•ì¸
     bool isTestSave;
-    //¼¼ÀÌºê&·Îµå Path °ü·Ã
-    string TestSavePath => Path.Combine(Application.dataPath, "TestSaveFolder");  //Å×½ºÆ® °æ·Î
-    string RealSavePath => Application.persistentDataPath;                        //½ÇÁ¦ °æ·Î
+    //ì„¸ì´ë¸Œ&ë¡œë“œ Path ê´€ë ¨
+    string TestSavePath => Path.Combine(Application.dataPath, "TestSaveFolder");  //í…ŒìŠ¤íŠ¸ ê²½ë¡œ
+    string RealSavePath => Application.persistentDataPath;                        //ì‹¤ì œ ê²½ë¡œ
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (ActionHintPanel == null) ActionHintPanel = transform.Find("ActionHintPanel")?.gameObject;
         if (SaveSlotScrollViewPanel == null) SaveSlotScrollViewPanel = transform.Find("SaveSlotScrollViewPanel")?.gameObject;
         if (ContentPanel == null) ContentPanel = transform.Find("SaveSlotScrollViewPanel/Viewport/ContentPanel")?.gameObject;
 
-        //SaveSlot »ı¼º
+        //SaveSlot ìƒì„±
         InitSaveSlotPrefab();
     }
 
-    //¾îµğ¼±°¡ SaveSlot ÆĞ³ÎÀ» ¿­¾úÀ» ¶§
+    //ì–´ë””ì„ ê°€ SaveSlot íŒ¨ë„ì„ ì—´ì—ˆì„ ë•Œ
     public void SaveSlotOpen(InputContext sourceInputContext)
     {
         UpdateSaveSlot();
@@ -50,11 +50,11 @@ public class SaveSlot : MonoBehaviour
         UIPanelController.OpenPanel(panelStack, ref currentPanel, ContentPanel, gameObject);
         InputEvents.InvokeContextUpdate(thisContext);
     }
-    //¾îµğ¼±°¡ SaveSlot ÆĞ³ÎÀ» ´İ¾ÒÀ» ¶§
+    //ì–´ë””ì„ ê°€ SaveSlot íŒ¨ë„ì„ ë‹«ì•˜ì„ ë•Œ
     public void SaveSlotClose(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
-        //´İ±â
+        //ë‹«ê¸°
         UIPanelController.Close(ref currentPanel, gameObject);
     }
 
@@ -63,12 +63,12 @@ public class SaveSlot : MonoBehaviour
     {
         if (panelStack.Count > 0)
         {
-            //µÚ·Î°¡±â
+            //ë’¤ë¡œê°€ê¸°
             UIPanelController.Back(panelStack, ref currentPanel);
         }
         else
         {
-            //´İ±â
+            //ë‹«ê¸°
             UIPanelController.Close(ref currentPanel, gameObject);
             if (beforeContext == InputContext.MainMenu)
             {
@@ -85,7 +85,7 @@ public class SaveSlot : MonoBehaviour
         UIUtility.TriggerSelectAction();
     }
     /// </Input>
-    //SaveSlot »ı¼ºÇÏ´Â ¸Ş¼Òµå
+    //SaveSlot ìƒì„±í•˜ëŠ” ë©”ì†Œë“œ
     void InitSaveSlotPrefab()
     {
         slotCount = SaveManager.Instance.slotCount;
@@ -96,7 +96,7 @@ public class SaveSlot : MonoBehaviour
             SaveSlotPrefab saveSlotPrefab = slotGameObject.GetComponent<SaveSlotPrefab>();
             slotList.Add(saveSlotPrefab);
 
-            //TestÀÎÁö È®ÀÎ ÈÄ ¼¼ÀÌºêÆÄÀÏ °æ·Î ¾Ë¾Æ³½ µÚ SaveSlot.Init() ½ÇÇà
+            //Testì¸ì§€ í™•ì¸ í›„ ì„¸ì´ë¸ŒíŒŒì¼ ê²½ë¡œ ì•Œì•„ë‚¸ ë’¤ SaveSlot.Init() ì‹¤í–‰
             isTestSave = GameManager.Instance.isTest;
             string fileName;
             string filePath;
@@ -114,7 +114,7 @@ public class SaveSlot : MonoBehaviour
 
         }
     }
-    //SaveSlotÀÇ º¸ÀÌ´Â Á¤º¸ ¾÷µ¥ÀÌÆ® ¸Ş¼Òµå
+    //SaveSlotì˜ ë³´ì´ëŠ” ì •ë³´ ì—…ë°ì´íŠ¸ ë©”ì†Œë“œ
     void UpdateSaveSlot()
     {
         for (int i = 0; i < slotList.Count; i++)

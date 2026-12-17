@@ -1,19 +1,19 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerJumpState : PlayerState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
 
-    //jump °ü·Ã Controller º¯¼ö
+    //jump ê´€ë ¨ Controller ë³€ìˆ˜
     float normalJumpPower;
     float doubleJumpPower;
     float MaxJumpTime;
 
-    //jump °ü·Ã º¯¼ö
+    //jump ê´€ë ¨ ë³€ìˆ˜
     float MaxJumpTimer;
     bool canJumpHold;
 
@@ -32,53 +32,53 @@ public class PlayerJumpState : PlayerState
     {
         if (FSM.playerController.isJumpEvent && FSM.playerController.isGrounded && FSM.playerController.jumpCount == 0)
         {
-            rigid.velocity = new Vector2(rigid.velocity.x, normalJumpPower);
+            rigid.linearVelocity = new Vector2(rigid.linearVelocity.x, normalJumpPower);
             FSM.playerController.jumpCount = 1;
             MaxJumpTimer = MaxJumpTime;
             FSM.playerController.isJumping = true;
 
-            //Á¡ÇÁÈ¦µå °¡´ÉÇÏµµ·Ï ÇÃ·¡±× ¼³Á¤
+            //ì í”„í™€ë“œ ê°€ëŠ¥í•˜ë„ë¡ í”Œë˜ê·¸ ì„¤ì •
             canJumpHold = true;
 
-            animator.SetTrigger("isJump"); //¾Ö´Ï¸ŞÀÌ¼Ç º¯¼ö ¼³Á¤
+            animator.SetTrigger("isJump"); //ì• ë‹ˆë©”ì´ì…˜ ë³€ìˆ˜ ì„¤ì •
 
-            //SFX Àç»ı
+            //SFX ì¬ìƒ
             AudioEvents.InvokeSFXRequest(SFXType.Player_Jump, transform);
         }
-        //´õºíÁ¡ÇÁ ±¸Çö
+        //ë”ë¸”ì í”„ êµ¬í˜„
         if ((FSM.playerController.isJumpEvent && FSM.playerController.jumpCount == 1 && !FSM.playerController.isGrounded) || (FSM.playerController.isJumpEvent && FSM.playerController.jumpCount == 0 && FSM.playerController.isFalling))
         {
             if(!FSM.playerController.isDoubleJumpUnlocked) return;
 
-            rigid.velocity = new Vector2(rigid.velocity.x, doubleJumpPower);
+            rigid.linearVelocity = new Vector2(rigid.linearVelocity.x, doubleJumpPower);
             FSM.playerController.jumpCount = 2;
             FSM.playerController.isJumping = true;
 
-            animator.SetTrigger("isDoubleJump"); //¾Ö´Ï¸ŞÀÌ¼Ç º¯¼ö ¼³Á¤
+            animator.SetTrigger("isDoubleJump"); //ì• ë‹ˆë©”ì´ì…˜ ë³€ìˆ˜ ì„¤ì •
 
-            //SFX Àç»ı
+            //SFX ì¬ìƒ
             AudioEvents.InvokeSFXRequest(SFXType.Player_Jump, transform);
         }
 
-        // Á¡ÇÁ ÈÄ ¶¥¿¡ µµ´ŞÇÏ¸é ´Ù½Ã jumpCount ÃÊ±âÈ­, ¾Ö´Ï¸ŞÀÌ¼Ç º¯¼ö ¼³Á¤
+        // ì í”„ í›„ ë•…ì— ë„ë‹¬í•˜ë©´ ë‹¤ì‹œ jumpCount ì´ˆê¸°í™”, ì• ë‹ˆë©”ì´ì…˜ ë³€ìˆ˜ ì„¤ì •
         if (!FSM.playerController.isJumping && FSM.playerController.jumpCount != 0 && FSM.playerController.isGrounded)
         {
             FSM.playerController.jumpCount = 0;
         }
 
-        //Á¡ÇÁ ÇÑ ¹ø ¼ÒºñÇÏ°í ÇÃ·¡±× ÃÊ±âÈ­
+        //ì í”„ í•œ ë²ˆ ì†Œë¹„í•˜ê³  í”Œë˜ê·¸ ì´ˆê¸°í™”
         FSM.playerController.isJumpEvent = false;
     }
     public override void FixedUpdateState()
     {
-        //1´Ü Á¡ÇÁ ÇÑÁ¤À¸·Î Á¡ÇÁÅ°¸¦ ´©¸£°í ÀÖ´Â µ¿¾È Á¡ÇÁ ³ôÀÌ ³ô¾ÆÁöµµ·Ï 
+        //1ë‹¨ ì í”„ í•œì •ìœ¼ë¡œ ì í”„í‚¤ë¥¼ ëˆ„ë¥´ê³  ìˆëŠ” ë™ì•ˆ ì í”„ ë†’ì´ ë†’ì•„ì§€ë„ë¡
         if (FSM.playerController.isJumpHoldEvent && FSM.playerController.isJumping && canJumpHold)
         {
-            if (FSM.playerController.jumpCount == 1) //1´Ü Á¡ÇÁ ÇÑÁ¤
+            if (FSM.playerController.jumpCount == 1) //1ë‹¨ ì í”„ í•œì •
             {
-                if (MaxJumpTimer > 0) //Á¡ÇÁ ³ôÀÌ Á¦¾à °É±â
+                if (MaxJumpTimer > 0) //ì í”„ ë†’ì´ ì œì•½ ê±¸ê¸°
                 {
-                    rigid.velocity = new Vector2(rigid.velocity.x, normalJumpPower);
+                    rigid.linearVelocity = new Vector2(rigid.linearVelocity.x, normalJumpPower);
                     MaxJumpTimer -= Time.fixedDeltaTime;
                 }
                 else
@@ -94,12 +94,12 @@ public class PlayerJumpState : PlayerState
             FSM.playerController.isJumping = false;
         }
 
-        //Á¡ÇÁÈ¦µå ÇÑ ¹ø ¼ÒºñÇÏ°í ÇÃ·¡±× ÃÊ±âÈ­
+        //ì í”„í™€ë“œ í•œ ë²ˆ ì†Œë¹„í•˜ê³  í”Œë˜ê·¸ ì´ˆê¸°í™”
         FSM.playerController.isJumpHoldEvent = false;
     }
     public override void Exit()
     {
-        //Á¡ÇÁÈ¦µå Áß¿¡ ´Ù¸¥ Çàµ¿À¸·Î Á¡ÇÁÈ¦µå°¡ Ãë¼ÒµÉ °æ¿ì ÇÃ·¡±× ÃÊ±âÈ­
+        //ì í”„í™€ë“œ ì¤‘ì— ë‹¤ë¥¸ í–‰ë™ìœ¼ë¡œ ì í”„í™€ë“œê°€ ì·¨ì†Œë  ê²½ìš° í”Œë˜ê·¸ ì´ˆê¸°í™”
         canJumpHold = false;
     }
     public override void SetChangeState()

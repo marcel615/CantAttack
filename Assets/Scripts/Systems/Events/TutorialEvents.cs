@@ -1,23 +1,23 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class TutorialEvents
 {
-    //Tutorial UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Tutorial UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action<string> OnTutorialOpen;
 
-    //Tutorial UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Tutorial UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action OnTutorialClose;
 
 
-    //Tutorial UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Tutorial UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeTutorialOpen(string message)
     {
         OnTutorialOpen?.Invoke(message);
     }
-    //Tutorial UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Tutorial UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeTutorialClose()
     {
         OnTutorialClose?.Invoke();

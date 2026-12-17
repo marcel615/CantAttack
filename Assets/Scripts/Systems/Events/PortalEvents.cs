@@ -1,16 +1,16 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class PortalEvents
 {
-    //Portal¿¡ µé¾î¿ÔÀ» ¶§
+    //Portalì— ë“¤ì–´ì™”ì„ ë•Œ
     public static event Action<string, string, string, PortalWalkDirection> OnPortalEnter;
     public static event Action OnPortalEnter_NoParameter;
 
 
-    //Portal¿¡ µé¾î¿ÔÀ» ¶§
+    //Portalì— ë“¤ì–´ì™”ì„ ë•Œ
     public static void InvokePortalEnter(string enterPortalID, string targetScene, string targetPortalID, PortalWalkDirection walkDir)
     {
         OnPortalEnter?.Invoke(enterPortalID, targetScene, targetPortalID, walkDir);

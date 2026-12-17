@@ -1,11 +1,11 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerInputHandler : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     PlayerController playerController;
 
     //InputManager
@@ -18,7 +18,7 @@ public class PlayerInputHandler : MonoBehaviour
     }
     private void Update()
     {
-        //Move ÀÔ·Â °ü·Ã
+        //Move ì…ë ¥ ê´€ë ¨
         if (inputManager.currentContext == playerController.thisContext)
         {
             playerController.H = inputManager.H;
@@ -28,47 +28,47 @@ public class PlayerInputHandler : MonoBehaviour
             playerController.H = 0;
         }
     }
-    //ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+    //ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //Á¡ÇÁ ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //ì í”„ ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnJump += playerController.OnJump;
-        //Á¡ÇÁ È¦µù ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //ì í”„ í™€ë”© ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnJumpHold += playerController.OnJumpHold;
-        //´ë½¬ ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //ëŒ€ì‰¬ ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnDash += playerController.OnDash;
-        //ÆĞ¸µ ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //íŒ¨ë§ ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnParry += playerController.OnParry;
-        //ESC ÀÔ·Â ÀÌº¥Æ® (½Ã½ºÅÛ ¸Ş´º ¿­±â) ±¸µ¶
+        //ESC ì…ë ¥ ì´ë²¤íŠ¸ (ì‹œìŠ¤í…œ ë©”ë‰´ ì—´ê¸°) êµ¬ë…
         InputEvents.Player.OnCancel += playerController.OnCancel;
-        //Interact ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //Interact ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnInteract += playerController.OnInteract;
-        //Tab ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //Tab ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnTab += playerController.OnTab;
-        //ShieldSlot ¼±ÅÃ ÀÌº¥Æ® (1¹ø~4¹ø ¼ıÀÚÅ°·Î ½½·Ô ¼±ÅÃ)
+        //ShieldSlot ì„ íƒ ì´ë²¤íŠ¸ (1ë²ˆ~4ë²ˆ ìˆ«ìí‚¤ë¡œ ìŠ¬ë¡¯ ì„ íƒ)
         InputEvents.Player.OnShieldSlot += OnShieldSlot;
     }
     private void OnDisable()
     {
-        //Á¡ÇÁ ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //ì í”„ ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnJump -= playerController.OnJump;
-        //Á¡ÇÁ È¦µù ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //ì í”„ í™€ë”© ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnJumpHold -= playerController.OnJumpHold;
-        //´ë½¬ ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //ëŒ€ì‰¬ ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnDash -= playerController.OnDash;
-        //ÆĞ¸µ ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //íŒ¨ë§ ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnParry -= playerController.OnParry;
-        //ESC ÀÔ·Â ÀÌº¥Æ® (½Ã½ºÅÛ ¸Ş´º ¿­±â) ±¸µ¶
+        //ESC ì…ë ¥ ì´ë²¤íŠ¸ (ì‹œìŠ¤í…œ ë©”ë‰´ ì—´ê¸°) êµ¬ë…
         InputEvents.Player.OnCancel -= playerController.OnCancel;
-        //Interact ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //Interact ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnInteract -= playerController.OnInteract;
-        //Tab ÀÔ·Â ÀÌº¥Æ® ±¸µ¶
+        //Tab ì…ë ¥ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.Player.OnTab -= playerController.OnTab;
-        //ShieldSlot ¼±ÅÃ ÀÌº¥Æ® (1¹ø~4¹ø ¼ıÀÚÅ°·Î ½½·Ô ¼±ÅÃ)
+        //ShieldSlot ì„ íƒ ì´ë²¤íŠ¸ (1ë²ˆ~4ë²ˆ ìˆ«ìí‚¤ë¡œ ìŠ¬ë¡¯ ì„ íƒ)
         InputEvents.Player.OnShieldSlot -= OnShieldSlot;
     }
 
-    //ShieldSlot ¼±ÅÃ ÀÌº¥Æ® (1¹ø~4¹ø ¼ıÀÚÅ°·Î ½½·Ô ¼±ÅÃ)
+    //ShieldSlot ì„ íƒ ì´ë²¤íŠ¸ (1ë²ˆ~4ë²ˆ ìˆ«ìí‚¤ë¡œ ìŠ¬ë¡¯ ì„ íƒ)
     void OnShieldSlot(int index)
     {
         PlayerEvents.InvokeShieldSlotSelected(index);

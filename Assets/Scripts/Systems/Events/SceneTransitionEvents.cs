@@ -1,43 +1,43 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class SceneTransitionEvents
 {
-    //¸ŞÀÎ¸Ş´º Continue ¹öÆ°¿¡¼­ °ÔÀÓ ¾ÀÀ¸·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //ë©”ì¸ë©”ë‰´ Continue ë²„íŠ¼ì—ì„œ ê²Œì„ ì”¬ìœ¼ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static event Action OnContinueToGameScene;
-    //¸ŞÀÎ¸Ş´º ¼¼ÀÌºê ½½·Ô¿¡¼­ °ÔÀÓ ¾ÀÀ¸·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //ë©”ì¸ë©”ë‰´ ì„¸ì´ë¸Œ ìŠ¬ë¡¯ì—ì„œ ê²Œì„ ì”¬ìœ¼ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static event Action<int> OnSaveSlotToGameScene;
-    //Æ÷Å»¿¡¼­ Æ÷Å»·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //í¬íƒˆì—ì„œ í¬íƒˆë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static event Action<string> OnPortalToPortal;
-    //Dead »óÅÂ¿¡¼­ Respawn »óÅÂ·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //Dead ìƒíƒœì—ì„œ Respawn ìƒíƒœë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static event Action OnDeadToRespawn;
-    //SystemMenu ÆĞ³Î¿¡¼­ ¸ŞÀÎ¸Ş´º·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //SystemMenu íŒ¨ë„ì—ì„œ ë©”ì¸ë©”ë‰´ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static event Action<string> OnSystemMenuToMainMenu;
 
 
-    //¸ŞÀÎ¸Ş´º Continue ¹öÆ°¿¡¼­ °ÔÀÓ ¾ÀÀ¸·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //ë©”ì¸ë©”ë‰´ Continue ë²„íŠ¼ì—ì„œ ê²Œì„ ì”¬ìœ¼ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static void InvokeContinueToGameScene()
     {
         OnContinueToGameScene?.Invoke();
     }
-    //¸ŞÀÎ¸Ş´º ¼¼ÀÌºê ½½·Ô¿¡¼­ °ÔÀÓ ¾ÀÀ¸·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //ë©”ì¸ë©”ë‰´ ì„¸ì´ë¸Œ ìŠ¬ë¡¯ì—ì„œ ê²Œì„ ì”¬ìœ¼ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static void InvokeSaveSlotToGameScene(int slotNum)
     {
         OnSaveSlotToGameScene?.Invoke(slotNum);
     }
-    //Æ÷Å»¿¡¼­ Æ÷Å»·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //í¬íƒˆì—ì„œ í¬íƒˆë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static void InvokePortalToPortal(string targetScene)
     {
         OnPortalToPortal?.Invoke(targetScene);
     }
-    //Dead »óÅÂ¿¡¼­ Respawn »óÅÂ·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //Dead ìƒíƒœì—ì„œ Respawn ìƒíƒœë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static void InvokeDeadToRespawn()
     {
         OnDeadToRespawn?.Invoke();
     }
-    //SystemMenu ÆĞ³Î¿¡¼­ ¸ŞÀÎ¸Ş´º·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+    //SystemMenu íŒ¨ë„ì—ì„œ ë©”ì¸ë©”ë‰´ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
     public static void InvokeSystemMenuToMainMenu(string targetScene)
     {
         OnSystemMenuToMainMenu?.Invoke(targetScene);

@@ -1,40 +1,40 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TutorialInputContorller : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private Tutorial tutorial;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (tutorial == null) tutorial = transform.Find("UICanvas/TutorialPanel")?.GetComponent<Tutorial>();
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //TutorialOpen ÀÌº¥Æ® ±¸µ¶
+        //TutorialOpen ì´ë²¤íŠ¸ êµ¬ë…
         TutorialEvents.OnTutorialOpen += TutorialOpen;
-        //TutorialClose ÀÌº¥Æ® ±¸µ¶
+        //TutorialClose ì´ë²¤íŠ¸ êµ¬ë…
         TutorialEvents.OnTutorialClose += TutorialClose;
     }
     private void OnDisable()
     {
-        //TutorialOpen ÀÌº¥Æ® ±¸µ¶
+        //TutorialOpen ì´ë²¤íŠ¸ êµ¬ë…
         TutorialEvents.OnTutorialOpen -= TutorialOpen;
-        //TutorialClose ÀÌº¥Æ® ±¸µ¶
+        //TutorialClose ì´ë²¤íŠ¸ êµ¬ë…
         TutorialEvents.OnTutorialClose -= TutorialClose;
     }
 
-    //TutorialOpen ÀÌº¥Æ® ±¸µ¶
+    //TutorialOpen ì´ë²¤íŠ¸ êµ¬ë…
     void TutorialOpen(string message)
     {
         tutorial.TutorialOpen(message);
     }
-    //TutorialClose ÀÌº¥Æ® ±¸µ¶
+    //TutorialClose ì´ë²¤íŠ¸ êµ¬ë…
     void TutorialClose()
     {
         tutorial.TutorialClose();

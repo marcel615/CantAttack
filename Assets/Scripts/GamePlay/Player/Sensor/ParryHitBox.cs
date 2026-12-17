@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,14 +9,14 @@ public class ParryHitBox : MonoBehaviour
         if (collision.TryGetComponent<IParryable>(out var parriedTarget))
         {
             parriedTarget.OnParried(gameObject);
-            PlayerEvents.InvokePlayerParrySuccess();    //ÆĞ¸® ¼º°øÇß´Ù´Â ÀÌº¥Æ® ¹ßÇà
+            PlayerEvents.InvokePlayerParrySuccess();    //íŒ¨ë¦¬ ì„±ê³µí–ˆë‹¤ëŠ” ì´ë²¤íŠ¸ ë°œí–‰
 
-            //ÆĞ¸® °¡´ÉÇÑ Åõ»çÃ¼
+            //íŒ¨ë¦¬ ê°€ëŠ¥í•œ íˆ¬ì‚¬ì²´
             if (collision.TryGetComponent<ProjectileBase>(out var parriedProjectile))
             {
                 PlayerEvents.InvokeProjectileParried(parriedProjectile, parriedProjectile.Sender);
             }
-            //ÆĞ¸® °¡´ÉÇÑ ±ÙÁ¢ °ø°İ
+            //íŒ¨ë¦¬ ê°€ëŠ¥í•œ ê·¼ì ‘ ê³µê²©
             else
             {
 

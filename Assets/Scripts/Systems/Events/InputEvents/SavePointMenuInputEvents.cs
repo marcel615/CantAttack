@@ -1,45 +1,45 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SavePointMenuInputEvents
 {
-    //SavePointMenu UI¿¡ Á¢±ÙÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SavePointMenu UIì— ì ‘ê·¼í•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public event Action<InputContext> OnSavePointMenuOpen;
-    //SavePointMenu UI¸¦ ´İ±â À§ÇÑ ÀÌº¥Æ®
+    //SavePointMenu UIë¥¼ ë‹«ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public event Action<InputContext> OnSavePointMenuClose;
 
-    //ESC ÀÌº¥Æ® (³ª°¡±â, ¸Ş´º ¿­±â)
+    //ESC ì´ë²¤íŠ¸ (ë‚˜ê°€ê¸°, ë©”ë‰´ ì—´ê¸°)
     public event Action<bool> OnCancel;
-    //Enter ÀÌº¥Æ® (¼±ÅÃ)
+    //Enter ì´ë²¤íŠ¸ (ì„ íƒ)
     public event Action<bool> OnSubmit;
-    //E ÀÌº¥Æ® (È¹µæ, ¼±ÅÃ)
+    //E ì´ë²¤íŠ¸ (íšë“, ì„ íƒ)
     public event Action<bool> OnInteract;
 
 
-    //SavePointMenu UI¿¡ Á¢±ÙÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SavePointMenu UIì— ì ‘ê·¼í•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public void InvokeSavePointMenuOpen(InputContext sourceInputContext)
     {
         OnSavePointMenuOpen?.Invoke(sourceInputContext);
     }
-    //SavePointMenu UI¸¦ ´İ±â À§ÇÑ ÀÌº¥Æ®
+    //SavePointMenu UIë¥¼ ë‹«ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public void InvokeSavePointMenuClose(InputContext sourceInputContext)
     {
         OnSavePointMenuClose?.Invoke(sourceInputContext);
     }
 
-    //ESC ÀÌº¥Æ® (³ª°¡±â, ¸Ş´º ¿­±â)
+    //ESC ì´ë²¤íŠ¸ (ë‚˜ê°€ê¸°, ë©”ë‰´ ì—´ê¸°)
     public void InvokeCancel(bool esc)
     {
         OnCancel?.Invoke(esc);
     }
-    //Enter ÀÌº¥Æ® (¼±ÅÃ)
+    //Enter ì´ë²¤íŠ¸ (ì„ íƒ)
     public void InvokeSubmit(bool enter)
     {
         OnSubmit?.Invoke(enter);
     }
-    //E ÀÌº¥Æ® (È¹µæ, ¼±ÅÃ)
+    //E ì´ë²¤íŠ¸ (íšë“, ì„ íƒ)
     public void InvokeInteract(bool e)
     {
         OnInteract?.Invoke(e);

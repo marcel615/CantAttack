@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,10 +7,10 @@ public abstract class PlayerState : MonoBehaviour
     //FSM
     protected PlayerFSM FSM;
 
-    //ÀüÈ¯ °¡´É Stateµé ¸ğÀ½
+    //ì „í™˜ ê°€ëŠ¥ Stateë“¤ ëª¨ìŒ
     protected List<PlayerState> allowedTransitions = new List<PlayerState>();
 
-    //ÀüÈ¯ °¡´ÉÇÑ StateÀÌ¸é true, ¾Æ´Ï¸é false ¹İÈ¯
+    //ì „í™˜ ê°€ëŠ¥í•œ Stateì´ë©´ true, ì•„ë‹ˆë©´ false ë°˜í™˜
     public virtual bool CanChangeState(PlayerState newState)
     {
         return allowedTransitions.Contains(newState);

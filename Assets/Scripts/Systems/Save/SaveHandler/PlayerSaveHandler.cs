@@ -1,23 +1,23 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerSaveHandler : MonoBehaviour, ISaveLoadable
 {
-    //¼¼ÀÌºêµ¥ÀÌÅÍ ÀúÀå ¹× ºÒ·¯¿À±â ´ë»óµé
+    //ì„¸ì´ë¸Œë°ì´í„° ì €ì¥ ë° ë¶ˆëŸ¬ì˜¤ê¸° ëŒ€ìƒë“¤
     PlayerController playerController;
     PlayerShieldSlotHandler playerShieldSlotHandler;
     PlayerParryModeHandler playerParryModeHandler;
 
     private void Awake()
     {
-        //³» ÄÄÆ÷³ÍÆ® ¿¬°á
+        //ë‚´ ì»´í¬ë„ŒíŠ¸ ì—°ê²°
         playerController = GetComponent<PlayerController>();
         playerShieldSlotHandler = GetComponent<PlayerShieldSlotHandler>();
         playerParryModeHandler = GetComponent<PlayerParryModeHandler>();
     }
 
-    //ISaveLoadable ÀÎÅÍÆäÀÌ½º ±¸Çö
+    //ISaveLoadable ì¸í„°í˜ì´ìŠ¤ êµ¬í˜„
     public string DicKey => "PlayerSaveHandler";
 
     public object Save()
@@ -50,7 +50,7 @@ public class PlayerSaveHandler : MonoBehaviour, ISaveLoadable
         }
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
         SystemEvents.OnSaveDicKeyRequest += SaveDicKey;
@@ -59,7 +59,7 @@ public class PlayerSaveHandler : MonoBehaviour, ISaveLoadable
     {
         SystemEvents.OnSaveDicKeyRequest -= SaveDicKey;
     }
-    //SaveManager¿¡¼­ µñ¼Å³Ê¸® ±¸¼ºÇÏ´Â °úÁ¤
+    //SaveManagerì—ì„œ ë”•ì…”ë„ˆë¦¬ êµ¬ì„±í•˜ëŠ” ê³¼ì •
     void SaveDicKey(SaveManager saveManager)
     {
         saveManager.GetDicKey(this);

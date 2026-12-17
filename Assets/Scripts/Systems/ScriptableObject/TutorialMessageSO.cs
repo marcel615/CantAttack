@@ -1,14 +1,14 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "TutorialMessage")]
 public class TutorialMessageSO : ScriptableObject
 {
-    [Header("½Äº°¿ë ID (ÄÚµå¿¡¼­ È£Ãâ ½Ã »ç¿ë)")]
+    [Header("ì‹ë³„ìš© ID (ì½”ë“œì—ì„œ í˜¸ì¶œ ì‹œ ì‚¬ìš©)")]
     public string messageID;
 
     [TextArea]
-    [Header("¸Ş½ÃÁö ³»¿ë")]
+    [Header("ë©”ì‹œì§€ ë‚´ìš©")]
     public string messageKor;
 }

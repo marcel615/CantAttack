@@ -1,56 +1,56 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class EnemyEvents
 {
-    //EnemyHitBox¿¡¼­ HitµÇ¾úÀ» ¶§
+    //EnemyHitBoxì—ì„œ Hitë˜ì—ˆì„ ë•Œ
     public static event Action<Vector2, int> OnEnemyHitBoxHitted_EnemyDamageHandler;
 
-    //EnemyPlayerDetector¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ °¨ÁöÇßÀ» ¶§
+    //EnemyPlayerDetectorì—ì„œ í”Œë ˆì´ì–´ë¥¼ ê°ì§€í–ˆì„ ë•Œ
     public static event Action<GameObject> OnEnemyPlayerDetected;
-    //EnemyChaseRange¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ °¨Áö¿¡¼­ ExitÇßÀ» ¶§
+    //EnemyChaseRangeì—ì„œ í”Œë ˆì´ì–´ê°€ ê°ì§€ì—ì„œ Exití–ˆì„ ë•Œ
     public static event Action<GameObject> OnEnemyChaseOver;
 
-    //EnemyAttackTrigger¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ °¨ÁöÇßÀ» ¶§
+    //EnemyAttackTriggerì—ì„œ í”Œë ˆì´ì–´ë¥¼ ê°ì§€í–ˆì„ ë•Œ
     public static event Action<GameObject> OnEnemyAttackTriggerEnter;
-    //EnemyAttackTrigger¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ °¨Áö¿¡¼­ ExitÇßÀ» ¶§
+    //EnemyAttackTriggerì—ì„œ í”Œë ˆì´ì–´ê°€ ê°ì§€ì—ì„œ Exití–ˆì„ ë•Œ
     public static event Action<GameObject> OnEnemyAttackTriggerExit;
 
-    //EnemyAttackHitBox¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ ÆĞ¸µÇßÀ» ¶§
+    //EnemyAttackHitBoxì—ì„œ í”Œë ˆì´ì–´ê°€ íŒ¨ë§í–ˆì„ ë•Œ
     public static event Action OnEnemyAttackParried;
 
 
-    //EnemyHitBox¿¡¼­ HitµÇ¾úÀ» ¶§
+    //EnemyHitBoxì—ì„œ Hitë˜ì—ˆì„ ë•Œ
     public static void InvokeEnemyHitBoxHitted(Vector2 hitTargetPos, int damage)
     {
         OnEnemyHitBoxHitted_EnemyDamageHandler?.Invoke(hitTargetPos, damage);
     }
 
-    //EnemyPlayerDetector¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ °¨ÁöÇßÀ» ¶§
+    //EnemyPlayerDetectorì—ì„œ í”Œë ˆì´ì–´ë¥¼ ê°ì§€í–ˆì„ ë•Œ
     public static void InvokeEnemyPlayerDetected(GameObject player)
     {
         OnEnemyPlayerDetected?.Invoke(player);
     }
-    //EnemyChaseRange¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ °¨Áö¿¡¼­ ExitÇßÀ» ¶§
+    //EnemyChaseRangeì—ì„œ í”Œë ˆì´ì–´ê°€ ê°ì§€ì—ì„œ Exití–ˆì„ ë•Œ
     public static void InvokeEnemyChaseOver(GameObject player)
     {
         OnEnemyChaseOver?.Invoke(player);
     }
 
-    //EnemyAttackTrigger¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ °¨ÁöÇßÀ» ¶§
+    //EnemyAttackTriggerì—ì„œ í”Œë ˆì´ì–´ë¥¼ ê°ì§€í–ˆì„ ë•Œ
     public static void InvokeEnemyAttackTriggerEnter(GameObject player)
     {
         OnEnemyAttackTriggerEnter?.Invoke(player);
     }
-    //EnemyAttackTrigger¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ °¨Áö¿¡¼­ ExitÇßÀ» ¶§
+    //EnemyAttackTriggerì—ì„œ í”Œë ˆì´ì–´ê°€ ê°ì§€ì—ì„œ Exití–ˆì„ ë•Œ
     public static void InvokeEnemyAttackTriggerExit(GameObject player)
     {
         OnEnemyAttackTriggerExit?.Invoke(player);
     }
 
-    //EnemyAttackHitBox¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ ÆĞ¸µÇßÀ» ¶§
+    //EnemyAttackHitBoxì—ì„œ í”Œë ˆì´ì–´ê°€ íŒ¨ë§í–ˆì„ ë•Œ
     public static void InvokeEnemyAttackParried()
     {
         OnEnemyAttackParried?.Invoke();

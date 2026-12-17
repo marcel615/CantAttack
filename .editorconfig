@@ -1,0 +1,5 @@
+[Assets/Scripts/**.cs]
+charset = utf-8-bom
+
+[Assets/Editor/**.cs]
+charset = utf-8-bom

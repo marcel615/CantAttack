@@ -1,67 +1,67 @@
-using System;
+ï»¿using System;
 
 public class PlayerInputEvents
 {
-    //Horizontal ÀÌµ¿ ÀÌº¥Æ®
+    //Horizontal ì´ë™ ì´ë²¤íŠ¸
     public event Action<float> OnMove;
-    //Jump ÀÌº¥Æ®
+    //Jump ì´ë²¤íŠ¸
     public event Action<bool> OnJump;
-    //JumpHold ÀÌº¥Æ®
+    //JumpHold ì´ë²¤íŠ¸
     public event Action<bool> OnJumpHold;
-    //´ë½¬ ÀÌº¥Æ®
+    //ëŒ€ì‰¬ ì´ë²¤íŠ¸
     public event Action<bool> OnDash;
-    //ÆĞ¸µ ÀÌº¥Æ®
+    //íŒ¨ë§ ì´ë²¤íŠ¸
     public event Action<bool> OnParry;
-    //ESC ÀÌº¥Æ® (½Ã½ºÅÛ ¸Ş´º ¿­±â)
+    //ESC ì´ë²¤íŠ¸ (ì‹œìŠ¤í…œ ë©”ë‰´ ì—´ê¸°)
     public event Action<bool> OnCancel;
-    //E ÀÌº¥Æ® (ÀÎÅÍ·¢¼Ç)
+    //E ì´ë²¤íŠ¸ (ì¸í„°ë™ì…˜)
     public event Action<bool> OnInteract;
-    //Tab ÀÌº¥Æ® (ParryMode ÆĞ³Î ¿­±â)
+    //Tab ì´ë²¤íŠ¸ (ParryMode íŒ¨ë„ ì—´ê¸°)
     public event Action<bool> OnTab;
-    //ShieldSlot ¼±ÅÃ ÀÌº¥Æ® (1¹ø~4¹ø ¼ıÀÚÅ°·Î ½½·Ô ¼±ÅÃ)
+    //ShieldSlot ì„ íƒ ì´ë²¤íŠ¸ (1ë²ˆ~4ë²ˆ ìˆ«ìí‚¤ë¡œ ìŠ¬ë¡¯ ì„ íƒ)
     public event Action<int> OnShieldSlot;
 
-    //Horizontal ÀÌµ¿ ÀÌº¥Æ®
+    //Horizontal ì´ë™ ì´ë²¤íŠ¸
     public void InvokeMove(float h)
     {
         OnMove?.Invoke(h);
     }
-    //Jump ÀÌº¥Æ®
+    //Jump ì´ë²¤íŠ¸
     public void InvokeJump(bool j)
     {
         OnJump?.Invoke(j);
     }
-    //JumpHold ÀÌº¥Æ®
+    //JumpHold ì´ë²¤íŠ¸
     public void InvokeJumpHold(bool j_Hold)
     {
         OnJumpHold?.Invoke(j_Hold);
     }
-    //´ë½¬ ÀÌº¥Æ®
+    //ëŒ€ì‰¬ ì´ë²¤íŠ¸
     public void InvokeDash(bool d)
     {
         OnDash?.Invoke(d);
     }
-    //ÆĞ¸µ ÀÌº¥Æ®
+    //íŒ¨ë§ ì´ë²¤íŠ¸
     public void InvokeParry(bool p)
     {
         OnParry?.Invoke(p);
     }
-    //ESC ÀÌº¥Æ® (½Ã½ºÅÛ ¸Ş´º ¿­±â)
+    //ESC ì´ë²¤íŠ¸ (ì‹œìŠ¤í…œ ë©”ë‰´ ì—´ê¸°)
     public void InvokeCancel(bool esc)
     {
         OnCancel?.Invoke(esc);
     }
-    //E ÀÌº¥Æ® (ÀÎÅÍ·¢¼Ç)
+    //E ì´ë²¤íŠ¸ (ì¸í„°ë™ì…˜)
     public void InvokeInteract(bool e)
     {
         OnInteract?.Invoke(e);
     }
-    //Tab ÀÌº¥Æ® (ParryMode ÆĞ³Î ¿­±â)
+    //Tab ì´ë²¤íŠ¸ (ParryMode íŒ¨ë„ ì—´ê¸°)
     public void InvokeTab(bool tab)
     {
         OnTab?.Invoke(tab);
     }
-    //ShieldSlot ¼±ÅÃ ÀÌº¥Æ® (1¹ø~4¹ø ¼ıÀÚÅ°·Î ½½·Ô ¼±ÅÃ)
+    //ShieldSlot ì„ íƒ ì´ë²¤íŠ¸ (1ë²ˆ~4ë²ˆ ìˆ«ìí‚¤ë¡œ ìŠ¬ë¡¯ ì„ íƒ)
     public void InvokeShieldSlot(int index)
     {
         OnShieldSlot?.Invoke(index);

@@ -1,71 +1,71 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class ParryModeInventoryInputController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private ParryModeInventory parryModeInventory;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (parryModeInventory == null) parryModeInventory = transform.Find("UICanvas/InventoryPanel/ParryModeInventoryPanel")?.GetComponent<ParryModeInventory>();
 
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //ParryModeInventoryOpen ÀÌº¥Æ® ±¸µ¶
+        //ParryModeInventoryOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnParryModeInventoryOpen += ParryModeInventoryOpen;
-        //ParryModeInventoryClose ÀÌº¥Æ® ±¸µ¶
+        //ParryModeInventoryClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnParryModeInventoryClose += ParryModeInventoryClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnCancel += ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnSubmit += Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnInteract += E;
     }
     private void OnDisable()
     {
-        //ParryModeInventoryOpen ÀÌº¥Æ® ±¸µ¶
+        //ParryModeInventoryOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnParryModeInventoryOpen -= ParryModeInventoryOpen;
-        //ParryModeInventoryClose ÀÌº¥Æ® ±¸µ¶
+        //ParryModeInventoryClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnParryModeInventoryClose -= ParryModeInventoryClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnCancel -= ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnSubmit -= Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ParryModeInventory.OnInteract -= E;
     }
 
-    //ParryModeInventoryOpen ÀÌº¥Æ® ±¸µ¶
+    //ParryModeInventoryOpen ì´ë²¤íŠ¸ êµ¬ë…
     void ParryModeInventoryOpen(InputContext sourceInputContext)
     {
         parryModeInventory.ParryModeInventoryOpen(sourceInputContext);
     }
-    //ParryModeInventoryClose ÀÌº¥Æ® ±¸µ¶
+    //ParryModeInventoryClose ì´ë²¤íŠ¸ êµ¬ë…
     void ParryModeInventoryClose(InputContext sourceInputContext)
     {
         parryModeInventory.ParryModeInventoryClose(sourceInputContext);
     }
 
-    //Cancel ÀÌº¥Æ® ±¸µ¶
+    //Cancel ì´ë²¤íŠ¸ êµ¬ë…
     void ESC(bool esc)
     {
         if (esc)
             parryModeInventory.ESC(esc);
     }
-    //Submit ÀÌº¥Æ® ±¸µ¶
+    //Submit ì´ë²¤íŠ¸ êµ¬ë…
     void Enter(bool enter)
     {
         if (enter)
             parryModeInventory.Enter(enter);
     }
-    //Interact ÀÌº¥Æ® ±¸µ¶
+    //Interact ì´ë²¤íŠ¸ êµ¬ë…
     void E(bool e)
     {
         if (e)

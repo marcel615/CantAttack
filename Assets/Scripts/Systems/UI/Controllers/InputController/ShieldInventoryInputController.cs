@@ -1,71 +1,71 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class ShieldInventoryInputController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private ShieldInventory shieldInventory;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (shieldInventory == null) shieldInventory = transform.Find("UICanvas/InventoryPanel/ShieldInventoryPanel")?.GetComponent<ShieldInventory>();
 
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //ShieldInventoryOpen ÀÌº¥Æ® ±¸µ¶
+        //ShieldInventoryOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnShieldInventoryOpen += ShieldInventoryOpen;
-        //ShieldInventoryClose ÀÌº¥Æ® ±¸µ¶
+        //ShieldInventoryClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnShieldInventoryClose += ShieldInventoryClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnCancel += ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnSubmit += Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnInteract += E;
     }
     private void OnDisable()
     {
-        //ShieldInventoryOpen ÀÌº¥Æ® ±¸µ¶
+        //ShieldInventoryOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnShieldInventoryOpen -= ShieldInventoryOpen;
-        //ShieldInventoryClose ÀÌº¥Æ® ±¸µ¶
+        //ShieldInventoryClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnShieldInventoryClose -= ShieldInventoryClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnCancel -= ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnSubmit -= Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.ShieldInventory.OnInteract -= E;
     }
 
-    //ShieldInventoryOpen ÀÌº¥Æ® ±¸µ¶
+    //ShieldInventoryOpen ì´ë²¤íŠ¸ êµ¬ë…
     void ShieldInventoryOpen(InputContext sourceInputContext)
     {
         shieldInventory.ShieldInventoryOpen(sourceInputContext);
     }
-    //ShieldInventoryClose ÀÌº¥Æ® ±¸µ¶
+    //ShieldInventoryClose ì´ë²¤íŠ¸ êµ¬ë…
     void ShieldInventoryClose(InputContext sourceInputContext)
     {
         shieldInventory.ShieldInventoryClose(sourceInputContext);
     }
 
-    //Cancel ÀÌº¥Æ® ±¸µ¶
+    //Cancel ì´ë²¤íŠ¸ êµ¬ë…
     void ESC(bool esc)
     {
         if (esc)
             shieldInventory.ESC(esc);
     }
-    //Submit ÀÌº¥Æ® ±¸µ¶
+    //Submit ì´ë²¤íŠ¸ êµ¬ë…
     void Enter(bool enter)
     {
         if (enter)
             shieldInventory.Enter(enter);
     }
-    //Interact ÀÌº¥Æ® ±¸µ¶
+    //Interact ì´ë²¤íŠ¸ êµ¬ë…
     void E(bool e)
     {
         if (e)

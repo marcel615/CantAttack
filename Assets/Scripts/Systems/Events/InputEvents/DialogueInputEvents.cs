@@ -1,48 +1,48 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class DialogueInputEvents
 {
-    //Dialogue UI¿¡ Á¢±ÙÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Dialogue UIì— ì ‘ê·¼í•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public event Action<InputContext, List<string>> OnDialogueOpen;
-    //Dialogue UI°¡ ´İÈ÷¸é ¹ßÇàÇÏ´Â ÀÌº¥Æ®
+    //Dialogue UIê°€ ë‹«íˆë©´ ë°œí–‰í•˜ëŠ” ì´ë²¤íŠ¸
     public event Action OnDialogueClose;
 
 
-    //ESC ÀÌº¥Æ® (³ª°¡±â)
+    //ESC ì´ë²¤íŠ¸ (ë‚˜ê°€ê¸°)
     public event Action<bool> OnCancel;
-    //Enter ÀÌº¥Æ® (¼±ÅÃ)
+    //Enter ì´ë²¤íŠ¸ (ì„ íƒ)
     public event Action<bool> OnSubmit;
-    //E ÀÌº¥Æ® (È¹µæ, ¼±ÅÃ)
+    //E ì´ë²¤íŠ¸ (íšë“, ì„ íƒ)
     public event Action<bool> OnInteract;
 
 
 
-    //Dialogue UI¿¡ Á¢±ÙÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Dialogue UIì— ì ‘ê·¼í•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public void InvokeDialogueOpen(InputContext sourceInputContext, List<String> messages)
     {
         OnDialogueOpen?.Invoke(sourceInputContext, messages);
     }
-    //Dialogue UI°¡ ´İÈ÷¸é ¹ßÇàÇÏ´Â ÀÌº¥Æ®
+    //Dialogue UIê°€ ë‹«íˆë©´ ë°œí–‰í•˜ëŠ” ì´ë²¤íŠ¸
     public void InvokeDialogueClose()
     {
         OnDialogueClose?.Invoke();
     }
 
 
-    //ESC ÀÌº¥Æ® (³ª°¡±â)
+    //ESC ì´ë²¤íŠ¸ (ë‚˜ê°€ê¸°)
     public void InvokeCancel(bool esc)
     {
         OnCancel?.Invoke(esc);
     }
-    //Enter ÀÌº¥Æ® (´ë»ç ³Ñ±â±â)
+    //Enter ì´ë²¤íŠ¸ (ëŒ€ì‚¬ ë„˜ê¸°ê¸°)
     public void InvokeSubmit(bool enter)
     {
         OnSubmit?.Invoke(enter);
     }
-    //E ÀÌº¥Æ® (´ë»ç ³Ñ±â±â)
+    //E ì´ë²¤íŠ¸ (ëŒ€ì‚¬ ë„˜ê¸°ê¸°)
     public void InvokeInteract(bool e)
     {
         OnInteract?.Invoke(e);

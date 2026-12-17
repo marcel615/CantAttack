@@ -1,9 +1,9 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public enum FadeDirection
 {
-    FadeIn,         // È­¸éÀÌ Á¡Á¡ ¹à¾ÆÁöµµ·Ï
-    FadeOut,        // È­¸éÀÌ Á¡Á¡ ±î¸ÅÁöµµ·Ï
+    FadeIn,         // í™”ë©´ì´ ì ì  ë°ì•„ì§€ë„ë¡
+    FadeOut,        // í™”ë©´ì´ ì ì  ê¹Œë§¤ì§€ë„ë¡
 }

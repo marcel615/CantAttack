@@ -1,37 +1,37 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerParryModeHandler : MonoBehaviour
 {
-    //ÆĞ¸® ¸ğµå ½½·Ô ¹è¿­
+    //íŒ¨ë¦¬ ëª¨ë“œ ìŠ¬ë¡¯ ë°°ì—´
     ParryModeDataSO[] currentParryModeSlots = new ParryModeDataSO[4];
 
-    //ÇöÀç ¼±ÅÃµÈ ½½·Ô ÃßÀû º¯¼ö
+    //í˜„ì¬ ì„ íƒëœ ìŠ¬ë¡¯ ì¶”ì  ë³€ìˆ˜
     public int currentIndex;
     ParryModeDataSO currentParryModeDataSO;
 
-    //¼¼ÀÌºê·Îµå ½Ã ÀÌ¿ëÇÒ ¹æÆĞ Type ¹è¿­
+    //ì„¸ì´ë¸Œë¡œë“œ ì‹œ ì´ìš©í•  ë°©íŒ¨ Type ë°°ì—´
     public ParryModeType[] currentParryModeSlotsType = new ParryModeType[4];
 
     private void OnEnable()
     {
-        //¼¼ÀÌºêµ¥ÀÌÅÍ ·Îµå°¡ ¿Ï·áµÇ´Â ÀÌº¥Æ® ±¸µ¶
+        //ì„¸ì´ë¸Œë°ì´í„° ë¡œë“œê°€ ì™„ë£Œë˜ëŠ” ì´ë²¤íŠ¸ êµ¬ë…
         SystemEvents.OnDataLoadFinished += AssignParryModeToSlot;
-        //ParryModeSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+        //ParryModeSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
         PlayerEvents.OnParryModeSlotSelected += ParryModeSlotSelected;
 
-        //ParryMode ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+        //ParryMode ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
         PlayerEvents.OnRequestEquipParryMode += OnRequestEquipParryMode;
     }
     private void OnDisable()
     {
-        //¼¼ÀÌºêµ¥ÀÌÅÍ ·Îµå°¡ ¿Ï·áµÇ´Â ÀÌº¥Æ® ±¸µ¶
+        //ì„¸ì´ë¸Œë°ì´í„° ë¡œë“œê°€ ì™„ë£Œë˜ëŠ” ì´ë²¤íŠ¸ êµ¬ë…
         SystemEvents.OnDataLoadFinished -= AssignParryModeToSlot;
-        //ParryModeSlot º¯°æ ¿äÃ»ÀÌ µé¾î¿Ã ¶§
+        //ParryModeSlot ë³€ê²½ ìš”ì²­ì´ ë“¤ì–´ì˜¬ ë•Œ
         PlayerEvents.OnParryModeSlotSelected -= ParryModeSlotSelected;
 
-        //ParryMode ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+        //ParryMode ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
         PlayerEvents.OnRequestEquipParryMode -= OnRequestEquipParryMode;
     }
 
@@ -56,7 +56,7 @@ public class PlayerParryModeHandler : MonoBehaviour
         }
     }
 
-    //ParryMode ÀÎº¥Åä¸®¿¡¼­ ½½·Ô ±³Ã¼ ¿äÃ»ÇÒ ¶§
+    //ParryMode ì¸ë²¤í† ë¦¬ì—ì„œ ìŠ¬ë¡¯ êµì²´ ìš”ì²­í•  ë•Œ
     void OnRequestEquipParryMode(ParryModeDataSO parryModeData, int index)
     {
         currentParryModeSlotsType[index] = parryModeData.parryModeType;
@@ -69,7 +69,7 @@ public class PlayerParryModeHandler : MonoBehaviour
         PlayerEvents.InvokeParryModeSlotUpdated(currentParryModeSlots);
     }
 
-    //ÇöÀç ÆĞ¸® ¸ğµå ½½·Ô ³»º¸³»±â
+    //í˜„ì¬ íŒ¨ë¦¬ ëª¨ë“œ ìŠ¬ë¡¯ ë‚´ë³´ë‚´ê¸°
     public ParryModeDataSO[] GetParryModeSlots()
     {
         return currentParryModeSlots;

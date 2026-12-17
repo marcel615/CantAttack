@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,33 +7,33 @@ using UnityEngine.UI;
 
 public class ParryMode : MonoBehaviour
 {
-    //ÂüÁ¶ÇÒ PlayerParryHandler.cs
+    //ì°¸ì¡°í•  PlayerParryHandler.cs
     [SerializeField] private PlayerParryModeHandler playerParryModeHandler;
 
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private List<Button> SlotButtons;
     [SerializeField] private List<GameObject> SlotContainers;
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     InputContext thisContext = InputContext.ParryMode;
     InputContext beforeContext;
 
-    //ParryMode Á¶ÀÛ °ü·Ã º¯¼ö
+    //ParryMode ì¡°ì‘ ê´€ë ¨ ë³€ìˆ˜
     Stack<GameObject> panelStack = new Stack<GameObject>();
     GameObject currentPanel;
 
-    //ParryModeSlot ÇÏÀÌ¶óÀÌÆ® °ü·Ã
+    //ParryModeSlot í•˜ì´ë¼ì´íŠ¸ ê´€ë ¨
     GameObject prevSelectedIcon;
     GameObject selectedIcon;
 
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
     }
     public void Init()
     {
-        //°¢ ½½·Ô ¹öÆ°¿¡ ¾Öµå¸®½º³Ê ´Ş¾ÆÁÖ±â
+        //ê° ìŠ¬ë¡¯ ë²„íŠ¼ì— ì• ë“œë¦¬ìŠ¤ë„ˆ ë‹¬ì•„ì£¼ê¸°
         for (int i = 0; i < SlotButtons.Count; i++)
         {
             int index = i;
@@ -51,28 +51,28 @@ public class ParryMode : MonoBehaviour
         }
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //ÀÌ UI ÆĞ³Î È°¼ºÈ­µÇ¾úÀ» ¶§ ÇöÀç ÆĞ¸®¸ğµå ½½·ÔÀ¸·Î ¾÷µ¥ÀÌÆ®ÇÏ±â
+        //ì´ UI íŒ¨ë„ í™œì„±í™”ë˜ì—ˆì„ ë•Œ í˜„ì¬ íŒ¨ë¦¬ëª¨ë“œ ìŠ¬ë¡¯ìœ¼ë¡œ ì—…ë°ì´íŠ¸í•˜ê¸°
         SetParryModeSlot();
     }
 
-    //¾îµğ¼±°¡ ParryMode ÆĞ³ÎÀ» ¿­¾úÀ» ¶§
+    //ì–´ë””ì„ ê°€ ParryMode íŒ¨ë„ì„ ì—´ì—ˆì„ ë•Œ
     public void ParryModeOpen(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
         UIPanelController.OpenPanel(panelStack, ref currentPanel, gameObject, gameObject);
         InputEvents.InvokeContextUpdate(thisContext);
 
-        //°ÔÀÓ ½Ã°£ ¸ØÃßµµ·Ï ÀÌº¥Æ® ¹ßÇà
+        //ê²Œì„ ì‹œê°„ ë©ˆì¶”ë„ë¡ ì´ë²¤íŠ¸ ë°œí–‰
         SystemEvents.InvokeChangeTimeScale(0f);
     }
-    //¾îµğ¼±°¡ ParryMode ÆĞ³ÎÀ» ´İ¾ÒÀ» ¶§
+    //ì–´ë””ì„ ê°€ ParryMode íŒ¨ë„ì„ ë‹«ì•˜ì„ ë•Œ
     public void ParryModeClose(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
-        //´İ±â
+        //ë‹«ê¸°
         UIPanelController.Close(ref currentPanel, gameObject);
     }
 
@@ -81,13 +81,13 @@ public class ParryMode : MonoBehaviour
     {
         if (panelStack.Count > 0)
         {
-            //µÚ·Î°¡±â
+            //ë’¤ë¡œê°€ê¸°
             UIPanelController.Back(panelStack, ref currentPanel);
         }
         else
         {
             Tab(true);
-            //´İ±â
+            //ë‹«ê¸°
         }
     }
     public void Enter(bool enter)
@@ -102,21 +102,21 @@ public class ParryMode : MonoBehaviour
     {
         if (panelStack.Count > 0)
         {
-            //µÚ·Î°¡±â
+            //ë’¤ë¡œê°€ê¸°
             UIPanelController.Back(panelStack, ref currentPanel);
         }
         else
         {
-            //´İ±â
+            //ë‹«ê¸°
             UIPanelController.Close(ref currentPanel, gameObject);
             InputEvents.InvokeContextUpdate(InputContext.Player);
-            //°ÔÀÓ ½Ã°£ ´Ù½Ã Èê·¯°¡µµ·Ï ÀÌº¥Æ® ¹ßÇà
+            //ê²Œì„ ì‹œê°„ ë‹¤ì‹œ í˜ëŸ¬ê°€ë„ë¡ ì´ë²¤íŠ¸ ë°œí–‰
             SystemEvents.InvokeChangeTimeScale(1f);
         }
     }
     /// </Input>
 
-    //ÆĞ¸®¸ğµå UI ÄÑÁú¶§ ÇöÀç ÆĞ¸®¸ğµå ½½·Ô»óÅÂ °¡Á®¿Í¼­ ¶ç¿öÁÖ±â
+    //íŒ¨ë¦¬ëª¨ë“œ UI ì¼œì§ˆë•Œ í˜„ì¬ íŒ¨ë¦¬ëª¨ë“œ ìŠ¬ë¡¯ìƒíƒœ ê°€ì ¸ì™€ì„œ ë„ì›Œì£¼ê¸°
     void SetParryModeSlot()
     {
         ParryModeDataSO[] parryModeDataSOs = playerParryModeHandler.GetParryModeSlots();
@@ -132,14 +132,14 @@ public class ParryMode : MonoBehaviour
         }
     }
 
-    //ParryModeSlot ¼±ÅÃ º¯°æ µÉ ¶§
+    //ParryModeSlot ì„ íƒ ë³€ê²½ ë  ë•Œ
     void HighlightParryModeSlot()
     {
-        //ÀÌÀü¿¡ ¼±ÅÃµÈ ¾ÆÀÌÄÜ ÇÏÀÌ¶óÀÌÆ® ÃÊ±âÈ­
+        //ì´ì „ì— ì„ íƒëœ ì•„ì´ì½˜ í•˜ì´ë¼ì´íŠ¸ ì´ˆê¸°í™”
         if (prevSelectedIcon != null)
             prevSelectedIcon.transform.localScale = Vector3.one;
 
-        //¼±ÅÃµÈ ¾ÆÀÌÄÜ ÇÏÀÌ¶óÀÌÆ®
+        //ì„ íƒëœ ì•„ì´ì½˜ í•˜ì´ë¼ì´íŠ¸
         if(selectedIcon != null)        
             selectedIcon.transform.localScale = Vector3.one * 1.1f;
         
@@ -147,12 +147,12 @@ public class ParryMode : MonoBehaviour
 
     void OnClickSlot(int index)
     {
-        //ÆĞ¸® ¸ğµå ¼±ÅÃÇß´Ù´Â ÀÌº¥Æ® ¹ßÇà
+        //íŒ¨ë¦¬ ëª¨ë“œ ì„ íƒí–ˆë‹¤ëŠ” ì´ë²¤íŠ¸ ë°œí–‰
         PlayerEvents.InvokeParryModeSlotSelected(index);
 
         UIPanelController.Close(ref currentPanel, gameObject);
         InputEvents.InvokeContextUpdate(InputContext.Player);
-        //°ÔÀÓ ½Ã°£ ´Ù½Ã Èê·¯°¡µµ·Ï ÀÌº¥Æ® ¹ßÇà
+        //ê²Œì„ ì‹œê°„ ë‹¤ì‹œ í˜ëŸ¬ê°€ë„ë¡ ì´ë²¤íŠ¸ ë°œí–‰
         SystemEvents.InvokeChangeTimeScale(1f);
     }
 

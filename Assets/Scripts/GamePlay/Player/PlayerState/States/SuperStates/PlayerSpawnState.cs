@@ -1,13 +1,13 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerSpawnState : PlayerState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Animator animator;
 
-    //Spawn °ü·Ã º¯¼ö
+    //Spawn ê´€ë ¨ ë³€ìˆ˜
     bool isCanChange;
 
     private void Awake()
@@ -44,34 +44,34 @@ public class PlayerSpawnState : PlayerState
     {
         return (isCanChange && base.CanChangeState(newState));
     }
-    //¼¼ÀÌºê ·Îµå ÀÌÈÄ ÃÊ±âÈ­
+    //ì„¸ì´ë¸Œ ë¡œë“œ ì´í›„ ì´ˆê¸°í™”
     void OnSavedSceneLoaded()
     {
-        //ÇÃ·¹ÀÌ¾î À§Ä¡ ÃÊ±âÈ­
+        //í”Œë ˆì´ì–´ ìœ„ì¹˜ ì´ˆê¸°í™”
         transform.position = FSM.playerController.savePosition;
-        //Ã¼·Â Ç®·Î Ã¤¿ì°í
+        //ì²´ë ¥ í’€ë¡œ ì±„ìš°ê³ 
         FSM.playerController.CurrentHP = FSM.playerController.MaxHP;
-        //ÇÃ·¹ÀÌ¾î ½ºÆù ÀÌº¥Æ® ¹ßÇà
+        //í”Œë ˆì´ì–´ ìŠ¤í° ì´ë²¤íŠ¸ ë°œí–‰
         PlayerEvents.InvokePlayerSpawned_HPUIManager(FSM.playerController.MaxHP, FSM.playerController.CurrentHP);
-        //Context ¾÷µ¥ÀÌÆ®
+        //Context ì—…ë°ì´íŠ¸
         InputEvents.InvokeContextUpdate(InputContext.Player);
 
         FSM.playerController.isSaveSceneLoaded = false;
     }
-    //¸®½ºÆù ÀÌÈÄ ÃÊ±âÈ­
+    //ë¦¬ìŠ¤í° ì´í›„ ì´ˆê¸°í™”
     void OnRespawned()
     {
-        //¾Ö´Ï¸ŞÀÌ¼Ç ¼³Á¤ÇÏ°í
+        //ì• ë‹ˆë©”ì´ì…˜ ì„¤ì •í•˜ê³ 
         animator.SetBool("isDead", false);
         animator.SetTrigger("isIdle");
 
-        //ÇÃ·¹ÀÌ¾î À§Ä¡ ÃÊ±âÈ­
+        //í”Œë ˆì´ì–´ ìœ„ì¹˜ ì´ˆê¸°í™”
         transform.position = FSM.playerController.savePosition;
-        //Ã¼·Â Ç®·Î Ã¤¿ì°í
+        //ì²´ë ¥ í’€ë¡œ ì±„ìš°ê³ 
         FSM.playerController.CurrentHP = FSM.playerController.MaxHP;
-        //ÇÃ·¹ÀÌ¾î ½ºÆù ÀÌº¥Æ® ¹ßÇà
+        //í”Œë ˆì´ì–´ ìŠ¤í° ì´ë²¤íŠ¸ ë°œí–‰
         PlayerEvents.InvokePlayerSpawned_HPUIManager(FSM.playerController.MaxHP, FSM.playerController.CurrentHP);
-        //Context ¾÷µ¥ÀÌÆ®
+        //Context ì—…ë°ì´íŠ¸
         InputEvents.InvokeContextUpdate(InputContext.Player);
 
         FSM.playerController.isRespawned = false;

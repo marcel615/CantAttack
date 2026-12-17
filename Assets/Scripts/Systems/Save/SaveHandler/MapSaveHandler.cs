@@ -1,19 +1,19 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class MapSaveHandler : MonoBehaviour, ISaveLoadable
 {
-    //¼¼ÀÌºêµ¥ÀÌÅÍ ÀúÀå ¹× ºÒ·¯¿À±â ´ë»óµé
+    //ì„¸ì´ë¸Œë°ì´í„° ì €ì¥ ë° ë¶ˆëŸ¬ì˜¤ê¸° ëŒ€ìƒë“¤
     [SerializeField] MapManager mapManager;
 
     private void Awake()
     {
-        //³» ÄÄÆ÷³ÍÆ® ¿¬°á
+        //ë‚´ ì»´í¬ë„ŒíŠ¸ ì—°ê²°
         mapManager = GetComponent<MapManager>();
     }
 
-    //ISaveLoadable ÀÎÅÍÆäÀÌ½º ±¸Çö
+    //ISaveLoadable ì¸í„°í˜ì´ìŠ¤ êµ¬í˜„
     public string DicKey => "MapSaveHandler";
 
     public object Save()
@@ -32,7 +32,7 @@ public class MapSaveHandler : MonoBehaviour, ISaveLoadable
         }
 
     }
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
         SystemEvents.OnSaveDicKeyRequest += SaveDicKey;
@@ -41,7 +41,7 @@ public class MapSaveHandler : MonoBehaviour, ISaveLoadable
     {
         SystemEvents.OnSaveDicKeyRequest -= SaveDicKey;
     }
-    //SaveManager¿¡¼­ µñ¼Å³Ê¸® ±¸¼ºÇÏ´Â °úÁ¤
+    //SaveManagerì—ì„œ ë”•ì…”ë„ˆë¦¬ êµ¬ì„±í•˜ëŠ” ê³¼ì •
     void SaveDicKey(SaveManager saveManager)
     {
         saveManager.GetDicKey(this);

@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+ï»¿#if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
 
@@ -10,23 +10,23 @@ public class ShieldDataSOEditor : Editor
     {
         var so = (ShieldDataSO)target;
 
-        //°øÅë ÇÊµå
-        EditorGUILayout.LabelField("¹æÆĞ ±âº» Á¤º¸", EditorStyles.boldLabel);
+        //ê³µí†µ í•„ë“œ
+        EditorGUILayout.LabelField("ë°©íŒ¨ ê¸°ë³¸ ì •ë³´", EditorStyles.boldLabel);
 
-        so.shieldID = EditorGUILayout.TextField("¹æÆĞ ID", so.shieldID);
-        so.shieldType = (ShieldType)EditorGUILayout.EnumPopup("¹æÆĞ Å¸ÀÔ", so.shieldType);
-        so.iconPrefab = (GameObject)EditorGUILayout.ObjectField("¹æÆĞ ¾ÆÀÌÄÜ", so.iconPrefab, typeof(GameObject), false);
-        so.parryProjectilePrefab = (GameObject)EditorGUILayout.ObjectField("ÆĞ¸® ¼º°ø ½Ã Åõ»çÃ¼ ÇÁ¸®ÆÕ", so.parryProjectilePrefab, typeof(GameObject), false);
+        so.shieldID = EditorGUILayout.TextField("ë°©íŒ¨ ID", so.shieldID);
+        so.shieldType = (ShieldType)EditorGUILayout.EnumPopup("ë°©íŒ¨ íƒ€ì…", so.shieldType);
+        so.iconPrefab = (GameObject)EditorGUILayout.ObjectField("ë°©íŒ¨ ì•„ì´ì½˜", so.iconPrefab, typeof(GameObject), false);
+        so.parryProjectilePrefab = (GameObject)EditorGUILayout.ObjectField("íŒ¨ë¦¬ ì„±ê³µ ì‹œ íˆ¬ì‚¬ì²´ í”„ë¦¬íŒ¹", so.parryProjectilePrefab, typeof(GameObject), false);
 
         EditorGUILayout.Space();
 
         switch (so.shieldType)
         {
             case ShieldType.Scatter:
-                so.scatter.pelletCount = EditorGUILayout.IntField("Æç¸´ °³¼ö", so.scatter.pelletCount);
-                so.scatter.spreadDeg = EditorGUILayout.FloatField("ÆÛÁö´Â ÃÖ´ë °¢µµ", so.scatter.spreadDeg);
-                so.scatter.jitterDeg = EditorGUILayout.FloatField("¿ÀÂ÷ °¢µµ", so.scatter.jitterDeg);
-                so.scatter.speedVariance = EditorGUILayout.FloatField("Æç¸´ °£ ¼Óµµ ¿ÀÂ÷ Á¤µµ", so.scatter.speedVariance);
+                so.scatter.pelletCount = EditorGUILayout.IntField("í ë¦¿ ê°œìˆ˜", so.scatter.pelletCount);
+                so.scatter.spreadDeg = EditorGUILayout.FloatField("í¼ì§€ëŠ” ìµœëŒ€ ê°ë„", so.scatter.spreadDeg);
+                so.scatter.jitterDeg = EditorGUILayout.FloatField("ì˜¤ì°¨ ê°ë„", so.scatter.jitterDeg);
+                so.scatter.speedVariance = EditorGUILayout.FloatField("í ë¦¿ ê°„ ì†ë„ ì˜¤ì°¨ ì •ë„", so.scatter.speedVariance);
                 break;
         }
 

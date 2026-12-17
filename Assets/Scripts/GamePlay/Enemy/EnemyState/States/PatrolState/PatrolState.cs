@@ -1,19 +1,19 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PatrolState : EnemyState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
 
-    //¼øÂû °ü·Ã Controller º¯¼ö
+    //ìˆœì°° ê´€ë ¨ Controller ë³€ìˆ˜
     float patrolSpeed;
     float patrolMinDistance;
     float patrolMaxDistance;
 
-    //¼øÂû °ü·Ã º¯¼ö
+    //ìˆœì°° ê´€ë ¨ ë³€ìˆ˜
     int patrolDir;
     float patrolDistance;
     Vector2 startPos;
@@ -26,58 +26,58 @@ public class PatrolState : EnemyState
     }
     public override void Enter()
     {
-        //Controller º¯¼ö ÃÊ±âÈ­
+        //Controller ë³€ìˆ˜ ì´ˆê¸°í™”
         patrolSpeed = FSM.enemyController.patrolSpeed;
         patrolMinDistance = FSM.enemyController.patrolMinDistance;
         patrolMaxDistance = FSM.enemyController.patrolMaxDistance;
 
-        //º¯¼ö ÃÊ±âÈ­
-        patrolDir = Random.Range(0, 2) == 0 ? -1 : 1; //¹«ÀÛÀ§ ¹æÇâ ¼±ÅÃ(-1 or 1)
-        patrolDistance = Random.Range(patrolMinDistance, patrolMaxDistance); //¹«ÀÛÀ§ ¼øÂû °Å¸® ¼±ÅÃ
-        startPos = transform.position;  //½ÃÀÛ ¹æÇâ ÃÊ±âÈ­
-        moveDistance = 0;   //¼øÂû °Å¸® ÃßÀû º¯¼ö ÃÊ±âÈ­
+        //ë³€ìˆ˜ ì´ˆê¸°í™”
+        patrolDir = Random.Range(0, 2) == 0 ? -1 : 1; //ë¬´ì‘ìœ„ ë°©í–¥ ì„ íƒ(-1 or 1)
+        patrolDistance = Random.Range(patrolMinDistance, patrolMaxDistance); //ë¬´ì‘ìœ„ ìˆœì°° ê±°ë¦¬ ì„ íƒ
+        startPos = transform.position;  //ì‹œì‘ ë°©í–¥ ì´ˆê¸°í™”
+        moveDistance = 0;   //ìˆœì°° ê±°ë¦¬ ì¶”ì  ë³€ìˆ˜ ì´ˆê¸°í™”
     }
 
     public override void UpdateState()
     {
-        //³Ë¹éµ¿¾ÈÀº ½ÇÇà ¾ÈÇÏµµ·Ï
+        //ë„‰ë°±ë™ì•ˆì€ ì‹¤í–‰ ì•ˆí•˜ë„ë¡
         if (FSM.enemyController.isKnockbacked) return;
 
-        //¾Õ¿¡ ¶¥ÀÌ ¾ø°Å³ª ¾Õ¿¡ º®ÀÌ ÀÖÀ¸¸é ¹æÇâ ÀüÈ¯, ¼øÂû °Å¸®, startPos Àç¼³Á¤
+        //ì•ì— ë•…ì´ ì—†ê±°ë‚˜ ì•ì— ë²½ì´ ìˆìœ¼ë©´ ë°©í–¥ ì „í™˜, ìˆœì°° ê±°ë¦¬, startPos ì¬ì„¤ì •
         if (!FSM.enemyController.isGroundFront() || FSM.enemyController.isWallFront())
         {
             patrolDistance -= moveDistance;
             patrolDir *= -1;
             startPos = transform.position;
 
-            //patrolDir¿¡ µû¶ó Ä³¸¯ÅÍ ÁÂ¿ì ¹İÀü
+            //patrolDirì— ë”°ë¼ ìºë¦­í„° ì¢Œìš° ë°˜ì „
             //transform.localScale = new Vector3(patrolDir, 1, 1);
             SetLocalScale(patrolDir);
-            FSM.enemyController.isHeadToRight = (patrolDir > 0) ? 1 : -1; //patrolDir°¡ ¾ç¼ö¸é 1 ÀúÀå, À½¼ö¸é -1 ÀúÀå
+            FSM.enemyController.isHeadToRight = (patrolDir > 0) ? 1 : -1; //patrolDirê°€ ì–‘ìˆ˜ë©´ 1 ì €ì¥, ìŒìˆ˜ë©´ -1 ì €ì¥
             animator.SetBool("isMoving", true);
         }
         else
         {
-            //¼øÂû °Å¸® ÃßÀû º¯¼ö ¾÷µ¥ÀÌÆ®
+            //ìˆœì°° ê±°ë¦¬ ì¶”ì  ë³€ìˆ˜ ì—…ë°ì´íŠ¸
             moveDistance = Mathf.Abs(transform.position.x - startPos.x);
 
-            //¼øÂû °Å¸®°¡ ÃæÁ·µÇ±â Àü±îÁö °è¼Ó ¼øÂûµ¹µµ·Ï ±¸Çö
+            //ìˆœì°° ê±°ë¦¬ê°€ ì¶©ì¡±ë˜ê¸° ì „ê¹Œì§€ ê³„ì† ìˆœì°°ëŒë„ë¡ êµ¬í˜„
             if (moveDistance < patrolDistance)
             {
-                rigid.velocity = new Vector2(patrolDir * patrolSpeed, rigid.velocity.y);
+                rigid.linearVelocity = new Vector2(patrolDir * patrolSpeed, rigid.linearVelocity.y);
 
-                //patrolDir¿¡ µû¶ó Ä³¸¯ÅÍ ÁÂ¿ì ¹İÀü
+                //patrolDirì— ë”°ë¼ ìºë¦­í„° ì¢Œìš° ë°˜ì „
                 //transform.localScale = new Vector3(patrolDir, 1, 1);
                 SetLocalScale(patrolDir);
-                FSM.enemyController.isHeadToRight = (patrolDir > 0) ? 1 : -1; //patrolDir°¡ ¾ç¼ö¸é 1 ÀúÀå, À½¼ö¸é -1 ÀúÀå
+                FSM.enemyController.isHeadToRight = (patrolDir > 0) ? 1 : -1; //patrolDirê°€ ì–‘ìˆ˜ë©´ 1 ì €ì¥, ìŒìˆ˜ë©´ -1 ì €ì¥
                 animator.SetBool("isMoving", true);
             }
-            else //¼øÂû Á¾·á
+            else //ìˆœì°° ì¢…ë£Œ
             {
-                rigid.velocity = new Vector2(0, rigid.velocity.y);
+                rigid.linearVelocity = new Vector2(0, rigid.linearVelocity.y);
                 animator.SetBool("isMoving", false);
 
-                //´ÙÀ½ »óÅÂ·Î ÀüÈ¯µÇ´ÂÁö Ã¼Å©ÇÏ°í ÀüÈ¯ÇÏµµ·Ï
+                //ë‹¤ìŒ ìƒíƒœë¡œ ì „í™˜ë˜ëŠ”ì§€ ì²´í¬í•˜ê³  ì „í™˜í•˜ë„ë¡
                 if (FSM.CanChangeState(FSM.idleState))
                     FSM.ChangeState(FSM.idleState);
             }

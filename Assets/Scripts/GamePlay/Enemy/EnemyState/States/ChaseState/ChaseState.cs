@@ -1,18 +1,18 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class ChaseState : EnemyState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
 
-    //Chase °ü·Ã Controller º¯¼ö
+    //Chase ê´€ë ¨ Controller ë³€ìˆ˜
     GameObject player;
     float chaseSpeed;
 
-    //Chase °ü·Ã º¯¼ö
+    //Chase ê´€ë ¨ ë³€ìˆ˜
     int chaseDir;
 
     private void Awake()
@@ -22,33 +22,33 @@ public class ChaseState : EnemyState
     }
     public override void Enter()
     {
-        //Controller º¯¼ö ÃÊ±âÈ­
+        //Controller ë³€ìˆ˜ ì´ˆê¸°í™”
         player = FSM.enemyController.player;
         chaseSpeed = FSM.enemyController.chaseSpeed;
     }
 
     public override void UpdateState()
     {
-        //³Ë¹éµ¿¾ÈÀº ½ÇÇà ¾ÈÇÏµµ·Ï
+        //ë„‰ë°±ë™ì•ˆì€ ì‹¤í–‰ ì•ˆí•˜ë„ë¡
         if (FSM.enemyController.isKnockbacked) return;
 
-        //chase ¹æÇâ ¼³Á¤
+        //chase ë°©í–¥ ì„¤ì •
         chaseDir = (player.transform.position.x > transform.position.x) ? 1 : -1;
 
-        //chaseDir µû¶ó Ä³¸¯ÅÍ ÁÂ¿ì ¹İÀü
+        //chaseDir ë”°ë¼ ìºë¦­í„° ì¢Œìš° ë°˜ì „
         //transform.localScale = new Vector3(chaseDir, 1, 1);
         SetLocalScale(chaseDir);
-        FSM.enemyController.isHeadToRight = (chaseDir > 0) ? 1 : -1; //chaseDir°¡ ¾ç¼ö¸é 1 ÀúÀå, À½¼ö¸é -1 ÀúÀå
+        FSM.enemyController.isHeadToRight = (chaseDir > 0) ? 1 : -1; //chaseDirê°€ ì–‘ìˆ˜ë©´ 1 ì €ì¥, ìŒìˆ˜ë©´ -1 ì €ì¥
 
-        //¾Õ¿¡ ¶¥ÀÌ ¾ø°Å³ª ¾Õ¿¡ º®ÀÌ ÀÖÀ¸¸é chase »óÅÂÀÌ±ä ÇÏÁö¸¸ ¸ØÃßµµ·Ï
+        //ì•ì— ë•…ì´ ì—†ê±°ë‚˜ ì•ì— ë²½ì´ ìˆìœ¼ë©´ chase ìƒíƒœì´ê¸´ í•˜ì§€ë§Œ ë©ˆì¶”ë„ë¡
         if (!FSM.enemyController.isGroundFront() || FSM.enemyController.isWallFront())
         {
-            rigid.velocity = new Vector2(0, rigid.velocity.y);
+            rigid.linearVelocity = new Vector2(0, rigid.linearVelocity.y);
             animator.SetBool("isMoving", false);
         }
         else
         {
-            rigid.velocity = new Vector2(chaseDir * chaseSpeed, rigid.velocity.y);
+            rigid.linearVelocity = new Vector2(chaseDir * chaseSpeed, rigid.linearVelocity.y);
             animator.SetBool("isMoving", true);
         }
 
@@ -56,7 +56,7 @@ public class ChaseState : EnemyState
 
     public override void Exit()
     {
-        rigid.velocity = new Vector2(0, rigid.velocity.y);
+        rigid.linearVelocity = new Vector2(0, rigid.linearVelocity.y);
         animator.SetBool("isMoving", false);
     }
     void SetLocalScale(int dir)

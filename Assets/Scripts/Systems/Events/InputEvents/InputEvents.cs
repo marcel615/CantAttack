@@ -1,19 +1,19 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 public static class InputEvents
 {
-    //InputManagerÀÇ Context °ü¸® ÀÌº¥Æ®
+    //InputManagerì˜ Context ê´€ë¦¬ ì´ë²¤íŠ¸
     public static event Action<InputContext> OnContextUpdate;
-    //°¢ UIµéÀÇ °¡Àå À§ÀÇ Selectable ¿ÀºêÁ§Æ® ¼±ÅÃÇÏ°Ô ÇØÁÖ´Â ÀÌº¥Æ®
+    //ê° UIë“¤ì˜ ê°€ì¥ ìœ„ì˜ Selectable ì˜¤ë¸Œì íŠ¸ ì„ íƒí•˜ê²Œ í•´ì£¼ëŠ” ì´ë²¤íŠ¸
     public static event Action<GameObject> OnSelectFirstSelectable;
 
-    //InputManagerÀÇ Context °ü¸® ÀÌº¥Æ®
+    //InputManagerì˜ Context ê´€ë¦¬ ì´ë²¤íŠ¸
     public static void InvokeContextUpdate(InputContext context)
     {
         OnContextUpdate?.Invoke(context);
     }
-    //°¢ UIµéÀÇ °¡Àå À§ÀÇ Selectable ¿ÀºêÁ§Æ® ¼±ÅÃÇÏ°Ô ÇØÁÖ´Â ÀÌº¥Æ®
+    //ê° UIë“¤ì˜ ê°€ì¥ ìœ„ì˜ Selectable ì˜¤ë¸Œì íŠ¸ ì„ íƒí•˜ê²Œ í•´ì£¼ëŠ” ì´ë²¤íŠ¸
     public static void InvokeSelectFirstSelectable(GameObject panel)
     {
         OnSelectFirstSelectable?.Invoke(panel);
@@ -35,12 +35,12 @@ public static class InputEvents
 
     /*
     /// <?>
-    //R ÀÌº¥Æ® (È¸º¹ ¾ÆÀÌÅÛ »ç¿ë)
+    //R ì´ë²¤íŠ¸ (íšŒë³µ ì•„ì´í…œ ì‚¬ìš©)
     public static event Action<bool> OnUseHealItem;
     /// </?>
 
     /// <Item>
-    //R ÀÌº¥Æ® (È¸º¹ ¾ÆÀÌÅÛ »ç¿ë)
+    //R ì´ë²¤íŠ¸ (íšŒë³µ ì•„ì´í…œ ì‚¬ìš©)
     public static void InvokeUseHealItem(bool r)
     {
         OnUseHealItem?.Invoke(r);

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,9 +10,9 @@ public class Portal : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            //Context º¯°æ ÀÌº¥Æ®
+            //Context ë³€ê²½ ì´ë²¤íŠ¸
             //InputEvents.InvokeContextUpdate(InputContext.SceneChange, true);
-            //Portal¿¡ µé¾î¿ÔÀ» ¶§
+            //Portalì— ë“¤ì–´ì™”ì„ ë•Œ
             PortalEvents.InvokePortalEnter(portalDataSO.portalID, portalDataSO.targetScene, portalDataSO.targetPortalID, portalDataSO.portalWalkDirection);
         }
     }

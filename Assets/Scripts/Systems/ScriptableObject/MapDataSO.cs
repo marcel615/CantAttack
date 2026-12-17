@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,9 +15,9 @@ public class MapDataSO : ScriptableObject
     }
 
     public string mapID;                // "MAP_001"
-    public string mapName;              // "½£¼Ó ÀÔ±¸"
-    public SceneReference scene;        // UnityEngine.SceneManagement.Scene ÀÌ¸§ ÂüÁ¶
-    public string sceneName;            // ÇØ´ç ¸ÊÀÌ µé¾îÀÖ´Â ¾À ÀÌ¸§
+    public string mapName;              // "ìˆ²ì† ì…êµ¬"
+    public SceneReference scene;        // UnityEngine.SceneManagement.Scene ì´ë¦„ ì°¸ì¡°
+    public string sceneName;            // í•´ë‹¹ ë§µì´ ë“¤ì–´ìˆëŠ” ì”¬ ì´ë¦„
     public AudioClip bgm;
     public List<GameEventDataSO> gameEvents;
 }

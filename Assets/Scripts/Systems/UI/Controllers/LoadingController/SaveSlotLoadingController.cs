@@ -1,40 +1,40 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SaveSlotLoadingController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private SaveSlotLoading saveSlotLoading;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (saveSlotLoading == null) saveSlotLoading = transform.Find("LoadingPanel/SaveSlotLoadingPanel")?.GetComponent<SaveSlotLoading>();
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //SaveSlotLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //SaveSlotLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnSaveSlotLoadingOpen += SaveSlotLoadingOpen;
-        //SaveSlotLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //SaveSlotLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnSaveSlotLoadingClose += SaveSlotLoadingClose;
     }
     private void OnDisable()
     {
-        //SaveSlotLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //SaveSlotLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnSaveSlotLoadingOpen -= SaveSlotLoadingOpen;
-        //SaveSlotLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //SaveSlotLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnSaveSlotLoadingClose -= SaveSlotLoadingClose;
     }
 
-    //SaveSlotLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveSlotLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     void SaveSlotLoadingOpen(SceneChangeType sceneChangeType, float fadeTime, string targetScene, int slotNum)
     {
         saveSlotLoading.SaveSlotLoadingOpen(sceneChangeType, fadeTime, targetScene, slotNum);
     }
-    //SaveSlotLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //SaveSlotLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     void SaveSlotLoadingClose()
     {
         saveSlotLoading.SaveSlotLoadingClose();

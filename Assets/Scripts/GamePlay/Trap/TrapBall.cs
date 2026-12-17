@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -26,7 +26,7 @@ public class TrapBall : ProjectileBase, IParryable
         base.Shoot();
     }
 
-    //IParryable ÀÎÅÍÆäÀÌ½º ±¸Çö
+    //IParryable ì¸í„°í˜ì´ìŠ¤ êµ¬í˜„
     public void OnParried(GameObject parryOrigin)
     {
         Destroy(gameObject);

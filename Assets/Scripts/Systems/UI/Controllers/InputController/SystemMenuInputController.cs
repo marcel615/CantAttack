@@ -1,71 +1,71 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SystemMenuInputController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private SystemMenu systemMenu;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (systemMenu == null) systemMenu = transform.Find("UICanvas/SystemMenuPanel")?.GetComponent<SystemMenu>();
 
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //SystemMenuOpen ÀÌº¥Æ® ±¸µ¶
+        //SystemMenuOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnSystemMenuOpen += SystemMenuOpen;
-        //SystemMenuClose ÀÌº¥Æ® ±¸µ¶
+        //SystemMenuClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnSystemMenuClose += SystemMenuClose;
-        //Cancel ÀÌº¥Æ® ±¸µ¶
+        //Cancel ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnCancel += ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnSubmit += Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnInteract += E;
     }
     private void OnDisable()
     {
-        //SystemMenuOpen ÀÌº¥Æ® ±¸µ¶
+        //SystemMenuOpen ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnSystemMenuOpen -= SystemMenuOpen;
-        //SystemMenuClose ÀÌº¥Æ® ±¸µ¶
+        //SystemMenuClose ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnSystemMenuClose -= SystemMenuClose;
-        //ÀÌµ¿ ÀÌº¥Æ® ±¸µ¶
+        //ì´ë™ ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnCancel -= ESC;
-        //Submit ÀÌº¥Æ® ±¸µ¶
+        //Submit ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnSubmit -= Enter;
-        //Interact ÀÌº¥Æ® ±¸µ¶
+        //Interact ì´ë²¤íŠ¸ êµ¬ë…
         InputEvents.SystemMenu.OnInteract -= E;
     }
 
-    //SystemMenuOpen ÀÌº¥Æ® ±¸µ¶
+    //SystemMenuOpen ì´ë²¤íŠ¸ êµ¬ë…
     void SystemMenuOpen(InputContext sourceInputContext)
     {
         systemMenu.SystemMenuOpen(sourceInputContext);
     }
-    //SystemMenuClose ÀÌº¥Æ® ±¸µ¶
+    //SystemMenuClose ì´ë²¤íŠ¸ êµ¬ë…
     void SystemMenuClose(InputContext sourceInputContext)
     {
         systemMenu.SystemMenuClose(sourceInputContext);
     }
 
-    //Cancel ÀÌº¥Æ® ±¸µ¶
+    //Cancel ì´ë²¤íŠ¸ êµ¬ë…
     void ESC(bool esc)
     {
         if (esc) 
             systemMenu.ESC(esc);
     }
-    //Submit ÀÌº¥Æ® ±¸µ¶
+    //Submit ì´ë²¤íŠ¸ êµ¬ë…
     void Enter(bool enter)
     {
         if(enter)
             systemMenu.Enter(enter);
     }
-    //Interact ÀÌº¥Æ® ±¸µ¶
+    //Interact ì´ë²¤íŠ¸ êµ¬ë…
     void E(bool e)
     {
         if (e)

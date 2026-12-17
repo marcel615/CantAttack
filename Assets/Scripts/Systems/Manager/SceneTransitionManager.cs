@@ -1,19 +1,16 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneTransitionManager : MonoBehaviour
 {
-    //¿ÀºêÁ§Æ® Áßº¹Ã¼Å©¸¦ À§ÇÑ ÀÎ½ºÅÏ½º »ı¼º
+    //ì˜¤ë¸Œì íŠ¸ ì¤‘ë³µì²´í¬ë¥¼ ìœ„í•œ ì¸ìŠ¤í„´ìŠ¤ ìƒì„±
     public static SceneTransitionManager Instance;
 
-    //ÆäÀÌµå ½Ã°£
+    //í˜ì´ë“œ ì‹œê°„
     public float fadeTime = 0.3f;
 
-    //¾À ÀüÈ¯ Áß¿ä º¯¼öµé
+    //ì”¬ ì „í™˜ ì¤‘ìš” ë³€ìˆ˜ë“¤
     SceneChangeType sceneChangeType;
     string targetScene;
     int saveSlotNum;
@@ -21,223 +18,122 @@ public class SceneTransitionManager : MonoBehaviour
 
     private void Awake()
     {
-        // ±âÁ¸ ÀÎ½ºÅÏ½º°¡ Á¸ÀçÇÒ ¶§ && Áö±İ »õ·Î¿î ÀÎ½ºÅÏ½º°¡ »ı¼ºµÇ·Á°í ÇÒ ¶§
+        // ê¸°ì¡´ ì¸ìŠ¤í„´ìŠ¤ê°€ ì¡´ì¬í•  ë•Œ && ì§€ê¸ˆ ìƒˆë¡œìš´ ì¸ìŠ¤í„´ìŠ¤ê°€ ìƒì„±ë˜ë ¤ê³  í•  ë•Œ
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);    //Áßº¹µÇÁö ¾Êµµ·Ï Áö±İ »õ·Ó°Ô »ı¼ºµÇ´Â ³ğÀº ÆÄ±«½ÃÅ²´Ù
+            Destroy(gameObject);    //ì¤‘ë³µë˜ì§€ ì•Šë„ë¡ ì§€ê¸ˆ ìƒˆë¡­ê²Œ ìƒì„±ë˜ëŠ” ë†ˆì€ íŒŒê´´ì‹œí‚¨ë‹¤
             return;
         }
-        // ÀÎ½ºÅÏ½º Ã³À½ ÇÒ´ç
+        // ì¸ìŠ¤í„´ìŠ¤ ì²˜ìŒ í• ë‹¹
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
     private void OnEnable()
     {
-        //¸ŞÀÎ¸Ş´º Continue ¹öÆ°¿¡¼­ °ÔÀÓ ¾ÀÀ¸·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //ë©”ì¸ë©”ë‰´ Continue ë²„íŠ¼ì—ì„œ ê²Œì„ ì”¬ìœ¼ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnContinueToGameScene += ContinueToGameScene;
-        //¸ŞÀÎ¸Ş´º ¼¼ÀÌºê ½½·Ô¿¡¼­ °ÔÀÓ ¾ÀÀ¸·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //ë©”ì¸ë©”ë‰´ ì„¸ì´ë¸Œ ìŠ¬ë¡¯ì—ì„œ ê²Œì„ ì”¬ìœ¼ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnSaveSlotToGameScene += SaveSlotToGameScene;
-        //Æ÷Å»¿¡¼­ Æ÷Å»·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //í¬íƒˆì—ì„œ í¬íƒˆë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnPortalToPortal += PortalToPortal;
-        //Dead »óÅÂ¿¡¼­ Respawn »óÅÂ·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //Dead ìƒíƒœì—ì„œ Respawn ìƒíƒœë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnDeadToRespawn += DeadToRespawn;
-        //SystemMenu ÆĞ³Î¿¡¼­ ¸ŞÀÎ¸Ş´º·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //SystemMenu íŒ¨ë„ì—ì„œ ë©”ì¸ë©”ë‰´ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnSystemMenuToMainMenu += SystemMenuToMainMenu;
 
-        //¾À ·Îµå ½Ã ÀÌº¥Æ® (·Îµù¾ÀÀÌ ·ÎµåµÇ¾ú´ÂÁö È®ÀÎÇÏ±â À§ÇØ)
+        //ì”¬ ë¡œë“œ ì‹œ ì´ë²¤íŠ¸ (ë¡œë”©ì”¬ì´ ë¡œë“œë˜ì—ˆëŠ”ì§€ í™•ì¸í•˜ê¸° ìœ„í•´)
         SceneManager.sceneLoaded += OnSceneLoaded;
 
     }
 
     private void OnDisable()
     {
-        //¸ŞÀÎ¸Ş´º Continue ¹öÆ°¿¡¼­ °ÔÀÓ ¾ÀÀ¸·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //ë©”ì¸ë©”ë‰´ Continue ë²„íŠ¼ì—ì„œ ê²Œì„ ì”¬ìœ¼ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnContinueToGameScene -= ContinueToGameScene;
-        //¸ŞÀÎ¸Ş´º ¼¼ÀÌºê ½½·Ô¿¡¼­ °ÔÀÓ ¾ÀÀ¸·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //ë©”ì¸ë©”ë‰´ ì„¸ì´ë¸Œ ìŠ¬ë¡¯ì—ì„œ ê²Œì„ ì”¬ìœ¼ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnSaveSlotToGameScene -= SaveSlotToGameScene;
-        //Æ÷Å»¿¡¼­ Æ÷Å»·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //í¬íƒˆì—ì„œ í¬íƒˆë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnPortalToPortal -= PortalToPortal;
-        //Dead »óÅÂ¿¡¼­ Respawn »óÅÂ·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //Dead ìƒíƒœì—ì„œ Respawn ìƒíƒœë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnDeadToRespawn -= DeadToRespawn;
-        //SystemMenu ÆĞ³Î¿¡¼­ ¸ŞÀÎ¸Ş´º·Î ¾À ÀüÈ¯ ¿äÃ»ÇÏ´Â °æ¿ì ÀÌº¥Æ®
+        //SystemMenu íŒ¨ë„ì—ì„œ ë©”ì¸ë©”ë‰´ë¡œ ì”¬ ì „í™˜ ìš”ì²­í•˜ëŠ” ê²½ìš° ì´ë²¤íŠ¸
         SceneTransitionEvents.OnSystemMenuToMainMenu -= SystemMenuToMainMenu;
 
-        //¾À ·Îµå ½Ã ÀÌº¥Æ® (·Îµù¾ÀÀÌ ·ÎµåµÇ¾ú´ÂÁö È®ÀÎÇÏ±â À§ÇØ)
+        //ì”¬ ë¡œë“œ ì‹œ ì´ë²¤íŠ¸ (ë¡œë”©ì”¬ì´ ë¡œë“œë˜ì—ˆëŠ”ì§€ í™•ì¸í•˜ê¸° ìœ„í•´)
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
+    bool transitioning;
+    public bool IsTransitioning => transitioning;
+
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        //LoadingScene ·Îµå ¿Ï·á ½Ã ÀÌÀü¿¡ ÀúÀåÇÑ SceneChangeType¿¡ µû¶ó ÀûÀıÇÑ ÆĞ³Î ¿ÀÇÂ ÀÌº¥Æ® ¹ßÇà
-        if (scene.name == "LoadingScene")
+        if (scene.name != "LoadingScene")
         {
-            switch (sceneChangeType)
-            {
-                case SceneChangeType.MainMenuContinue:
-                    LoadingEvents.InvokeSaveSlotLoadingOpen(sceneChangeType, fadeTime, targetScene, saveSlotNum);
-
-                    break;
-
-                case SceneChangeType.SaveSlot:
-                    LoadingEvents.InvokeSaveSlotLoadingOpen(sceneChangeType, fadeTime, targetScene, saveSlotNum);
-
-                    break;
-
-                case SceneChangeType.Portal:
-                    LoadingEvents.InvokePortalLoadingOpen(fadeTime, targetScene);
-
-                    break;
-
-                case SceneChangeType.Respawn:
-                    LoadingEvents.InvokeRespawnLoadingOpen(fadeTime, targetScene);
-
-                    break;
-
-                case SceneChangeType.SystemMenu:
-                    LoadingEvents.InvokeOnSaveExitLoadingOpen(fadeTime, targetScene);
-
-                    break;
-            }
+            transitioning = false;
+            if (scene.name != "BootScene") FadeEvents.InvokeFadeOpen(fadeTime, FadeDirection.FadeIn);
+            return;
         }
-        else
+
+        switch (sceneChangeType)
         {
-            if(scene.name != "BootScene")
-            {
-                //Å¸°Ù ¾À¿¡ µµÂøÇßÀ» ¶§ ÆäÀÌµåÀÎ ÀÛ¾÷ ÈÄ Context Á¤»óÀ¸·Î µ¹¸²
-                StartCoroutine(TargetSceneFadeIn());
-            }
+            case SceneChangeType.MainMenuContinue:
+            case SceneChangeType.SaveSlot:
+                LoadingEvents.InvokeSaveSlotLoadingOpen(sceneChangeType, fadeTime, targetScene, saveSlotNum);
+                break;
+            case SceneChangeType.Respawn:
+                LoadingEvents.InvokeRespawnLoadingOpen(fadeTime, targetScene);
+                break;
+            case SceneChangeType.SystemMenu:
+                LoadingEvents.InvokeOnSaveExitLoadingOpen(fadeTime, targetScene);
+                break;
         }
     }
 
-    void ContinueToGameScene()
+    void ContinueToGameScene() => Begin(SceneChangeType.MainMenuContinue);
+    void SaveSlotToGameScene(int num) => Begin(SceneChangeType.SaveSlot, slot: num);
+    void PortalToPortal(string target) => Begin(SceneChangeType.Portal, target);
+    void DeadToRespawn() => Begin(SceneChangeType.Respawn);
+    void SystemMenuToMainMenu(string target) => Begin(SceneChangeType.SystemMenu, target);
+
+    void Begin(SceneChangeType kind, string target = null, int slot = -1)
     {
-        //Context º¯°æ ÀÌº¥Æ®
+        if (transitioning) return;
+        transitioning = true;
+        if (PlayerController.Instance != null)
+            PlayerController.Instance.GetComponent<PlayerParryActionHandler>()?.CancelAim();
+        sceneChangeType = kind;
+        targetScene = target;
+        saveSlotNum = slot;
         InputEvents.InvokeContextUpdate(InputContext.SceneChange);
-
-        //¾À ÀüÈ¯ Áß¿ä º¯¼ö ÀúÀå
-        sceneChangeType = SceneChangeType.MainMenuContinue;
-        targetScene = null;
-        saveSlotNum = -1;
-
-        //Fade ÄÚ·çÆ¾ ½ÃÀÛ
-        StartCoroutine(ContinueFadeOut(sceneChangeType, targetScene, saveSlotNum));
-    }
-    void SaveSlotToGameScene(int num)
-    {
-        //Context º¯°æ ÀÌº¥Æ®
-        InputEvents.InvokeContextUpdate(InputContext.SceneChange);
-
-        //¾À ÀüÈ¯ Áß¿ä º¯¼ö ÀúÀå
-        sceneChangeType = SceneChangeType.SaveSlot;
-        targetScene = null;
-        saveSlotNum = num;
-
-        //Fade ÄÚ·çÆ¾ ½ÃÀÛ
-        StartCoroutine(SaveSlotFadeOut(sceneChangeType, targetScene, saveSlotNum));
-    }
-    void PortalToPortal(string targetS)
-    {
-        //Context º¯°æ ÀÌº¥Æ®
-        InputEvents.InvokeContextUpdate(InputContext.SceneChange);
-
-        //¾À ÀüÈ¯ Áß¿ä º¯¼ö ÀúÀå
-        sceneChangeType = SceneChangeType.Portal;
-        targetScene = targetS;
-        saveSlotNum = -1;
-
-        //Fade ÄÚ·çÆ¾ ½ÃÀÛ
-        StartCoroutine(PortalFadeOut(sceneChangeType, targetScene, saveSlotNum));
-    }
-    void DeadToRespawn()
-    {
-        //Context º¯°æ ÀÌº¥Æ®
-        InputEvents.InvokeContextUpdate(InputContext.SceneChange);
-
-        //¾À ÀüÈ¯ Áß¿ä º¯¼ö ÀúÀå
-        sceneChangeType = SceneChangeType.Respawn;
-        targetScene = null;
-
-        //Fade ÄÚ·çÆ¾ ½ÃÀÛ
-        StartCoroutine(DeadFadeOut());
-    }
-    void SystemMenuToMainMenu(string targetS)
-    {
-        //Context º¯°æ ÀÌº¥Æ®
-        InputEvents.InvokeContextUpdate(InputContext.SceneChange);
-
-        //¾À ÀüÈ¯ Áß¿ä º¯¼ö ÀúÀå
-        sceneChangeType = SceneChangeType.SystemMenu;
-        targetScene = targetS;
-        saveSlotNum = -1;
-
-        //Fade ÄÚ·çÆ¾ ½ÃÀÛ
-        StartCoroutine(SystemMenuFadeOut(sceneChangeType, targetScene, saveSlotNum));
+        StartCoroutine(FadeOut());
     }
 
-    //ÄÚ·çÆ¾µé
-    IEnumerator ContinueFadeOut(SceneChangeType sceneChangeType, string targetScene, int num)
+    IEnumerator FadeOut()
     {
-        //ÆäÀÌµå¾Æ¿ô ÁøÇà
         FadeEvents.InvokeFadeOpen(fadeTime, FadeDirection.FadeOut);
-        yield return new WaitForSeconds(fadeTime);
+        // í¬í„¸ì€ ì €ì¥ ì‘ì—…ì´ ì—†ìœ¼ë¯€ë¡œ í˜ì´ë“œì™€ ë™ì‹œì— ë‹¤ìŒ ë§µì„ ì¤€ë¹„í•œë‹¤.
+        if (sceneChangeType == SceneChangeType.Portal)
+        {
+            var operation = SceneManager.LoadSceneAsync(targetScene);
+            operation.allowSceneActivation = false;
+            yield return new WaitForSecondsRealtime(fadeTime);
+            operation.allowSceneActivation = true;
+            yield break;
+        }
 
-        //¸ŞÀÎ¸Ş´º UI ´İµµ·Ï ÀÌº¥Æ® ¹ßÇà
-        InputEvents.MainMenu.InvokeMainMenuClose(InputContext.SceneChange);
-
-        //·Îµù¾À ÁøÀÔ
-        SceneManager.LoadScene("LoadingScene");
+        yield return new WaitForSecondsRealtime(fadeTime);
+        switch (sceneChangeType)
+        {
+            case SceneChangeType.MainMenuContinue:
+                InputEvents.MainMenu.InvokeMainMenuClose(InputContext.SceneChange);
+                break;
+            case SceneChangeType.SaveSlot:
+                InputEvents.SaveSlot.InvokeSaveSlotClose(InputContext.SceneChange);
+                break;
+            case SceneChangeType.SystemMenu:
+                InputEvents.SystemMenu.InvokeSystemMenuClose(InputContext.SceneChange);
+                break;
+        }
+        SceneManager.LoadSceneAsync("LoadingScene");
     }
-    IEnumerator SaveSlotFadeOut(SceneChangeType sceneChangeType, string targetScene, int num)
-    {
-        //ÆäÀÌµå¾Æ¿ô ÁøÇà
-        FadeEvents.InvokeFadeOpen(fadeTime, FadeDirection.FadeOut);
-        yield return new WaitForSeconds(fadeTime);
-
-        //¼¼ÀÌºê½½·Ô UI ´İµµ·Ï ÀÌº¥Æ® ¹ßÇà
-        InputEvents.SaveSlot.InvokeSaveSlotClose(InputContext.SceneChange);
-
-        //·Îµù¾À ÁøÀÔ
-        SceneManager.LoadScene("LoadingScene");
-    }
-    IEnumerator PortalFadeOut(SceneChangeType sceneChangeType, string targetScene, int num)
-    {
-        //ÆäÀÌµå¾Æ¿ô ÁøÇà
-        FadeEvents.InvokeFadeOpen(fadeTime, FadeDirection.FadeOut);
-        yield return new WaitForSeconds(fadeTime);
-
-        //·Îµù¾À ÁøÀÔ
-        SceneManager.LoadScene("LoadingScene");
-    }
-    IEnumerator DeadFadeOut()
-    {
-        //ÆäÀÌµå¾Æ¿ô ÁøÇà
-        FadeEvents.InvokeFadeOpen(fadeTime, FadeDirection.FadeOut);
-        yield return new WaitForSeconds(fadeTime);
-
-        //·Îµù¾À ÁøÀÔ
-        SceneManager.LoadScene("LoadingScene");
-    }
-    IEnumerator SystemMenuFadeOut(SceneChangeType sceneChangeType, string targetScene, int num)
-    {
-        //ÆäÀÌµå¾Æ¿ô ÁøÇà
-        FadeEvents.InvokeFadeOpen(fadeTime, FadeDirection.FadeOut);
-        yield return new WaitForSeconds(fadeTime);
-
-        //½Ã½ºÅÛ¸Ş´º UI ´İµµ·Ï ÀÌº¥Æ® ¹ßÇà
-        InputEvents.SystemMenu.InvokeSystemMenuClose(InputContext.SceneChange);
-
-        //·Îµù¾À ÁøÀÔ
-        SceneManager.LoadScene("LoadingScene");
-    }
-
-
-    //Å¸°Ù ¾À¿¡ µµÂøÇßÀ» ¶§ ÆäÀÌµåÀÎ ÀÛ¾÷ ÈÄ Context Á¤»óÀ¸·Î µ¹¸²
-    IEnumerator TargetSceneFadeIn()
-    {
-        //ÆäÀÌµåÀÎ ÁøÇà
-        FadeEvents.InvokeFadeOpen(fadeTime, FadeDirection.FadeIn);
-        yield return new WaitForSeconds(fadeTime);
-    }
-
-
-
 }

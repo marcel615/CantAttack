@@ -1,14 +1,14 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class TrapEvents
 {
-    //TrapÀÌ ÆÄ±«µÉ ¶§
+    //Trapì´ íŒŒê´´ë  ë•Œ
     public static event Action<GameObject> OnTrapDestroyed;
 
-    //TrapÀÌ ÆÄ±«µÉ ¶§
+    //Trapì´ íŒŒê´´ë  ë•Œ
     public static void InvokeTrapDestroyed(GameObject gameObject)
     {
         OnTrapDestroyed?.Invoke(gameObject);

@@ -1,45 +1,45 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EnemyData")]
 public class EnemyDataSO : ScriptableObject
 {
-    //Enemy ±âº» Á¤º¸µé
-    [Header("Enemy ±âº» Á¤º¸µé")]
+    //Enemy ê¸°ë³¸ ì •ë³´ë“¤
+    [Header("Enemy ê¸°ë³¸ ì •ë³´ë“¤")]
     public int MaxHP;
     public int CurrentHP;
 
-    //Idle °ü·Ã º¯¼ö
-    [Header("Idle °ü·Ã º¯¼ö")]
+    //Idle ê´€ë ¨ ë³€ìˆ˜
+    [Header("Idle ê´€ë ¨ ë³€ìˆ˜")]
     public float idleMinWaitTime;
     public float idleMaxWaitTime;
 
-    //¼øÂû °ü·Ã º¯¼ö
-    [Header("¼øÂû °ü·Ã º¯¼ö")]
+    //ìˆœì°° ê´€ë ¨ ë³€ìˆ˜
+    [Header("ìˆœì°° ê´€ë ¨ ë³€ìˆ˜")]
     public float patrolSpeed;
     public float patrolMinDistance;
     public float patrolMaxDistance;
 
-    //ÇÇ°İµÇ¾úÀ» ¶§ °ü·Ã º¯¼ö    
-    [Header("ÇÇ°İµÇ¾úÀ» ¶§ °ü·Ã º¯¼ö ")] 
+    //í”¼ê²©ë˜ì—ˆì„ ë•Œ ê´€ë ¨ ë³€ìˆ˜
+    [Header("í”¼ê²©ë˜ì—ˆì„ ë•Œ ê´€ë ¨ ë³€ìˆ˜ ")]
     public bool isKnockbackEnable;
 
-    //ÇÃ·¹ÀÌ¾î °¨ÁöÇßÀ» ¶§ °ü·Ã º¯¼ö
-    [Header("ÇÃ·¹ÀÌ¾î °¨ÁöÇßÀ» ¶§ °ü·Ã º¯¼ö")]
+    //í”Œë ˆì´ì–´ ê°ì§€í–ˆì„ ë•Œ ê´€ë ¨ ë³€ìˆ˜
+    [Header("í”Œë ˆì´ì–´ ê°ì§€í–ˆì„ ë•Œ ê´€ë ¨ ë³€ìˆ˜")]
     public float chaseSpeed;
 
-    //°ø°İ °ü·Ã º¯¼ö
-    [Header("°ø°İ °ü·Ã º¯¼ö")]
+    //ê³µê²© ê´€ë ¨ ë³€ìˆ˜
+    [Header("ê³µê²© ê´€ë ¨ ë³€ìˆ˜")]
     public int attackDamage;
     public float attackTime;
     public float attackWaitTime;
     public GameObject slashEffectPrefab;
 
-    //½ºÅÏ °ü·Ã º¯¼ö
-    //[Header("½ºÅÏ °ü·Ã º¯¼ö")]
+    //ìŠ¤í„´ ê´€ë ¨ ë³€ìˆ˜
+    //[Header("ìŠ¤í„´ ê´€ë ¨ ë³€ìˆ˜")]
 
-    //Á×À½ °ü·Ã º¯¼ö
-    //[Header("Á×À½ °ü·Ã º¯¼ö")]
+    //ì£½ìŒ ê´€ë ¨ ë³€ìˆ˜
+    //[Header("ì£½ìŒ ê´€ë ¨ ë³€ìˆ˜")]
 
 }

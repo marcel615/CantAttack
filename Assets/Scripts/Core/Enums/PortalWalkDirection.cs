@@ -1,11 +1,11 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public enum PortalWalkDirection
 {
-    Left,         // ¿ŞÂÊÀ¸·Î ÁøÀÔ
-    Right,        // ¿À¸¥ÂÊÀ¸·Î ÁøÀÔ
-    Up,           // À§ÂÊÀ¸·Î ÁøÀÔ
-    Down,        // ¾Æ·¡ÂÊÀ¸·Î ÁøÀÔ
+    Left,         // ì™¼ìª½ìœ¼ë¡œ ì§„ì…
+    Right,        // ì˜¤ë¥¸ìª½ìœ¼ë¡œ ì§„ì…
+    Up,           // ìœ„ìª½ìœ¼ë¡œ ì§„ì…
+    Down,        // ì•„ë˜ìª½ìœ¼ë¡œ ì§„ì…
 }

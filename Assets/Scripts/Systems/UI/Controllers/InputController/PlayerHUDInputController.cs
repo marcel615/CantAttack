@@ -1,41 +1,41 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerHUDInputController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private PlayerHUD playerHUD;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (playerHUD == null) playerHUD = transform.Find("UICanvas/PlayerHUDPanel")?.GetComponent<PlayerHUD>();
 
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //¼¼ÀÌºê¾À ·ÎµåµÉ ¶§ ÀÌº¥Æ® ±¸µ¶
+        //ì„¸ì´ë¸Œì”¬ ë¡œë“œë  ë•Œ ì´ë²¤íŠ¸ êµ¬ë…
         MapEvents.OnSavedSceneLoaded += SetPlayerHUDVisible;
-        //PlayerHUD UI¸¦ º¸ÀÌ°Ô ÇÒÁö Á¶ÀıÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //PlayerHUD UIë¥¼ ë³´ì´ê²Œ í• ì§€ ì¡°ì ˆí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         InputEvents.PlayerHUD.OnPlayerHUDVisible += PlayerHUDVisible;
     }
     private void OnDisable()
     {
-        //¼¼ÀÌºê¾À ·ÎµåµÉ ¶§ ÀÌº¥Æ® ±¸µ¶
+        //ì„¸ì´ë¸Œì”¬ ë¡œë“œë  ë•Œ ì´ë²¤íŠ¸ êµ¬ë…
         MapEvents.OnSavedSceneLoaded -= SetPlayerHUDVisible;
-        //PlayerHUD UI¸¦ º¸ÀÌ°Ô ÇÒÁö Á¶ÀıÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //PlayerHUD UIë¥¼ ë³´ì´ê²Œ í• ì§€ ì¡°ì ˆí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         InputEvents.PlayerHUD.OnPlayerHUDVisible -= PlayerHUDVisible;
     }
 
-    //¼¼ÀÌºê¾À ·ÎµåµÉ ¶§ ÀÌº¥Æ® ±¸µ¶
+    //ì„¸ì´ë¸Œì”¬ ë¡œë“œë  ë•Œ ì´ë²¤íŠ¸ êµ¬ë…
     void SetPlayerHUDVisible()
     {
         PlayerHUDVisible(true);
     }
-    //PlayerHUDOpen ÀÌº¥Æ® ±¸µ¶
+    //PlayerHUDOpen ì´ë²¤íŠ¸ êµ¬ë…
     void PlayerHUDVisible(bool visible)
     {
         playerHUD.PlayerHUDVisible(visible);

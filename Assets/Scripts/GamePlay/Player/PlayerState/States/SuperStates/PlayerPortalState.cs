@@ -1,189 +1,96 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class PlayerPortalState : PlayerState
 {
-    //³» ÄÄÆ÷³ÍÆ®
     Rigidbody2D rigid;
     Animator animator;
     CapsuleCollider2D playerCollider;
+    float remaining;
+    int horizontal;
+    bool arriving;
 
-    //portal °ü·Ã Controller º¯¼ö
-    PortalWalkDirection walkDir;
-    float portalMoveTime;
-    float normalSpeed;
-    float normalJumpPower;
-
-    //portal °ü·Ã º¯¼ö
-    float portalMoveTimer;
-    float H;
-    bool isPortalEnterStart;
-    bool isTargetScene;
-    bool isCanChange;
-
-    private void Awake()
+    void Awake()
     {
         rigid = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         playerCollider = GetComponent<CapsuleCollider2D>();
     }
+
+    void OnEnable() => MapEvents.OnGetPlayerPos += Arrive;
+    void OnDisable() => MapEvents.OnGetPlayerPos -= Arrive;
+
     public override void Enter()
     {
-        portalMoveTime = FSM.playerController.portalMoveTime;
-        normalSpeed = FSM.playerController.normalSpeed;
-        normalJumpPower = FSM.playerController.normalJumpPower;
+        var player = FSM.playerController;
+        arriving = false;
+        remaining = player.portalMoveTime;
+        horizontal = player.walkDir switch
+        {
+            PortalWalkDirection.Left => -1,
+            PortalWalkDirection.Right => 1,
+            _ => 0
+        };
 
         animator.SetTrigger("isIdle");
-        EnterPortal();
-        portalMoveTimer = portalMoveTime;
+        if (horizontal != 0)
+        {
+            var scale = transform.localScale;
+            scale.x = Mathf.Abs(scale.x) * horizontal;
+            transform.localScale = scale;
+            player.isHeadToRight = horizontal;
+        }
+        animator.SetBool("isMoving", horizontal != 0);
+        playerCollider.enabled = false;
+        player.playerHitBoxCollider.enabled = false;
+        CameraEvents.InvokeCameraFollowReset();
+    }
 
-        isCanChange = false;
-    }
-    public override void UpdateState()
+    void Arrive(Vector2 position)
     {
+        if (FSM.currentState != this) return;
+        var player = FSM.playerController;
+        arriving = true;
+        // ë‹¤ìŒ ì”¬ì˜ íŠ¸ë¦¬ê±° ìž¬ì§„ìž… ì—¬ë¶€ì™€ ë¬´ê´€í•˜ê²Œ ë„ì°© ì´ë™ì„ ì‹œìž‘í•œë‹¤.
+        rigid.position = position;
+        transform.position = position;
+        rigid.linearVelocity = Vector2.zero;
+        remaining = player.walkDir == PortalWalkDirection.Up ? 0f : player.portalMoveTime;
+        playerCollider.enabled = true;
+        player.playerHitBoxCollider.enabled = true;
     }
+
+    public override void UpdateState() { }
+
     public override void FixedUpdateState()
     {
-        if (!isPortalEnterStart) return;
-
-        if (portalMoveTimer > 0)
+        var player = FSM.playerController;
+        if (remaining > 0f)
         {
-            //Æ÷Å»¿¡¼­ À§·Î ¿Ã¶ó°¡´Â °æ¿ì ¸»°í´Â ¿©±â¼­
-            if (walkDir != PortalWalkDirection.Up)
-            {
-                rigid.velocity = new Vector2(H * normalSpeed, rigid.velocity.y);
-                if (H != 0)
-                {
-                    //H¿¡ µû¶ó Ä³¸¯ÅÍ ÁÂ¿ì ¹ÝÀü
-                    //transform.localScale = new Vector3(H, 1, 1);
-                    SetLocalScale(H);
-
-                    FSM.playerController.isHeadToRight = (H > 0) ? 1 : -1; //H°¡ ¾ç¼ö¸é 1 ÀúÀå, À½¼ö¸é -1 ÀúÀå
-                    animator.SetBool("isMoving", true);
-                }
-                else
-                {
-                    animator.SetBool("isMoving", false);
-                }
-            }
-            else  //Æ÷Å»¿¡¼­ À§·Î ¿Ã¶ó°¡´Â °æ¿ì´Â ¿©±â¼­ Ã³¸®
-            {
-                rigid.velocity = new Vector2(H * normalSpeed, normalJumpPower);
-            }
-            portalMoveTimer -= Time.fixedDeltaTime;
-        }
-        else
-        {
-            portalMoveTimer = 0;
-            isPortalEnterStart = false;
-
-            if (isTargetScene)
-            {
-                isTargetScene = false;
-                //Context º¯°æ ÀÌº¥Æ®
-                InputEvents.InvokeContextUpdate(InputContext.Player);
-
-                isCanChange = true;
-            }
+            float y = player.walkDir == PortalWalkDirection.Up ? player.normalJumpPower : rigid.linearVelocity.y;
+            rigid.linearVelocity = new Vector2(horizontal * player.normalSpeed, y);
+            remaining -= Time.fixedDeltaTime;
+            return;
         }
 
+        if (!arriving)
+        {
+            rigid.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        rigid.linearVelocity = new Vector2(0f, rigid.linearVelocity.y);
+        InputEvents.InvokeContextUpdate(InputContext.Player);
+        if (player.isGrounded) FSM.ChangeState(FSM.groundState);
+        else FSM.ChangeState(FSM.inAirState);
     }
+
     public override void Exit()
     {
-    }
-    public override void SetChangeState()
-    {
-        allowedTransitions.Add(FSM.groundState);
-        allowedTransitions.Add(FSM.inAirState);
-    }
-    public override bool CanChangeState(PlayerState newState)
-    {
-        if (newState == FSM.portalState)
-            return true;
-        return (isCanChange && base.CanChangeState(newState));
-    }
-    private void OnEnable()
-    {
-        //»õ·Î ÁøÀÔÇÑ ¾À¿¡¼­ PlayerPosition°ª »õ·Î È¹µæÇßÀ» ¶§
-        MapEvents.OnGetPlayerPos += TargetScene;
-    }
-    private void OnDisable()
-    {
-        //»õ·Î ÁøÀÔÇÑ ¾À¿¡¼­ PlayerPosition°ª »õ·Î È¹µæÇßÀ» ¶§
-        MapEvents.OnGetPlayerPos -= TargetScene;
-    }
-    void EnterPortal()
-    {
-        isPortalEnterStart = true;
-        //µµÂø Æ÷Å»ÀÏ ¶§´Â ¹Ù·Î ¸®ÅÏ
-        if (isTargetScene) return;
-
-        //Ãâ¹ß Æ÷Å»ÀÏ ¶§¸¸ ½ÇÇà
-
-        //°¨Áö ÄÝ¶óÀÌ´õ, È÷Æ®¹Ú½º ²ô±â
-        playerCollider.enabled = false;
-        FSM.playerController.playerHitBoxCollider.enabled = false;
-
-        //Ä«¸Þ¶ó Follow ¸®¼Â ÀÌº¥Æ® ¹ßÇà
-        CameraEvents.InvokeCameraFollowReset();
-
-        //WalkDir °»½ÅÇÏµµ·Ï -> Ãâ¹ß°ú µµÂø Æ÷Å» µÑ ´Ù °°Àº ¹æÇâÀ¸·Î ¿òÁ÷ÀÌµµ·Ï
-        walkDir = FSM.playerController.walkDir;
-        SetWalkDir();
-    }
-    //¹ÞÀº WalkDir¿¡ µû¶ó ÇÃ·¹ÀÌ¾î°¡ ¿òÁ÷ÀÏ ¹æÇâ ¼³Á¤ 
-    void SetWalkDir()
-    {
-        switch (walkDir)
-        {
-            case PortalWalkDirection.Left:
-                H = -1f;
-                break;
-
-            case PortalWalkDirection.Right:
-                H = 1f;
-                break;
-
-            case PortalWalkDirection.Up:
-                H = 0;
-                break;
-
-            case PortalWalkDirection.Down:
-                H = 0;
-                break;
-        }
-    }
-    void TargetScene(Vector2 pos)
-    {
-        //ÇÃ·¡±× ¼³Á¤
-        isTargetScene = true;
-        //ÇÃ·¹ÀÌ¾î À§Ä¡ ÃÊ±âÈ­
-        transform.position = pos;
-        //°¨Áö ÄÝ¶óÀÌ´õ, È÷Æ®¹Ú½º ÄÑ±â
+        animator.SetBool("isMoving", false);
         playerCollider.enabled = true;
         FSM.playerController.playerHitBoxCollider.enabled = true;
-
-
-        //Æ÷Å»¿¡¼­ À§·Î ¿Ã¶ó°¡´Â °æ¿ì¿¡´Â Å¸°Ù¾À Æ÷Å»Àº Å¸Áö ¾Ê±â ¶§¹®¿¡ ¿©±â¼­ ÇÃ·¡±× ÃÊ±âÈ­ ¹× Context ÀüÈ¯
-        if (walkDir == PortalWalkDirection.Up)
-        {
-            isTargetScene = false;
-
-            rigid.velocity = new Vector2(0, 0);
-            animator.SetTrigger("isIdle");
-
-            //Context º¯°æ ÀÌº¥Æ®
-            InputEvents.InvokeContextUpdate(InputContext.Player);
-
-            isCanChange = true;
-        }
-    }
-    void SetLocalScale(float dir)
-    {
-        Vector3 scale = transform.localScale;
-        scale.x = Mathf.Abs(scale.x) * dir;
-        transform.localScale = scale;
     }
 
+    public override void SetChangeState() { }
+    public override bool CanChangeState(PlayerState newState) => false;
 }

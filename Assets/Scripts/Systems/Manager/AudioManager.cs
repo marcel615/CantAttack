@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,55 +7,55 @@ using UnityEngine.UIElements;
 
 public class AudioManager : MonoBehaviour
 {
-    //¿ÀºêÁ§Æ® Áßº¹Ã¼Å©¸¦ À§ÇÑ ÀÎ½ºÅÏ½º »ı¼º
+    //ì˜¤ë¸Œì íŠ¸ ì¤‘ë³µì²´í¬ë¥¼ ìœ„í•œ ì¸ìŠ¤í„´ìŠ¤ ìƒì„±
     public static AudioManager Instance;
 
-    //AudioSource Ç®¸µ
+    //AudioSource í’€ë§
     [SerializeField] private int poolSize = 20;
     List<AudioSource> audioPool = new List<AudioSource>();
 
-    //BGM Àç»ıÇÒ AudioSource
+    //BGM ì¬ìƒí•  AudioSource
     public AudioSource bgmAudioSource;
 
-    //ÇöÀç ¸Ê ÀÌ¸§ ÀúÀå º¯¼ö
+    //í˜„ì¬ ë§µ ì´ë¦„ ì €ì¥ ë³€ìˆ˜
     string currentSceneName;
 
 
-    //ÃÊ±âÈ­¿ë BGMSOµé ¸ğÀ¸±â
+    //ì´ˆê¸°í™”ìš© BGMSOë“¤ ëª¨ìœ¼ê¸°
     [SerializeField] private List<MapBGMSO> mapBGMSOList;
     [SerializeField] private List<TrialAreaBGMSO> trialAreaBGMSOList;
     [SerializeField] private List<BossBGMSO> bossBGMSOList;
 
-    //BGM Å¸ÀÔº° µñ¼Å³Ê¸® ±¸Ãà
+    //BGM íƒ€ì…ë³„ ë”•ì…”ë„ˆë¦¬ êµ¬ì¶•
     Dictionary<string, AudioClip> mapBGMDict = new();
     Dictionary<string, AudioClip> trialAreaBGMDict = new();
     Dictionary<string, AudioClip> bossBGMDict = new();
 
 
-    //ÃÊ±âÈ­¿ë SFXSOµé ¸ğÀ¸±â
+    //ì´ˆê¸°í™”ìš© SFXSOë“¤ ëª¨ìœ¼ê¸°
     [SerializeField] private List<SFXSO> sfxSOList;
 
-    //SFX µñ¼Å³Ê¸® ±¸Ãà
+    //SFX ë”•ì…”ë„ˆë¦¬ êµ¬ì¶•
     Dictionary<SFXType, AudioClip> sfxDict = new();
 
 
 
     private void Awake()
     {
-        // ±âÁ¸ ÀÎ½ºÅÏ½º°¡ Á¸ÀçÇÒ ¶§ && Áö±İ »õ·Î¿î ÀÎ½ºÅÏ½º°¡ »ı¼ºµÇ·Á°í ÇÒ ¶§
+        // ê¸°ì¡´ ì¸ìŠ¤í„´ìŠ¤ê°€ ì¡´ì¬í•  ë•Œ && ì§€ê¸ˆ ìƒˆë¡œìš´ ì¸ìŠ¤í„´ìŠ¤ê°€ ìƒì„±ë˜ë ¤ê³  í•  ë•Œ
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);    //Áßº¹µÇÁö ¾Êµµ·Ï Áö±İ »õ·Ó°Ô »ı¼ºµÇ´Â ³ğÀº ÆÄ±«½ÃÅ²´Ù
+            Destroy(gameObject);    //ì¤‘ë³µë˜ì§€ ì•Šë„ë¡ ì§€ê¸ˆ ìƒˆë¡­ê²Œ ìƒì„±ë˜ëŠ” ë†ˆì€ íŒŒê´´ì‹œí‚¨ë‹¤
             return;
         }
-        // ÀÎ½ºÅÏ½º Ã³À½ ÇÒ´ç
+        // ì¸ìŠ¤í„´ìŠ¤ ì²˜ìŒ í• ë‹¹
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        //audioSource Ç®¸µ ÁøÇà
+        //audioSource í’€ë§ ì§„í–‰
         CreatePool();
 
-        //BGMTypeº° µñ¼Å³Ê¸® ÃÊ±âÈ­
+        //BGMTypeë³„ ë”•ì…”ë„ˆë¦¬ ì´ˆê¸°í™”
         foreach(MapBGMSO bgm in mapBGMSOList)
         {
             mapBGMDict[bgm.SceneName] = bgm.audioClip;
@@ -71,7 +71,7 @@ public class AudioManager : MonoBehaviour
             bossBGMDict[bgm.gameEventDataSO.gameEventID] = bgm.audioClip;
         }
 
-        //SFX µñ¼Å³Ê¸® ÃÊ±âÈ­
+        //SFX ë”•ì…”ë„ˆë¦¬ ì´ˆê¸°í™”
         foreach (SFXSO sfx in sfxSOList)
         {
             sfxDict[sfx.sfxType] = sfx.audioClip;
@@ -84,37 +84,37 @@ public class AudioManager : MonoBehaviour
             GameObject obj = new GameObject("SFX_AudioSource_" + i);
             obj.transform.SetParent(transform);
             AudioSource source = obj.AddComponent<AudioSource>();
-            source.spatialBlend = 1f; // 3D »ç¿îµå
+            source.spatialBlend = 1f; // 3D ì‚¬ìš´ë“œ
             source.playOnAwake = false;
             audioPool.Add(source);
         }
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //SFX ¿äÃ»ÇÒ ¶§
+        //SFX ìš”ì²­í•  ë•Œ
         AudioEvents.OnSFXRequest += PlaySFX;
-        //BGM ¿äÃ»ÇÒ ¶§
+        //BGM ìš”ì²­í•  ë•Œ
         AudioEvents.OnBGMRequest += PlayBGM;
-        //ÇöÀç BGM Á¾·á ¿äÃ»ÇÒ ¶§
+        //í˜„ì¬ BGM ì¢…ë£Œ ìš”ì²­í•  ë•Œ
         AudioEvents.OnBGMEnd += ResetBGM;
 
-        //¾À ·Îµå ½Ã ÀÌº¥Æ®
+        //ì”¬ ë¡œë“œ ì‹œ ì´ë²¤íŠ¸
         SceneManager.sceneLoaded += OnSceneLoaded;
 
 
     }
     private void OnDisable()
     {
-        //SFX ¿äÃ»ÇÒ ¶§
+        //SFX ìš”ì²­í•  ë•Œ
         AudioEvents.OnSFXRequest -= PlaySFX;
-        //BGM ¿äÃ»ÇÒ ¶§
+        //BGM ìš”ì²­í•  ë•Œ
         AudioEvents.OnBGMRequest -= PlayBGM;
-        //ÇöÀç BGM Á¾·á ¿äÃ»ÇÒ ¶§
+        //í˜„ì¬ BGM ì¢…ë£Œ ìš”ì²­í•  ë•Œ
         AudioEvents.OnBGMEnd -= ResetBGM;
 
-        //¾À ·Îµå ½Ã ÀÌº¥Æ®
+        //ì”¬ ë¡œë“œ ì‹œ ì´ë²¤íŠ¸
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
@@ -122,7 +122,7 @@ public class AudioManager : MonoBehaviour
     {
         if (sfxDict.TryGetValue(key, out AudioClip clip))
         {
-            //¿äÃ»ÇÑ ¿ÀºêÁ§Æ®ÀÇ °Å¸®°¡ ³Ê¹« ¸Ö¸é ¹«½ÃÇÏµµ·Ï
+            //ìš”ì²­í•œ ì˜¤ë¸Œì íŠ¸ì˜ ê±°ë¦¬ê°€ ë„ˆë¬´ ë©€ë©´ ë¬´ì‹œí•˜ë„ë¡
             //if (!IsWithinHearingRange(requestTransform)) return;
 
             AudioSource source = GetAudioSource();
@@ -208,13 +208,13 @@ public class AudioManager : MonoBehaviour
             if (!source.isPlaying)
                 return source;
         }
-        return null; // Ç®¸µ ¿ÀºêÁ§Æ®µéÀÌ ´Ù Â÷¸é null ¹İÈ¯
+        return null; // í’€ë§ ì˜¤ë¸Œì íŠ¸ë“¤ì´ ë‹¤ ì°¨ë©´ null ë°˜í™˜
     }
     bool IsWithinHearingRange(Transform requestTransform)
     {
-        // ÇÃ·¹ÀÌ¾î¿ÍÀÇ °Å¸® Á¦ÇÑ
+        // í”Œë ˆì´ì–´ì™€ì˜ ê±°ë¦¬ ì œí•œ
         float distance = Vector3.Distance(PlayerController.Instance.transform.position, requestTransform.position);
-        return distance < 20f; // ¿¹: 20¹ÌÅÍ ÀÌ³»¸¸ Àç»ı
+        return distance < 20f; // ì˜ˆ: 20ë¯¸í„° ì´ë‚´ë§Œ ì¬ìƒ
     }
 
 

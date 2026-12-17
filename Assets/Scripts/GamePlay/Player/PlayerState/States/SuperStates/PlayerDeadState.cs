@@ -1,20 +1,20 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerDeadState : PlayerState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
 
-    //Dead °ü·Ã Controller º¯¼ö
+    //Dead ê´€ë ¨ Controller ë³€ìˆ˜
     float deadSequenceTime;
     float deadSlowMotionTime;
     float deadSlowMotionTimeScale;
     GameObject bloodEffectPrefab;
 
-    //Dead °ü·Ã º¯¼ö
+    //Dead ê´€ë ¨ ë³€ìˆ˜
     bool isCanChange;
 
 
@@ -52,26 +52,26 @@ public class PlayerDeadState : PlayerState
     }
     IEnumerator DeadSequence()
     {
-        // »ç¸Á ¿¬Ãâ
-        //SFX Àç»ı
+        // ì‚¬ë§ ì—°ì¶œ
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.Player_Dead, transform);
-        //Context º¯°æ ÀÌº¥Æ®
+        //Context ë³€ê²½ ì´ë²¤íŠ¸
         InputEvents.InvokeContextUpdate(InputContext.PlayerDead);
-        //¿òÁ÷ÀÓ ¸ØÃß°í
-        rigid.velocity = new Vector2(0, rigid.velocity.y);
-        //ÇÇ ÀÌÆåÆ® ½ÇÇàÇÏ°í
+        //ì›€ì§ì„ ë©ˆì¶”ê³ 
+        rigid.linearVelocity = new Vector2(0, rigid.linearVelocity.y);
+        //í”¼ ì´í™íŠ¸ ì‹¤í–‰í•˜ê³ 
         GameObject blood = Instantiate(bloodEffectPrefab, transform.position, Quaternion.identity);
-        //¾Ö´Ï¸ŞÀÌ¼Ç ¼³Á¤ÇÏ°í
+        //ì• ë‹ˆë©”ì´ì…˜ ì„¤ì •í•˜ê³ 
         animator.SetBool("isDead", true);
 
-        //½½·Î¿ì¸ğ¼Ç ÁøÇà
+        //ìŠ¬ë¡œìš°ëª¨ì…˜ ì§„í–‰
         Time.timeScale = deadSlowMotionTimeScale;
         yield return new WaitForSecondsRealtime(deadSlowMotionTime);
         Time.timeScale = 1f;
 
         yield return new WaitForSeconds(deadSequenceTime);
 
-        //¾À ÀüÈ¯ ½Ç½Ã
+        //ì”¬ ì „í™˜ ì‹¤ì‹œ
         SceneTransitionEvents.InvokeDeadToRespawn();
 
         isCanChange = true;

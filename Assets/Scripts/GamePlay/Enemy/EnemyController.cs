@@ -1,65 +1,65 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     public EnemyFSM FSM;
     public EnemyReactionHandler reactionHandler;
     [SerializeField] private Collider2D enemyCollider;
 
-    //³» ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ë‚´ ìì‹ ì˜¤ë¸Œì íŠ¸
     Transform groundCheckFront;
     Transform wallCheckFront;
     public Transform MeleeAttack1Point;
     [SerializeField] private Collider2D hitboxCollider;
 
-    //ÀüÃ¼ Á¤º¸¸¦ °¡Áö°í ÀÖ´Â DataSO
+    //ì „ì²´ ì •ë³´ë¥¼ ê°€ì§€ê³  ìˆëŠ” DataSO
     [SerializeField] private EnemyDataSO enemyDataSO;
 
-    //¹ß ¹Ø¿¡ ¶¥ÀÌ ÀÖ´ÂÁö Ã¼Å© °ü·Ã º¯¼öµé
+    //ë°œ ë°‘ì— ë•…ì´ ìˆëŠ”ì§€ ì²´í¬ ê´€ë ¨ ë³€ìˆ˜ë“¤
     float checkRadius = 0.1f;
     LayerMask groundLayer;
 
-    //Enemy ±âº» Á¤º¸µé
+    //Enemy ê¸°ë³¸ ì •ë³´ë“¤
     [HideInInspector] public int MaxHP;
     [HideInInspector] public int CurrentHP;
-    [HideInInspector] public float isHeadToRight; //Ä³¸¯ÅÍ°¡ ¹Ù¶óº¸´Â ¹æÇâ(1ÀÌ¸é ¿À¸¥ÂÊ, -1ÀÌ¸é ¿ŞÂÊ)
+    [HideInInspector] public float isHeadToRight; //ìºë¦­í„°ê°€ ë°”ë¼ë³´ëŠ” ë°©í–¥(1ì´ë©´ ì˜¤ë¥¸ìª½, -1ì´ë©´ ì™¼ìª½)
 
-    //Idle °ü·Ã º¯¼ö
+    //Idle ê´€ë ¨ ë³€ìˆ˜
     [HideInInspector] public float idleMinWaitTime;
     [HideInInspector] public float idleMaxWaitTime;
 
-    //¼øÂû °ü·Ã º¯¼ö
+    //ìˆœì°° ê´€ë ¨ ë³€ìˆ˜
     [HideInInspector] public float patrolSpeed;
     [HideInInspector] public float patrolMinDistance;
     [HideInInspector] public float patrolMaxDistance;
 
-    //ÇÇ°İµÇ¾úÀ» ¶§ °ü·Ã º¯¼ö    
-    [HideInInspector] public float hitColorTime;  //ÇÇ°İ »ö º¯°æ ½Ã°£    
-    [HideInInspector] public bool isKnockbackEnable;     //³Ë¹é °¡´ÉÇÑÁö ÇÃ·¡±×
+    //í”¼ê²©ë˜ì—ˆì„ ë•Œ ê´€ë ¨ ë³€ìˆ˜
+    [HideInInspector] public float hitColorTime;  //í”¼ê²© ìƒ‰ ë³€ê²½ ì‹œê°„
+    [HideInInspector] public bool isKnockbackEnable;     //ë„‰ë°± ê°€ëŠ¥í•œì§€ í”Œë˜ê·¸
     [HideInInspector] public float knockbackPower;
-    [HideInInspector] public bool isKnockbacked;         //³Ë¹é ´çÇß´ÂÁö ÇÃ·¡±× (´Ù¸¥ ¿òÁ÷ÀÓ Àá±ñ Â÷´Ü)
-    [HideInInspector] public float knockbackCantMoveTime;  //³Ë¹éÀ¸·Î Àá½Ãµ¿¾È ¿òÁ÷ÀÓ Â÷´Ü ½Ã°£
+    [HideInInspector] public bool isKnockbacked;         //ë„‰ë°± ë‹¹í–ˆëŠ”ì§€ í”Œë˜ê·¸ (ë‹¤ë¥¸ ì›€ì§ì„ ì ê¹ ì°¨ë‹¨)
+    [HideInInspector] public float knockbackCantMoveTime;  //ë„‰ë°±ìœ¼ë¡œ ì ì‹œë™ì•ˆ ì›€ì§ì„ ì°¨ë‹¨ ì‹œê°„
 
-    //ÇÃ·¹ÀÌ¾î °¨ÁöÇßÀ» ¶§ °ü·Ã º¯¼ö
+    //í”Œë ˆì´ì–´ ê°ì§€í–ˆì„ ë•Œ ê´€ë ¨ ë³€ìˆ˜
     [HideInInspector] public bool isPlayerDetected;
     [HideInInspector] public GameObject player;
     [HideInInspector] public float chaseSpeed;
 
-    //°ø°İ °ü·Ã º¯¼ö
+    //ê³µê²© ê´€ë ¨ ë³€ìˆ˜
     [HideInInspector] public bool isAttackEnable;
     [HideInInspector] public int attackDamage;
     [HideInInspector] public float attackTime;
     [HideInInspector] public float attackWaitTime;
     [HideInInspector] public GameObject slashEffectPrefab;
 
-    //½ºÅÏ °ü·Ã º¯¼ö
+    //ìŠ¤í„´ ê´€ë ¨ ë³€ìˆ˜
     [HideInInspector] public bool isParryStun;
     [HideInInspector] public float parryStunTime;
 
-    //Á×À½ °ü·Ã º¯¼ö
+    //ì£½ìŒ ê´€ë ¨ ë³€ìˆ˜
     [HideInInspector] public bool isDead;
 
 
@@ -69,92 +69,92 @@ public class EnemyController : MonoBehaviour
         FSM = GetComponent<EnemyFSM>();
         reactionHandler = GetComponent<EnemyReactionHandler>();
 
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (groundCheckFront == null) groundCheckFront = transform.Find("GroundCheckFront")?.GetComponent<Transform>();
         if (wallCheckFront == null) wallCheckFront = transform.Find("WallCheckFront")?.GetComponent<Transform>();
 
-        //¶¥ Ã¼Å© º¯¼ö
+        //ë•… ì²´í¬ ë³€ìˆ˜
         groundLayer = LayerMask.GetMask("Ground", "");
 
-        //EnemyDataSOÀÇ °ªÀ¸·Î ÃÊ±âÈ­ ÀÛ¾÷
+        //EnemyDataSOì˜ ê°’ìœ¼ë¡œ ì´ˆê¸°í™” ì‘ì—…
         MaxHP = enemyDataSO.MaxHP;
         CurrentHP = enemyDataSO.CurrentHP;
-        isHeadToRight = 1f; //Ä³¸¯ÅÍ°¡ ¹Ù¶óº¸´Â ¹æÇâ(1ÀÌ¸é ¿À¸¥ÂÊ, -1ÀÌ¸é ¿ŞÂÊ)
+        isHeadToRight = 1f; //ìºë¦­í„°ê°€ ë°”ë¼ë³´ëŠ” ë°©í–¥(1ì´ë©´ ì˜¤ë¥¸ìª½, -1ì´ë©´ ì™¼ìª½)
 
-        //Idle °ü·Ã º¯¼ö
+        //Idle ê´€ë ¨ ë³€ìˆ˜
         idleMinWaitTime = enemyDataSO.idleMinWaitTime;
         idleMaxWaitTime = enemyDataSO.idleMaxWaitTime;
 
-        //¼øÂû °ü·Ã º¯¼ö
+        //ìˆœì°° ê´€ë ¨ ë³€ìˆ˜
         patrolSpeed = enemyDataSO.patrolSpeed;
         patrolMinDistance = enemyDataSO.patrolMinDistance;
         patrolMaxDistance = enemyDataSO.patrolMaxDistance;
 
-        //ÇÇ°İµÇ¾úÀ» ¶§ °ü·Ã º¯¼ö    
-        hitColorTime = 0.3f;  //ÇÇ°İ »ö º¯°æ ½Ã°£    
-        isKnockbackEnable = enemyDataSO.isKnockbackEnable;     //³Ë¹é °¡´ÉÇÑÁö ÇÃ·¡±×
+        //í”¼ê²©ë˜ì—ˆì„ ë•Œ ê´€ë ¨ ë³€ìˆ˜
+        hitColorTime = 0.3f;  //í”¼ê²© ìƒ‰ ë³€ê²½ ì‹œê°„
+        isKnockbackEnable = enemyDataSO.isKnockbackEnable;     //ë„‰ë°± ê°€ëŠ¥í•œì§€ í”Œë˜ê·¸
         knockbackPower = 15f;
-        isKnockbacked = false;         //³Ë¹é ´çÇß´ÂÁö ÇÃ·¡±× (´Ù¸¥ ¿òÁ÷ÀÓ Àá±ñ Â÷´Ü)
-        knockbackCantMoveTime = 0.1f;  //³Ë¹éÀ¸·Î Àá½Ãµ¿¾È ¿òÁ÷ÀÓ Â÷´Ü ½Ã°£
+        isKnockbacked = false;         //ë„‰ë°± ë‹¹í–ˆëŠ”ì§€ í”Œë˜ê·¸ (ë‹¤ë¥¸ ì›€ì§ì„ ì ê¹ ì°¨ë‹¨)
+        knockbackCantMoveTime = 0.1f;  //ë„‰ë°±ìœ¼ë¡œ ì ì‹œë™ì•ˆ ì›€ì§ì„ ì°¨ë‹¨ ì‹œê°„
 
-        //ÇÃ·¹ÀÌ¾î °¨ÁöÇßÀ» ¶§ °ü·Ã º¯¼ö
+        //í”Œë ˆì´ì–´ ê°ì§€í–ˆì„ ë•Œ ê´€ë ¨ ë³€ìˆ˜
         isPlayerDetected = false;
         player = null;
         chaseSpeed = enemyDataSO.chaseSpeed;
 
-        //°ø°İ °ü·Ã º¯¼ö
+        //ê³µê²© ê´€ë ¨ ë³€ìˆ˜
         isAttackEnable = false;
         attackDamage = enemyDataSO.attackDamage;
         attackTime = enemyDataSO.attackTime;
         attackWaitTime = enemyDataSO.attackWaitTime;
         slashEffectPrefab = enemyDataSO.slashEffectPrefab;
 
-        //½ºÅÏ °ü·Ã º¯¼ö
+        //ìŠ¤í„´ ê´€ë ¨ ë³€ìˆ˜
         isParryStun = false;
         parryStunTime = 3f;
 
-        //Á×À½ °ü·Ã º¯¼ö
+        //ì£½ìŒ ê´€ë ¨ ë³€ìˆ˜
         isDead = false;
     }   
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //EnemyHitBox¿¡¼­ HitµÇ¾úÀ» ¶§
+        //EnemyHitBoxì—ì„œ Hitë˜ì—ˆì„ ë•Œ
         EnemyEvents.OnEnemyHitBoxHitted_EnemyDamageHandler += OnDamaged;
-        //EnemyPlayerDetector¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ °¨ÁöÇßÀ» ¶§
+        //EnemyPlayerDetectorì—ì„œ í”Œë ˆì´ì–´ë¥¼ ê°ì§€í–ˆì„ ë•Œ
         EnemyEvents.OnEnemyPlayerDetected += OnPlayerDetect;
-        //EnemyChaseRange¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ °¨Áö¿¡¼­ ExitÇßÀ» ¶§
+        //EnemyChaseRangeì—ì„œ í”Œë ˆì´ì–´ê°€ ê°ì§€ì—ì„œ Exití–ˆì„ ë•Œ
         EnemyEvents.OnEnemyChaseOver += OnEnemyChaseOver;
-        //EnemyAttackTrigger¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ °¨ÁöÇßÀ» ¶§
+        //EnemyAttackTriggerì—ì„œ í”Œë ˆì´ì–´ë¥¼ ê°ì§€í–ˆì„ ë•Œ
         EnemyEvents.OnEnemyAttackTriggerEnter += OnAttackTriggerEnter;
-        //EnemyAttackTrigger¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ °¨Áö¿¡¼­ ExitÇßÀ» ¶§
+        //EnemyAttackTriggerì—ì„œ í”Œë ˆì´ì–´ê°€ ê°ì§€ì—ì„œ Exití–ˆì„ ë•Œ
         EnemyEvents.OnEnemyAttackTriggerExit += OnAttackTriggerExit;
-        //EnemyAttackHitBox¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ ÆĞ¸µÇßÀ» ¶§
+        //EnemyAttackHitBoxì—ì„œ í”Œë ˆì´ì–´ê°€ íŒ¨ë§í–ˆì„ ë•Œ
         EnemyEvents.OnEnemyAttackParried += OnAttackParried;
     }
     private void OnDisable()
     {
-        //EnemyHitBox¿¡¼­ HitµÇ¾úÀ» ¶§
+        //EnemyHitBoxì—ì„œ Hitë˜ì—ˆì„ ë•Œ
         EnemyEvents.OnEnemyHitBoxHitted_EnemyDamageHandler -= OnDamaged;
-        //EnemyPlayerDetector¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ °¨ÁöÇßÀ» ¶§
+        //EnemyPlayerDetectorì—ì„œ í”Œë ˆì´ì–´ë¥¼ ê°ì§€í–ˆì„ ë•Œ
         EnemyEvents.OnEnemyPlayerDetected -= OnPlayerDetect;
-        //EnemyChaseRange¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ °¨Áö¿¡¼­ ExitÇßÀ» ¶§
+        //EnemyChaseRangeì—ì„œ í”Œë ˆì´ì–´ê°€ ê°ì§€ì—ì„œ Exití–ˆì„ ë•Œ
         EnemyEvents.OnEnemyChaseOver -= OnEnemyChaseOver;
-        //EnemyAttackTrigger¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ °¨ÁöÇßÀ» ¶§
+        //EnemyAttackTriggerì—ì„œ í”Œë ˆì´ì–´ë¥¼ ê°ì§€í–ˆì„ ë•Œ
         EnemyEvents.OnEnemyAttackTriggerEnter -= OnAttackTriggerEnter;
-        //EnemyAttackTrigger¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ °¨Áö¿¡¼­ ExitÇßÀ» ¶§
+        //EnemyAttackTriggerì—ì„œ í”Œë ˆì´ì–´ê°€ ê°ì§€ì—ì„œ Exití–ˆì„ ë•Œ
         EnemyEvents.OnEnemyAttackTriggerExit -= OnAttackTriggerExit;
-        //EnemyAttackHitBox¿¡¼­ ÇÃ·¹ÀÌ¾î°¡ ÆĞ¸µÇßÀ» ¶§
+        //EnemyAttackHitBoxì—ì„œ í”Œë ˆì´ì–´ê°€ íŒ¨ë§í–ˆì„ ë•Œ
         EnemyEvents.OnEnemyAttackParried -= OnAttackParried;
     }
-    //ÇÇ°İ ÀÌº¥Æ® ¹ß»ı ½Ã
+    //í”¼ê²© ì´ë²¤íŠ¸ ë°œìƒ ì‹œ
     public virtual void OnDamaged(Vector2 hitTargetPos, int damage)
     {
-        //µ¥¹ÌÁö Àû¿ë½ÃÅ°±â
+        //ë°ë¯¸ì§€ ì ìš©ì‹œí‚¤ê¸°
         CurrentHP -= damage;
 
-        //³²Àº Ã¼·Â¿¡ µû¶ó ³Ë¹é È¤Àº FSM State ÀüÈ¯
+        //ë‚¨ì€ ì²´ë ¥ì— ë”°ë¼ ë„‰ë°± í˜¹ì€ FSM State ì „í™˜
         if (CurrentHP > 0)
         {
             if (isKnockbackEnable)
@@ -170,7 +170,7 @@ public class EnemyController : MonoBehaviour
         {
             isDead = true;
 
-            //´ÙÀ½ »óÅÂ·Î ÀüÈ¯µÇ´ÂÁö Ã¼Å©ÇÏ°í ÀüÈ¯ÇÏµµ·Ï
+            //ë‹¤ìŒ ìƒíƒœë¡œ ì „í™˜ë˜ëŠ”ì§€ ì²´í¬í•˜ê³  ì „í™˜í•˜ë„ë¡
             if (FSM.CanChangeState(FSM.deadState))
                 FSM.ChangeState(FSM.deadState);
         }
@@ -181,7 +181,7 @@ public class EnemyController : MonoBehaviour
         isPlayerDetected = true;
         player = P;
 
-        //´ÙÀ½ »óÅÂ·Î ÀüÈ¯µÇ´ÂÁö Ã¼Å©ÇÏ°í ÀüÈ¯ÇÏµµ·Ï
+        //ë‹¤ìŒ ìƒíƒœë¡œ ì „í™˜ë˜ëŠ”ì§€ ì²´í¬í•˜ê³  ì „í™˜í•˜ë„ë¡
         if (FSM.CanChangeState(FSM.chaseState))
             FSM.ChangeState(FSM.chaseState);
     }
@@ -190,7 +190,7 @@ public class EnemyController : MonoBehaviour
         isPlayerDetected = false;
         player = null;
 
-        //´ÙÀ½ »óÅÂ·Î ÀüÈ¯µÇ´ÂÁö Ã¼Å©ÇÏ°í ÀüÈ¯ÇÏµµ·Ï
+        //ë‹¤ìŒ ìƒíƒœë¡œ ì „í™˜ë˜ëŠ”ì§€ ì²´í¬í•˜ê³  ì „í™˜í•˜ë„ë¡
         if (FSM.CanChangeState(FSM.idleState))
             FSM.ChangeState(FSM.idleState);
     }
@@ -198,7 +198,7 @@ public class EnemyController : MonoBehaviour
     {
         isAttackEnable = true;
 
-        //´ÙÀ½ »óÅÂ·Î ÀüÈ¯µÇ´ÂÁö Ã¼Å©ÇÏ°í ÀüÈ¯ÇÏµµ·Ï
+        //ë‹¤ìŒ ìƒíƒœë¡œ ì „í™˜ë˜ëŠ”ì§€ ì²´í¬í•˜ê³  ì „í™˜í•˜ë„ë¡
         if (FSM.CanChangeState(FSM.attackState))
             FSM.ChangeState(FSM.attackState);
     }
@@ -210,17 +210,17 @@ public class EnemyController : MonoBehaviour
     {
         isParryStun = true;
 
-        //´ÙÀ½ »óÅÂ·Î ÀüÈ¯µÇ´ÂÁö Ã¼Å©ÇÏ°í ÀüÈ¯ÇÏµµ·Ï
+        //ë‹¤ìŒ ìƒíƒœë¡œ ì „í™˜ë˜ëŠ”ì§€ ì²´í¬í•˜ê³  ì „í™˜í•˜ë„ë¡
         if (FSM.CanChangeState(FSM.stunState))
             FSM.ChangeState(FSM.stunState);
     }
 
-    //¾Õ¿¡ ¶¥ÀÌ ÀÖ´ÂÁö Ã¼Å©ÇÏ´Â ¸Ş¼­µå (¶¥ÀÌ ÀÖÀ¸¸é true, ¾øÀ¸¸é false ¹İÈ¯)
+    //ì•ì— ë•…ì´ ìˆëŠ”ì§€ ì²´í¬í•˜ëŠ” ë©”ì„œë“œ (ë•…ì´ ìˆìœ¼ë©´ true, ì—†ìœ¼ë©´ false ë°˜í™˜)
     public bool isGroundFront()
     {
         return Physics2D.Raycast(groundCheckFront.position, Vector2.down, checkRadius, groundLayer);
     }
-    //¾Õ¿¡ º®ÀÌ ÀÖ´ÂÁö Ã¼Å©ÇÏ´Â ¸Ş¼­µå (º®ÀÌ ÀÖÀ¸¸é true, ¾øÀ¸¸é false ¹İÈ¯)
+    //ì•ì— ë²½ì´ ìˆëŠ”ì§€ ì²´í¬í•˜ëŠ” ë©”ì„œë“œ (ë²½ì´ ìˆìœ¼ë©´ true, ì—†ìœ¼ë©´ false ë°˜í™˜)
     public bool isWallFront()
     {
         Vector2 checkDir = new Vector2(isHeadToRight, 0);

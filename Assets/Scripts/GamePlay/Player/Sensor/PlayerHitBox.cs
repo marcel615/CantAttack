@@ -1,10 +1,10 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerHitBox : MonoBehaviour, IDamageable
 {
-    //IDamageable ÀÎÅÍÆäÀÌ½º·Î ½ÇÇàµÇ´Â ¸Ş¼Òµå
+    //IDamageable ì¸í„°í˜ì´ìŠ¤ë¡œ ì‹¤í–‰ë˜ëŠ” ë©”ì†Œë“œ
     public void TakeDamage(Vector2 hitTargetPos, int damage)
     {
         PlayerEvents.InvokePlayerHitBoxHitted(hitTargetPos, damage);

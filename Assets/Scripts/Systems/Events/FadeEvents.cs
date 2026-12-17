@@ -1,23 +1,23 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class FadeEvents
 {
-    //Fade UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Fade UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action<float, FadeDirection> OnFadeOpen;
-    //Fade UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Fade UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static event Action OnFadeClose;
 
 
 
-    //Fade UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Fade UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeFadeOpen(float fadeTime, FadeDirection fadeDirection)
     {
         OnFadeOpen?.Invoke(fadeTime, fadeDirection);
     }
-    //Fade UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //Fade UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     public static void InvokeFadeClose()
     {
         OnFadeClose?.Invoke();

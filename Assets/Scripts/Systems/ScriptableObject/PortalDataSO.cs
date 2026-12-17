@@ -1,20 +1,20 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Portal")]
 public class PortalDataSO : ScriptableObject
 {
-    [Header("Æ÷Å»ID")]
+    [Header("í¬íƒˆID")]
     public string portalID;
-    [Header("Æ÷Å»º° µµÂø Position")]
+    [Header("í¬íƒˆë³„ ë„ì°© Position")]
     public Vector2 position;
-    [Header("Æ÷Å»º° ÁøÀÔ ¹æÇâ")]
+    [Header("í¬íƒˆë³„ ì§„ì… ë°©í–¥")]
     public PortalWalkDirection portalWalkDirection;
 
-    [Header("¿¬°á ¾À ÀÌ¸§")]
+    [Header("ì—°ê²° ì”¬ ì´ë¦„")]
     public string targetScene;
-    [Header("¿¬°á µÇ´Â Æ÷Å»ID")]
+    [Header("ì—°ê²° ë˜ëŠ” í¬íƒˆID")]
     public string targetPortalID;
 
 }

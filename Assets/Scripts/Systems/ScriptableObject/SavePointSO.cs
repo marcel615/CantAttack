@@ -1,14 +1,14 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "SavePoint")]
 public class SavePointSO : ScriptableObject
 {
-    [Header("¼¼ÀÌºêÆ÷ÀÎÆ® ID")]
+    [Header("ì„¸ì´ë¸Œí¬ì¸íŠ¸ ID")]
     public string savePointID;
-    [Header("¼¼ÀÌºêÆ÷ÀÎÆ® Position")]
+    [Header("ì„¸ì´ë¸Œí¬ì¸íŠ¸ Position")]
     public Vector2 position;
-    [Header("À§Ä¡ ¾À ÀÌ¸§")]
+    [Header("ìœ„ì¹˜ ì”¬ ì´ë¦„")]
     public string sceneName;
 }

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,18 +7,18 @@ using UnityEngine.UI;
 
 public class InputManager : MonoBehaviour
 {
-    //¿ÀºêÁ§Æ® Áßº¹Ã¼Å©¸¦ À§ÇÑ ÀÎ½ºÅÏ½º »ı¼º
+    //ì˜¤ë¸Œì íŠ¸ ì¤‘ë³µì²´í¬ë¥¼ ìœ„í•œ ì¸ìŠ¤í„´ìŠ¤ ìƒì„±
     public static InputManager Instance;
 
-    //Context °ü¸® º¯¼öµé
+    //Context ê´€ë¦¬ ë³€ìˆ˜ë“¤
     public InputContext currentContext = InputContext.Boot;
 
-    //Å° ÀÔ·Â ÃßÀû º¯¼öµé
-    public float H; //ÁÂ¿ì
-    bool J; //Á¡ÇÁ
-    bool J_ing; //Á¡ÇÁ¹öÆ° ´©¸£°í ÀÖ´ÂÁö
-    bool D; //´ë½¬
-    bool P; //ÆĞ¸µ
+    //í‚¤ ì…ë ¥ ì¶”ì  ë³€ìˆ˜ë“¤
+    public float H; //ì¢Œìš°
+    bool J; //ì í”„
+    bool J_ing; //ì í”„ë²„íŠ¼ ëˆ„ë¥´ê³  ìˆëŠ”ì§€
+    bool D; //ëŒ€ì‰¬
+    bool P; //íŒ¨ë§
 
     bool Esc; //Cancel
     bool Enter; //Submit
@@ -36,13 +36,13 @@ public class InputManager : MonoBehaviour
 
     private void Awake()
     {
-        // ±âÁ¸ ÀÎ½ºÅÏ½º°¡ Á¸ÀçÇÒ ¶§ && Áö±İ »õ·Î¿î ÀÎ½ºÅÏ½º°¡ »ı¼ºµÇ·Á°í ÇÒ ¶§
+        // ê¸°ì¡´ ì¸ìŠ¤í„´ìŠ¤ê°€ ì¡´ì¬í•  ë•Œ && ì§€ê¸ˆ ìƒˆë¡œìš´ ì¸ìŠ¤í„´ìŠ¤ê°€ ìƒì„±ë˜ë ¤ê³  í•  ë•Œ
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);    //Áßº¹µÇÁö ¾Êµµ·Ï Áö±İ »õ·Ó°Ô »ı¼ºµÇ´Â ³ğÀº ÆÄ±«½ÃÅ²´Ù
+            Destroy(gameObject);    //ì¤‘ë³µë˜ì§€ ì•Šë„ë¡ ì§€ê¸ˆ ìƒˆë¡­ê²Œ ìƒì„±ë˜ëŠ” ë†ˆì€ íŒŒê´´ì‹œí‚¨ë‹¤
             return;
         }
-        // ÀÎ½ºÅÏ½º Ã³À½ ÇÒ´ç
+        // ì¸ìŠ¤í„´ìŠ¤ ì²˜ìŒ í• ë‹¹
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
@@ -55,7 +55,7 @@ public class InputManager : MonoBehaviour
         //Debug.Log(isInputPossible);
         //Debug.Log(currentContext);
 
-        //»ç¿ëÀÚ ÀÔ·Âµé ¹Ş¾Æ¿À±â
+        //ì‚¬ìš©ì ì…ë ¥ë“¤ ë°›ì•„ì˜¤ê¸°
         H = Input.GetAxisRaw("Horizontal");
         J = Input.GetButtonDown("Jump");
         J_ing = Input.GetButton("Jump");
@@ -74,7 +74,7 @@ public class InputManager : MonoBehaviour
 
         R = Input.GetButtonDown("UseHealItem");
 
-        //ÀÌº¥Æ® ¹ßÇà
+        //ì´ë²¤íŠ¸ ë°œí–‰
         switch (currentContext)
         {
             case InputContext.Boot:
@@ -188,27 +188,27 @@ public class InputManager : MonoBehaviour
         }
 
     }
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //Context º¯°æ ÀÌº¥Æ®
+        //Context ë³€ê²½ ì´ë²¤íŠ¸
         InputEvents.OnContextUpdate += ContextManage;
-        //ÆĞ³Î ³» ¹öÆ°¿¡ Æ÷Ä¿½º
+        //íŒ¨ë„ ë‚´ ë²„íŠ¼ì— í¬ì»¤ìŠ¤
         InputEvents.OnSelectFirstSelectable += SelectFirstButton;
     }
     private void OnDisable()
     {
-        //Context º¯°æ ÀÌº¥Æ®
+        //Context ë³€ê²½ ì´ë²¤íŠ¸
         InputEvents.OnContextUpdate -= ContextManage;
-        //ÆĞ³Î ³» ¹öÆ°¿¡ Æ÷Ä¿½º
+        //íŒ¨ë„ ë‚´ ë²„íŠ¼ì— í¬ì»¤ìŠ¤
         InputEvents.OnSelectFirstSelectable -= SelectFirstButton;
     }
-    //Context º¯°æ ÀÌº¥Æ®
+    //Context ë³€ê²½ ì´ë²¤íŠ¸
     void ContextManage(InputContext context)
     {
         currentContext = context;
     }
-    //ÆĞ³Î ³» ¹öÆ°¿¡ Æ÷Ä¿½º
+    //íŒ¨ë„ ë‚´ ë²„íŠ¼ì— í¬ì»¤ìŠ¤
     void SelectFirstButton(GameObject panel)
     {
         EventSystem.current.SetSelectedGameObject(null);

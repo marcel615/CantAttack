@@ -1,23 +1,23 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class ProjectileBase : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     protected Rigidbody2D rigid;
 
-    //¹ß»ç °ü·Ã º¯¼ö
+    //ë°œì‚¬ ê´€ë ¨ ë³€ìˆ˜
     protected GameObject Target;
     public GameObject Sender;
     protected Vector2 Direction;
 
-    //°³º° ¼³Á¤
+    //ê°œë³„ ì„¤ì •
     [SerializeField] public float speed;
     [SerializeField] public float vanishTime;
     [SerializeField] public int damage;
 
-    //DestroyµÇ´Â ½Ã°£ ÄÚ·çÆ¾
+    //Destroyë˜ëŠ” ì‹œê°„ ì½”ë£¨í‹´
     protected Coroutine vanishCoroutine;
 
     protected virtual void Awake()
@@ -34,7 +34,7 @@ public abstract class ProjectileBase : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    //Å¸°ÙÁ¤º¸ ¼³Á¤ÇÏ±â
+    //íƒ€ê²Ÿì •ë³´ ì„¤ì •í•˜ê¸°
     public virtual void SetTarget(GameObject target, GameObject sender)
     {
         Target = target;
@@ -44,7 +44,7 @@ public abstract class ProjectileBase : MonoBehaviour
         Shoot();
     }
 
-    //¹ß»ç ¹æÇâ ¼³Á¤ÇÏ±â
+    //ë°œì‚¬ ë°©í–¥ ì„¤ì •í•˜ê¸°
     public virtual void SetDirection(Vector2 dir, GameObject sender)
     {
         Sender = sender;
@@ -53,21 +53,21 @@ public abstract class ProjectileBase : MonoBehaviour
         Shoot();
     }
 
-    //¹ß»çÇÏ±â
+    //ë°œì‚¬í•˜ê¸°
     protected virtual void Shoot()
     {
-        rigid.velocity = Direction * speed;
+        rigid.linearVelocity = Direction * speed;
         vanishCoroutine = StartCoroutine(VanishAfterTime());
     }
 
-    //Destroy Å¸ÀÌ¸Ó ¼³Á¤
+    //Destroy íƒ€ì´ë¨¸ ì„¤ì •
     protected IEnumerator VanishAfterTime()
     {
         yield return new WaitForSeconds(vanishTime);
         Destroy(gameObject);
     }
 
-    // ±âÁ¸ Å¸ÀÌ¸Ó Ãë¼Ò
+    // ê¸°ì¡´ íƒ€ì´ë¨¸ ì·¨ì†Œ
     protected void CancelDestroy()
     {
         if (vanishCoroutine != null) StopCoroutine(vanishCoroutine);

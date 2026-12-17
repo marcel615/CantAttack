@@ -1,21 +1,21 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerHitState : PlayerState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
     SpriteRenderer spriteRenderer;
 
-    //Hit °ü·Ã Controller º¯¼ö
+    //Hit ê´€ë ¨ Controller ë³€ìˆ˜
     int hittedDamage;
     Vector2 hittedPos;
     float knockbackTime;
     float knockbackPower;
 
-    //Hit °ü·Ã º¯¼ö
+    //Hit ê´€ë ¨ ë³€ìˆ˜
     float knockbackTimer;
     bool isCanChange;
 
@@ -44,7 +44,7 @@ public class PlayerHitState : PlayerState
     }
     public override void FixedUpdateState()
     {
-        //³Ë¹é ½Ã°£ Á¦¾îÇÏ±â
+        //ë„‰ë°± ì‹œê°„ ì œì–´í•˜ê¸°
         if (FSM.playerController.isKnockbacked)
         {
             if (knockbackTimer > 0)
@@ -82,19 +82,19 @@ public class PlayerHitState : PlayerState
             return (isCanChange && base.CanChangeState(newState));
     }
 
-    //µ¥¹ÌÁö Àû¿ë½ÃÅ°´Â ¸Ş¼Òµå
+    //ë°ë¯¸ì§€ ì ìš©ì‹œí‚¤ëŠ” ë©”ì†Œë“œ
     void DamageApply(int damage)
     {
         if (FSM.playerController.CurrentHP - damage > 0)
         {
-            //SFX Àç»ı
+            //SFX ì¬ìƒ
             AudioEvents.InvokeSFXRequest(SFXType.Player_Hit, transform);
 
             FSM.playerController.CurrentHP -= damage;
             Knockback();
             SetInvincibleTimer();
             FSM.playerController.isKnockbackInvincible = true;
-            spriteRenderer.color = new Color(1, 1, 1, 0.4f); //ÇÇ°İ ½Ã ¹İÅõ¸íÇÏ°Ô µÊ
+            spriteRenderer.color = new Color(1, 1, 1, 0.4f); //í”¼ê²© ì‹œ ë°˜íˆ¬ëª…í•˜ê²Œ ë¨
             PlayerEvents.InvokePlayerDamaged(FSM.playerController.MaxHP, FSM.playerController.CurrentHP);
         }
         else
@@ -105,12 +105,12 @@ public class PlayerHitState : PlayerState
             PlayerEvents.InvokePlayerDead();
         }
     }
-    //³Ë¹é
+    //ë„‰ë°±
     void Knockback()
     {
         FSM.playerController.isKnockbacked = true;
         knockbackTimer = knockbackTime;
-        //³Ë¹é ±¸Çö
+        //ë„‰ë°± êµ¬í˜„
         if (transform.position.x < hittedPos.x)
         {
             rigid.AddForce(new Vector2(-0.5f, 1f) * knockbackPower, ForceMode2D.Impulse);
@@ -120,7 +120,7 @@ public class PlayerHitState : PlayerState
             rigid.AddForce(new Vector2(0.5f, 1f) * knockbackPower, ForceMode2D.Impulse);
         }
     }
-    //¹«Àû Å¸ÀÌ¸Ó ¼³Á¤
+    //ë¬´ì  íƒ€ì´ë¨¸ ì„¤ì •
     void SetInvincibleTimer()
     {
         FSM.playerController.isInvincible = true;

@@ -1,19 +1,19 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class TrapSawMover : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
 
-    //¿òÁ÷ÀÓ °ü·ÃÇÏ¿© ¿ÀºêÁ§Æ®¸¶´Ù Æ©´× º¯¼ö
+    //ì›€ì§ì„ ê´€ë ¨í•˜ì—¬ ì˜¤ë¸Œì íŠ¸ë§ˆë‹¤ íŠœë‹ ë³€ìˆ˜
     [SerializeField] private Transform targetPoint;
     public float moveSpeed = 2f;
     public float waitTime = 1f;
 
-    //¿òÁ÷ÀÓ °ü·Ã º¯¼ö
+    //ì›€ì§ì„ ê´€ë ¨ ë³€ìˆ˜
     Vector2 startPos;
     Vector2 endPos;
     float waitTimer;
@@ -24,9 +24,9 @@ public class TrapSawMover : MonoBehaviour
     {
         rigid = GetComponent<Rigidbody2D>();
 
-        //½ÃÀÛ À§Ä¡ ÁöÁ¤
+        //ì‹œì‘ ìœ„ì¹˜ ì§€ì •
         startPos = transform.position;
-        //µµÂø À§Ä¡ ÁöÁ¤
+        //ë„ì°© ìœ„ì¹˜ ì§€ì •
         if (targetPoint != null)
             endPos = targetPoint.position;
         else endPos = transform.position;
@@ -36,21 +36,21 @@ public class TrapSawMover : MonoBehaviour
 
     private void FixedUpdate()
     {
-        //±â´Ù¸®´Â ½Ã°£
+        //ê¸°ë‹¤ë¦¬ëŠ” ì‹œê°„
         if(waitTimer > 0)
         {
             waitTimer -= Time.fixedDeltaTime;
             return;
         }
-        //¿òÁ÷ÀÏ ¹æÇâ ¼³Á¤
+        //ì›€ì§ì¼ ë°©í–¥ ì„¤ì •
         targetPos = isMoveToEnd ? endPos : startPos;
 
-        //¿òÁ÷ÀÌ´Â ·ÎÁ÷
+        //ì›€ì§ì´ëŠ” ë¡œì§
         if (Vector2.Distance(transform.position, targetPos) > 0.01f)
         {
             rigid.MovePosition(Vector2.MoveTowards(rigid.position, targetPos, moveSpeed * Time.fixedDeltaTime));
         }
-        else //´Ù ¿òÁ÷¿´À¸¸é ¿òÁ÷ÀÏ ¹æÇâ Åä±ÛÇÏ°í ±â´Ù¸®´Â ½Ã°£ È°¼ºÈ­
+        else //ë‹¤ ì›€ì§ì˜€ìœ¼ë©´ ì›€ì§ì¼ ë°©í–¥ í† ê¸€í•˜ê³  ê¸°ë‹¤ë¦¬ëŠ” ì‹œê°„ í™œì„±í™”
         {
             isMoveToEnd = !isMoveToEnd;
             waitTimer = waitTime;

@@ -1,13 +1,13 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SavePointInteractable : MonoBehaviour, IInteractable
 {
-    //ºÎ¸ğ ¿ÀºêÁ§Æ®
+    //ë¶€ëª¨ ì˜¤ë¸Œì íŠ¸
     public SavePoint savePoint;
 
-    //ÀÎÅÍ·¢Æ®°ü·Ã º¯¼ö
+    //ì¸í„°ë™íŠ¸ê´€ë ¨ ë³€ìˆ˜
     GameObject interactTarget;
     bool isInteracted;
 
@@ -31,12 +31,12 @@ public class SavePointInteractable : MonoBehaviour, IInteractable
     }
     public bool IsInteractable()
     {
-        //ÀÎÅÍ·¢Æ® ÇÑ ¹ø ÇÑ »óÅÂ¸é false ¹İÈ¯
+        //ì¸í„°ë™íŠ¸ í•œ ë²ˆ í•œ ìƒíƒœë©´ false ë°˜í™˜
         return !isInteracted;
     }
     public void Interact()
     {
-        //ÀÎÅÍ·¢Æ® ÇÑ ¹ø ÇÑ »óÅÂ¸é Á¾·á
+        //ì¸í„°ë™íŠ¸ í•œ ë²ˆ í•œ ìƒíƒœë©´ ì¢…ë£Œ
         if (isInteracted) return;
 
         isInteracted = true;

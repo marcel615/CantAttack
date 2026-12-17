@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.Net.NetworkInformation;
 using Unity.VisualScripting;
@@ -9,24 +9,24 @@ using UnityEngine.UI;
 
 public class SystemMenu : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private GameObject SystemMenuSelectPanel;
     [SerializeField] private Button ContinueButton;
     [SerializeField] private Button SettingButton;
     [SerializeField] private Button SaveAndExitButton;
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     InputContext thisContext = InputContext.SystemMenu;
     InputContext beforeContext;
 
-    //SystemMenu Á¶ÀÛ °ü·Ã º¯¼ö
+    //SystemMenu ì¡°ì‘ ê´€ë ¨ ë³€ìˆ˜
     Stack<GameObject> panelStack = new Stack<GameObject>();
     GameObject currentPanel;
 
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (SystemMenuSelectPanel == null) SystemMenuSelectPanel = transform.Find("SystemMenuSelectPanel")?.gameObject;
         if (ContinueButton == null) ContinueButton = transform.Find("SystemMenuSelectPanel/ContinueButton")?.GetComponent<Button>();
         if (SettingButton == null) SettingButton = transform.Find("SystemMenuSelectPanel/SettingButton")?.GetComponent<Button>();
@@ -35,27 +35,27 @@ public class SystemMenu : MonoBehaviour
     }
     public void Init()
     {
-        //¹öÆ°µé AddListener ´Ş¾ÆÁÖ±â
+        //ë²„íŠ¼ë“¤ AddListener ë‹¬ì•„ì£¼ê¸°
         ContinueButton.onClick.AddListener(OnClickContinue);
         SettingButton.onClick.AddListener(OnClickSetting);
         SaveAndExitButton.onClick.AddListener(OnClickSaveAndExit);
     }
 
-    //¾îµğ¼±°¡ SystemMenu ÆĞ³ÎÀ» ¿­¾úÀ» ¶§
+    //ì–´ë””ì„ ê°€ SystemMenu íŒ¨ë„ì„ ì—´ì—ˆì„ ë•Œ
     public void SystemMenuOpen(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
         UIPanelController.OpenPanel(panelStack, ref currentPanel, SystemMenuSelectPanel, gameObject);
         InputEvents.InvokeContextUpdate(thisContext);
 
-        //°ÔÀÓ ½Ã°£ ¸ØÃßµµ·Ï ÀÌº¥Æ® ¹ßÇà
+        //ê²Œì„ ì‹œê°„ ë©ˆì¶”ë„ë¡ ì´ë²¤íŠ¸ ë°œí–‰
         SystemEvents.InvokeChangeTimeScale(0f);
     }
-    //¾îµğ¼±°¡ SystemMenu ÆĞ³ÎÀ» ´İ¾ÒÀ» ¶§
+    //ì–´ë””ì„ ê°€ SystemMenu íŒ¨ë„ì„ ë‹«ì•˜ì„ ë•Œ
     public void SystemMenuClose(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
-        //´İ±â
+        //ë‹«ê¸°
         UIPanelController.Close(ref currentPanel, gameObject);
     }
 
@@ -64,15 +64,15 @@ public class SystemMenu : MonoBehaviour
     {
         if (panelStack.Count > 0)
         {
-            //µÚ·Î°¡±â
+            //ë’¤ë¡œê°€ê¸°
             UIPanelController.Back(panelStack, ref currentPanel);
         }
         else
         {
-            //´İ±â
+            //ë‹«ê¸°
             UIPanelController.Close(ref currentPanel, gameObject);
             InputEvents.InvokeContextUpdate(InputContext.Player);
-            //°ÔÀÓ ½Ã°£ ´Ù½Ã Èê·¯°¡µµ·Ï ÀÌº¥Æ® ¹ßÇà
+            //ê²Œì„ ì‹œê°„ ë‹¤ì‹œ í˜ëŸ¬ê°€ë„ë¡ ì´ë²¤íŠ¸ ë°œí–‰
             SystemEvents.InvokeChangeTimeScale(1f);
         }
     }
@@ -90,7 +90,7 @@ public class SystemMenu : MonoBehaviour
     {
         UIPanelController.Close(ref currentPanel, gameObject);
         InputEvents.InvokeContextUpdate(InputContext.Player);
-        //°ÔÀÓ ½Ã°£ ´Ù½Ã Èê·¯°¡µµ·Ï ÀÌº¥Æ® ¹ßÇà
+        //ê²Œì„ ì‹œê°„ ë‹¤ì‹œ í˜ëŸ¬ê°€ë„ë¡ ì´ë²¤íŠ¸ ë°œí–‰
         SystemEvents.InvokeChangeTimeScale(1f);
     }
     void OnClickSetting()
@@ -100,9 +100,9 @@ public class SystemMenu : MonoBehaviour
     }
     void OnClickSaveAndExit()
     {
-        //°ÔÀÓ ½Ã°£ ´Ù½Ã Èê·¯°¡µµ·Ï ÀÌº¥Æ® ¹ßÇà
+        //ê²Œì„ ì‹œê°„ ë‹¤ì‹œ í˜ëŸ¬ê°€ë„ë¡ ì´ë²¤íŠ¸ ë°œí–‰
         SystemEvents.InvokeChangeTimeScale(1f);
-        //¾À ÀüÈ¯ ½ÃÀÛ
+        //ì”¬ ì „í™˜ ì‹œì‘
         SceneTransitionEvents.InvokeSystemMenuToMainMenu("MainMenu");
     }
 

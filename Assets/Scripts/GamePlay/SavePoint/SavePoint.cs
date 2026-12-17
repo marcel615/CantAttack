@@ -1,17 +1,17 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SavePoint : MonoBehaviour
 {
-    //³» ¿ÀºêÁ§Æ®
+    //ë‚´ ì˜¤ë¸Œì íŠ¸
     Animator animator;
 
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     public GameObject beforeInteractText;
     public GameObject afterInteractText;
 
-    //¼¼ÀÌºêÆ÷ÀÎÆ® µ¥ÀÌÅÍ
+    //ì„¸ì´ë¸Œí¬ì¸íŠ¸ ë°ì´í„°
     public SavePointSO savePointSO;
 
     private void Awake()
@@ -33,29 +33,29 @@ public class SavePoint : MonoBehaviour
         animator.SetTrigger("isInteract");
         HideInteractableMessage();
 
-        //SavePoint¿¡¼­ ÀúÀåÇÏ±â Á÷Àü¿¡ º¸³»´Â ÀÌº¥Æ®
+        //SavePointì—ì„œ ì €ì¥í•˜ê¸° ì§ì „ì— ë³´ë‚´ëŠ” ì´ë²¤íŠ¸
         SystemEvents.InvokeSavePointNotice(savePointSO);
 
-        //¼¼ÀÌºê ¿äÃ» ÀÌº¥Æ® ¹ßÇà
+        //ì„¸ì´ë¸Œ ìš”ì²­ ì´ë²¤íŠ¸ ë°œí–‰
         SystemEvents.InvokeSaveRequest();
 
-        //¼¼ÀÌºêÆ÷ÀÎÆ® ¸Ş´º ¿ÀÇÂÇÏ¶ó´Â ÀÌº¥Æ® ¹ßÇà
+        //ì„¸ì´ë¸Œí¬ì¸íŠ¸ ë©”ë‰´ ì˜¤í”ˆí•˜ë¼ëŠ” ì´ë²¤íŠ¸ ë°œí–‰
         InputEvents.SavePointMenu.InvokeSavePointMenuOpen(InputContext.Player);
     }
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //¼¼ÀÌºê ³¡³µ´Ù´Â ÀÌº¥Æ®
+        //ì„¸ì´ë¸Œ ëë‚¬ë‹¤ëŠ” ì´ë²¤íŠ¸
         SystemEvents.OnSaveEnd += OnSaveFinished;
     }
     private void OnDisable()
     {
-        //¼¼ÀÌºê ³¡³µ´Ù´Â ÀÌº¥Æ®
+        //ì„¸ì´ë¸Œ ëë‚¬ë‹¤ëŠ” ì´ë²¤íŠ¸
         SystemEvents.OnSaveEnd -= OnSaveFinished;
     }
     void OnSaveFinished()
     {
-        //SFX Àç»ı
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.SavePointComplete, transform);
 
         afterInteractText.SetActive(true);

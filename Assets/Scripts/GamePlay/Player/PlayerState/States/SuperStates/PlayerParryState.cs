@@ -1,14 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class PlayerParryState : PlayerState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
 
-    //Parry °ü·Ã Controller º¯¼ö
+    //Parry ê´€ë ¨ Controller ë³€ìˆ˜
     float parryCoolTime;
     float parryTime;
     CircleCollider2D playerParryCollider;
@@ -16,22 +14,17 @@ public class PlayerParryState : PlayerState
     ShieldDataSO currentShield;
     ParryModeDataSO currentParryMode;
 
-
-    //Parry °ü·Ã º¯¼ö
+    //Parry ê´€ë ¨ ë³€ìˆ˜
     float parryTimer;
     float prevGravity;
     bool isParrySuccess;
     Vector2 parryActionDir;
     bool isDirSet;
-    GameObject parryActionTarget;
-    bool isTargetSet;
     bool isParryAction;
     float parryActionTimer;
-    Vector2 impactDirection;
 
-    bool isCanChange;
-
-
+    const float ImpactImpulse = 25f;
+    const float ImpactDuration = 0.3f;
 
     private void Awake()
     {
@@ -44,17 +37,11 @@ public class PlayerParryState : PlayerState
         parryTime = FSM.playerController.parryTime;
         playerParryCollider = FSM.playerController.playerParryCollider;
         parryEffect = FSM.playerController.parryEffect;
-        currentShield = FSM.playerController.currentShield;
-        currentParryMode = FSM.playerController.currentParryMode;
 
         parryActionDir = Vector2.zero;
         isDirSet = false;
-        parryActionTarget = null;
-        isTargetSet = false;
         isParrySuccess = false;
         isParryAction = false;
-        impactDirection = Vector2.zero;
-        isCanChange = false;
         StartParry();
     }
     public override void UpdateState()
@@ -62,109 +49,44 @@ public class PlayerParryState : PlayerState
     }
     public override void FixedUpdateState()
     {
-        //ÆĞ¸® ¼º°ø ½Ã ·ÎÁ÷
-        if (isParrySuccess)
+        if (!isParrySuccess)
         {
-            //¹æÆĞ ºĞ±â
-            switch (currentShield.shieldType)
+            if (parryTimer <= 0f) Finish();
+            else
             {
-                case ShieldType.Impact:
-                    if (!isDirSet && !isTargetSet) break;
-
-                    if (!isParryAction)
-                    {
-                        if (isDirSet)
-                        {
-                            impactDirection = -parryActionDir;
-                        }
-                        else if (isTargetSet)
-                        {
-                            impactDirection = -(parryActionTarget.transform.position - transform.position).normalized;
-                        }
-                        rigid.AddForce(impactDirection * 25f, ForceMode2D.Impulse);
-
-                        isParryAction = true;
-                        parryActionTimer = 0.3f;
-                    }
-                    else
-                    {
-                        if (parryActionTimer > 0)
-                        {
-                            parryActionTimer -= Time.fixedDeltaTime;
-                        }
-                        else
-                        {
-                            parryActionTimer = 0;
-                            isDirSet = false;
-                            isTargetSet = false;
-
-                            isCanChange = true;
-
-                            //ÇÃ·§ÆûÀÇ ¾ÆÁÖ¾ÆÁÖ ³¡¿¡¼­ ÆĞ¸®¸¦ ÇÒ °æ¿ì ´ÙÀ½ »óÅÂ·Î ÀüÈ¯ÇÏÁö ¸øÇÏ°Ô µÇ´Â ¹ö±× ÀÓ½Ã Á¶Ä¡
-                            FSM.ChangeState(FSM.groundState);
-                        }
-                    }
-                    break;
-
-                default:
-                    isCanChange = true;
-
-                    //ÇÃ·§ÆûÀÇ ¾ÆÁÖ¾ÆÁÖ ³¡¿¡¼­ ÆĞ¸®¸¦ ÇÒ °æ¿ì ´ÙÀ½ »óÅÂ·Î ÀüÈ¯ÇÏÁö ¸øÇÏ°Ô µÇ´Â ¹ö±× ÀÓ½Ã Á¶Ä¡
-                    FSM.ChangeState(FSM.groundState);
-
-                    break;
+                rigid.linearVelocity = Vector2.zero;
+                parryTimer -= Time.fixedDeltaTime;
             }
-            //ÆĞ¸® ¸ğµå ºĞ±â
-            switch (currentParryMode.parryModeType)
-            {
-                case ParryModeType.Absorb:
-                    isCanChange = true;
-
-                    //ÇÃ·§ÆûÀÇ ¾ÆÁÖ¾ÆÁÖ ³¡¿¡¼­ ÆĞ¸®¸¦ ÇÒ °æ¿ì ´ÙÀ½ »óÅÂ·Î ÀüÈ¯ÇÏÁö ¸øÇÏ°Ô µÇ´Â ¹ö±× ÀÓ½Ã Á¶Ä¡
-                    FSM.ChangeState(FSM.groundState);
-
-                    break;
-
-                case ParryModeType.Empty:
-                    isCanChange = true;
-
-                    //ÇÃ·§ÆûÀÇ ¾ÆÁÖ¾ÆÁÖ ³¡¿¡¼­ ÆĞ¸®¸¦ ÇÒ °æ¿ì ´ÙÀ½ »óÅÂ·Î ÀüÈ¯ÇÏÁö ¸øÇÏ°Ô µÇ´Â ¹ö±× ÀÓ½Ã Á¶Ä¡
-                    FSM.ChangeState(FSM.groundState);
-
-                    break;
-
-                default:
-                    break;
-            }
+            return;
         }
-        else //ÆĞ¸® ÁøÇà Áß ·ÎÁ÷
+
+        if (!currentShield || !currentParryMode || currentShield.shieldType != ShieldType.Impact ||
+            currentParryMode.parryModeType == ParryModeType.Absorb ||
+            currentParryMode.parryModeType == ParryModeType.Empty)
         {
-            //ÆĞ¸® ÁøÇà
-            if (FSM.playerController.isParrying)
-            {
-                if (parryTimer > 0)
-                {
-                    rigid.velocity = new Vector2(0, 0);
-
-                    parryTimer -= Time.fixedDeltaTime;
-                }
-                else
-                {
-                    playerParryCollider.enabled = false;
-                    parryTimer = 0;
-                    FSM.playerController.isParrying = false;
-                    animator.SetBool("isParry", false);
-
-                    rigid.gravityScale = prevGravity;
-
-                    isCanChange = true;
-
-                    //ÇÃ·§ÆûÀÇ ¾ÆÁÖ¾ÆÁÖ ³¡¿¡¼­ ÆĞ¸®¸¦ ÇÒ °æ¿ì ´ÙÀ½ »óÅÂ·Î ÀüÈ¯ÇÏÁö ¸øÇÏ°Ô µÇ´Â ¹ö±× ÀÓ½Ã Á¶Ä¡
-                    FSM.ChangeState(FSM.groundState);
-                }
-            }
+            Finish();
+            return;
         }
+
+        if (!isDirSet) return;
+        if (!isParryAction)
+        {
+            rigid.AddForce(-parryActionDir * ImpactImpulse, ForceMode2D.Impulse);
+            isParryAction = true;
+            parryActionTimer = ImpactDuration;
+            return;
+        }
+
+        parryActionTimer -= Time.fixedDeltaTime;
+        if (parryActionTimer <= 0f) Finish();
     }
+
+    void Finish()
+    {
+        if (FSM.playerController.isGrounded) FSM.ChangeState(FSM.groundState);
+        else FSM.ChangeState(FSM.inAirState);
+    }
+
     public override void Exit()
     {
         playerParryCollider.enabled = false;
@@ -176,19 +98,14 @@ public class PlayerParryState : PlayerState
     }
     public override void SetChangeState()
     {
-        allowedTransitions.Add(FSM.groundState);
-        allowedTransitions.Add(FSM.inAirState);
         allowedTransitions.Add(FSM.portalState);
     }
-    public override bool CanChangeState(PlayerState newState)
-    {
-        if (newState == FSM.portalState)
-            return true;
-        return (isCanChange && base.CanChangeState(newState));
-    }
+
+    public override bool CanChangeState(PlayerState newState) => newState == FSM.portalState;
+
     void StartParry()
     {
-        //SFX Àç»ı
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.Player_Parry, transform);
 
         FSM.playerController.parryCoolTimer = parryCoolTime;
@@ -200,36 +117,38 @@ public class PlayerParryState : PlayerState
 
         prevGravity = rigid.gravityScale;
         rigid.gravityScale = 0;
-        rigid.velocity = new Vector2(0, 0);
+        rigid.linearVelocity = new Vector2(0, 0);
         playerParryCollider.enabled = true;
         animator.SetBool("isParry", true);
 
-        //ÆĞ¸® ÀÌÆåÆ® ½ÃÀÛ
+        //íŒ¨ë¦¬ ì´í™íŠ¸ ì‹œì‘
         var Effect = Instantiate(parryEffect, transform.position, Quaternion.identity).GetComponent<ParryCircleEffect>();
         Effect.SetDeleteTime(parryTime);
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //PlayerParry°¡ Åõ»çÃ¼ ÆĞ¸µ¿¡ ¼º°øÇßÀ» ¶§
+        //PlayerParryê°€ íˆ¬ì‚¬ì²´ íŒ¨ë§ì— ì„±ê³µí–ˆì„ ë•Œ
         PlayerEvents.OnProjectileParried += ProjectileParrySuccess;
-        //parryActionÀÇ ¹æÇâÀÌ Á¤ÇØÁ³À» ¶§
+        //parryActionì˜ ë°©í–¥ì´ ì •í•´ì¡Œì„ ë•Œ
         PlayerEvents.OnParryActionDirectionSet += DirectionSet;
-        //parryActionÀÇ Å¸°ÙÀÌ Á¤ÇØÁ³À» ¶§
+        //parryActionì˜ íƒ€ê²Ÿì´ ì •í•´ì¡Œì„ ë•Œ
         PlayerEvents.OnParryActionTargetSet += TargetSet;
     }
     private void OnDisable()
     {
-        //PlayerParry°¡ Åõ»çÃ¼ ÆĞ¸µ¿¡ ¼º°øÇßÀ» ¶§
+        //PlayerParryê°€ íˆ¬ì‚¬ì²´ íŒ¨ë§ì— ì„±ê³µí–ˆì„ ë•Œ
         PlayerEvents.OnProjectileParried -= ProjectileParrySuccess;
-        //parryActionÀÇ ¹æÇâÀÌ Á¤ÇØÁ³À» ¶§
+        //parryActionì˜ ë°©í–¥ì´ ì •í•´ì¡Œì„ ë•Œ
         PlayerEvents.OnParryActionDirectionSet -= DirectionSet;
-        //parryActionÀÇ Å¸°ÙÀÌ Á¤ÇØÁ³À» ¶§
+        //parryActionì˜ íƒ€ê²Ÿì´ ì •í•´ì¡Œì„ ë•Œ
         PlayerEvents.OnParryActionTargetSet -= TargetSet;
     }
     void ProjectileParrySuccess(ProjectileBase prefab, GameObject sender)
     {
+        currentShield = FSM.playerController.currentShield;
+        currentParryMode = FSM.playerController.currentParryMode;
         isParrySuccess = true;
 
         playerParryCollider.enabled = false;
@@ -245,7 +164,6 @@ public class PlayerParryState : PlayerState
     }
     void TargetSet(GameObject gameObject)
     {
-        isTargetSet = true;
-        parryActionTarget = gameObject;
+        DirectionSet((gameObject.transform.position - transform.position).normalized);
     }
 }

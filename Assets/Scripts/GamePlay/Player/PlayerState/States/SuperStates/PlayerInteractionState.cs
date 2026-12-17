@@ -1,17 +1,17 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerInteractionState : PlayerState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
 
-    //Interaction °ü·Ã Controller º¯¼ö
+    //Interaction ê´€ë ¨ Controller ë³€ìˆ˜
     IInteractable interactableTarget;
     InputContext thisContext;
 
-    //Interaction °ü·Ã º¯¼ö
+    //Interaction ê´€ë ¨ ë³€ìˆ˜
     bool isCanChange;
 
     private void Awake()
@@ -23,7 +23,7 @@ public class PlayerInteractionState : PlayerState
         interactableTarget = FSM.playerController.interactableTarget;
         thisContext = FSM.playerController.thisContext;
 
-        rigid.velocity = new Vector2(0, rigid.velocity.y);
+        rigid.linearVelocity = new Vector2(0, rigid.linearVelocity.y);
         isCanChange = false;
 
         if (interactableTarget == null)
@@ -51,7 +51,7 @@ public class PlayerInteractionState : PlayerState
         return (isCanChange && base.CanChangeState(newState));
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
         InputEvents.Dialogue.OnDialogueClose += OnDialogueClose;
@@ -69,9 +69,9 @@ public class PlayerInteractionState : PlayerState
     }
     void OnSaveEnd()
     {
-        //Ã¼·Â Ç®·Î Ã¤¿ì°í
+        //ì²´ë ¥ í’€ë¡œ ì±„ìš°ê³ 
         FSM.playerController.CurrentHP = FSM.playerController.MaxHP;
-        //ÇÃ·¹ÀÌ¾î Ã¼·Â °»½Å
+        //í”Œë ˆì´ì–´ ì²´ë ¥ ê°±ì‹ 
         PlayerEvents.InvokePlayerSpawned_HPUIManager(FSM.playerController.MaxHP, FSM.playerController.CurrentHP);
 
         InputEvents.InvokeContextUpdate(thisContext);

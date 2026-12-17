@@ -1,20 +1,20 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class AttackState : EnemyState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
 
-    //°ø°İ °ü·Ã Controller º¯¼ö
+    //ê³µê²© ê´€ë ¨ Controller ë³€ìˆ˜
     float attackTime;
     float attackWaitTime;
     Transform MeleeAttack1Point;
     GameObject slashEffectPrefab;
 
-    //°ø°İ °ü·Ã º¯¼ö
+    //ê³µê²© ê´€ë ¨ ë³€ìˆ˜
     Coroutine attackCoroutine;
 
 
@@ -25,15 +25,15 @@ public class AttackState : EnemyState
     }
     public override void Enter()
     {
-        //Controller º¯¼ö ÃÊ±âÈ­
+        //Controller ë³€ìˆ˜ ì´ˆê¸°í™”
         attackTime = FSM.enemyController.attackTime;
         attackWaitTime = FSM.enemyController.attackWaitTime;
         MeleeAttack1Point = FSM.enemyController.MeleeAttack1Point.transform;
         slashEffectPrefab = FSM.enemyController.slashEffectPrefab;
 
-        //º¯¼ö ÃÊ±âÈ­
+        //ë³€ìˆ˜ ì´ˆê¸°í™”
 
-        //°ø°İ ½ÃÀÛ
+        //ê³µê²© ì‹œì‘
         attackCoroutine = StartCoroutine(AttackAndWaitBeforeStart(attackTime));
     }
     public override void UpdateState()
@@ -45,46 +45,46 @@ public class AttackState : EnemyState
         {
             StopCoroutine(attackCoroutine);
         }
-        //°ø°İ Äİ¶óÀÌ´õ ºñÈ°¼ºÈ­
+        //ê³µê²© ì½œë¼ì´ë” ë¹„í™œì„±í™”
         DisableAttackHitBox();
     }
 
     private IEnumerator AttackAndWaitBeforeStart(float attackTime)
     {
-        //SFX Àç»ı
+        //SFX ì¬ìƒ
         AudioEvents.InvokeSFXRequest(SFXType.Enemy_Attack, transform);
 
-        //¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı, EnableAttackHitBox() ¾Ö´Ï¸ŞÀÌ¼Ç ÀÌº¥Æ®·Î ½ÇÇà
+        //ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ, EnableAttackHitBox() ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸ë¡œ ì‹¤í–‰
         animator.SetTrigger("isAttack");
 
-        //°ø°İ ½ÃÀÛ ½Ã ÀÌµ¿ ¸ØÃßµµ·Ï
-        rigid.velocity = new Vector2(0, rigid.velocity.y);
+        //ê³µê²© ì‹œì‘ ì‹œ ì´ë™ ë©ˆì¶”ë„ë¡
+        rigid.linearVelocity = new Vector2(0, rigid.linearVelocity.y);
 
-        //°ø°İ ½Ã°£ ÈÄ
+        //ê³µê²© ì‹œê°„ í›„
         yield return new WaitForSeconds(attackTime);
 
-        //°ø°İ Äİ¶óÀÌ´õ ºñÈ°¼ºÈ­ 
-        DisableAttackHitBox();  //¾Ö´Ï¸ŞÀÌ¼Ç ÀÌº¥Æ®·Î È£Ãâ ¾ÈµÉ ½Ã ´ëºñ
+        //ê³µê²© ì½œë¼ì´ë” ë¹„í™œì„±í™”
+        DisableAttackHitBox();  //ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸ë¡œ í˜¸ì¶œ ì•ˆë  ì‹œ ëŒ€ë¹„
 
         yield return new WaitForSeconds(attackWaitTime);
 
-        //´ÙÀ½ »óÅÂ·Î ÀüÈ¯µÇµµ·Ï
+        //ë‹¤ìŒ ìƒíƒœë¡œ ì „í™˜ë˜ë„ë¡
         EnemyState nextState = FSM.DecideNextState();
         FSM.ChangeState(nextState);
     }
 
-    //¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ ¾Ö´Ï¸ŞÀÌ¼Ç ÀÌº¥Æ®·Î È£ÃâµÊ
+    //ì• ë‹ˆë©”ì´ì…˜ì—ì„œ ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸ë¡œ í˜¸ì¶œë¨
     public void EnableAttackHitBox()
     {
-        //°ø°İ ÀÌÆåÆ® »ı¼º
+        //ê³µê²© ì´í™íŠ¸ ìƒì„±
         Instantiate(slashEffectPrefab, MeleeAttack1Point.position, Quaternion.identity, MeleeAttack1Point);
-        //°ø°İ Äİ¶óÀÌ´õ È°¼ºÈ­
+        //ê³µê²© ì½œë¼ì´ë” í™œì„±í™”
         MeleeAttack1Point.GetComponent<BoxCollider2D>().enabled = true;
     }
-    //¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ ¾Ö´Ï¸ŞÀÌ¼Ç ÀÌº¥Æ®·Î È£ÃâµÊ
+    //ì• ë‹ˆë©”ì´ì…˜ì—ì„œ ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸ë¡œ í˜¸ì¶œë¨
     public void DisableAttackHitBox()
     {
-        //°ø°İ Äİ¶óÀÌ´õ ºñÈ°¼ºÈ­
+        //ê³µê²© ì½œë¼ì´ë” ë¹„í™œì„±í™”
         MeleeAttack1Point.GetComponent<BoxCollider2D>().enabled = false;
     }
 }

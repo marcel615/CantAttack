@@ -1,10 +1,10 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public enum BGMType
 {
-    Map,        //¸Êº° BGM 
-    TrialArea,  //TrialAreaº° BGM
-    Boss,       //BossÀü º° BGM
+    Map,        //ë§µë³„ BGM
+    TrialArea,  //TrialAreaë³„ BGM
+    Boss,       //Bossì „ ë³„ BGM
 }

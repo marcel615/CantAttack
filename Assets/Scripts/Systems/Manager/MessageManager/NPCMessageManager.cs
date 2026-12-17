@@ -1,12 +1,12 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class NPCMessageManager : MonoBehaviour
 {
-    //µî·ÏµÈ NPC ¸Ş½ÃÁöµé
+    //ë“±ë¡ëœ NPC ë©”ì‹œì§€ë“¤
     public List<NPCMessageSO> NPCMessages;
-    //¸Ş½ÃÁöµé·Î µñ¼Å³Ê¸® ¸¸µé±â
+    //ë©”ì‹œì§€ë“¤ë¡œ ë”•ì…”ë„ˆë¦¬ ë§Œë“¤ê¸°
     private Dictionary<string, string> messageDict;
 
 
@@ -35,7 +35,7 @@ public class NPCMessageManager : MonoBehaviour
                 Messages.Add(msg.messageKor);
             }
         }
-        //Dialogue ¿­°í ¸Ş½ÃÁö¸®½ºÆ®µµ Àü´ŞÇÏµµ·Ï ±¸Çö
+        //Dialogue ì—´ê³  ë©”ì‹œì§€ë¦¬ìŠ¤íŠ¸ë„ ì „ë‹¬í•˜ë„ë¡ êµ¬í˜„
         InputEvents.Dialogue.InvokeDialogueOpen(InputContext.Player, Messages);
 
     }

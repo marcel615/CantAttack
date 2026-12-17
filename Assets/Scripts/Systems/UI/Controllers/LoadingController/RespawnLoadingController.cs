@@ -1,40 +1,40 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class RespawnLoadingController : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private RespawnLoading respawnLoading;
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (respawnLoading == null) respawnLoading = transform.Find("LoadingPanel/RespawnLoadingPanel")?.GetComponent<RespawnLoading>();
     }
 
-    //ÀÌº¥Æ® ±¸µ¶
+    //ì´ë²¤íŠ¸ êµ¬ë…
     private void OnEnable()
     {
-        //RespawnLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //RespawnLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnRespawnLoadingOpen += RespawnLoadingOpen;
-        //RespawnLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //RespawnLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnRespawnLoadingClose += RespawnLoadingClose;
     }
     private void OnDisable()
     {
-        //RespawnLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //RespawnLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnRespawnLoadingOpen -= RespawnLoadingOpen;
-        //RespawnLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+        //RespawnLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
         LoadingEvents.OnRespawnLoadingClose -= RespawnLoadingClose;
     }
 
-    //RespawnLoading UI¸¦ OpenÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //RespawnLoading UIë¥¼ Opení•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     void RespawnLoadingOpen(float fadeTime, string targetScene)
     {
         respawnLoading.RespawnLoadingOpen(fadeTime, targetScene);
     }
-    //RespawnLoading UI¸¦ CloseÇÏ±â À§ÇÑ ÀÌº¥Æ®
+    //RespawnLoading UIë¥¼ Closeí•˜ê¸° ìœ„í•œ ì´ë²¤íŠ¸
     void RespawnLoadingClose()
     {
         respawnLoading.RespawnLoadingClose();

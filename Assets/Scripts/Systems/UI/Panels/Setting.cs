@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class Setting : MonoBehaviour
 {
-    //ÀÚ½Ä ¿ÀºêÁ§Æ®
+    //ìì‹ ì˜¤ë¸Œì íŠ¸
     [SerializeField] private GameObject SettingSelectPanel;
     [SerializeField] private GameObject GamePlayPanel;
     [SerializeField] private GameObject GraphicsPanel;
@@ -20,20 +20,20 @@ public class Setting : MonoBehaviour
     [SerializeField] private Button ControlsButton;
     [SerializeField] private Button UIAndAccessibilityButton;
 
-    //ÄÁÅØ½ºÆ® enum Á¤º¸
+    //ì»¨í…ìŠ¤íŠ¸ enum ì •ë³´
     InputContext thisContext = InputContext.Setting;
     InputContext beforeContext;
 
-    //Setting Á¶ÀÛ °ü·Ã º¯¼ö
+    //Setting ì¡°ì‘ ê´€ë ¨ ë³€ìˆ˜
     Stack<GameObject> panelStack = new Stack<GameObject>();
     GameObject currentPanel;
     Color InGameBackGroundColor;
-    Color MainMenuBackGroundColor = new Color32(110, 110, 110, 255); //¸ŞÀÎ¸Ş´º ¹è°æ »ö
+    Color MainMenuBackGroundColor = new Color32(110, 110, 110, 255); //ë©”ì¸ë©”ë‰´ ë°°ê²½ ìƒ‰
 
 
     private void Awake()
     {
-        //ÀÚ½Ä ¿ÀºêÁ§Æ®µé ÀÎ½ºÆåÅÍ¿¡¼­ ¿¬°á ±î¸Ô¾úÀ» °æ¿ì¿¡ ´ëºñ
+        //ìì‹ ì˜¤ë¸Œì íŠ¸ë“¤ ì¸ìŠ¤í™í„°ì—ì„œ ì—°ê²° ê¹Œë¨¹ì—ˆì„ ê²½ìš°ì— ëŒ€ë¹„
         if (SettingSelectPanel == null) SettingSelectPanel = transform.Find("SettingSelectPanel")?.gameObject;
         if (GamePlayPanel == null) GamePlayPanel = transform.Find("GamePlayPanel")?.gameObject;
         if (GraphicsPanel == null) GraphicsPanel = transform.Find("GraphicsPanel")?.gameObject;
@@ -51,7 +51,7 @@ public class Setting : MonoBehaviour
     }
     public void Init()
     {
-        //¹öÆ°µé AddListener ´Ş¾ÆÁÖ±â
+        //ë²„íŠ¼ë“¤ AddListener ë‹¬ì•„ì£¼ê¸°
         GamePlayButton.onClick.AddListener(OnClickGamePlay);
         GraphicsButton.onClick.AddListener(OnClickGraphics);
         AudioButton.onClick.AddListener(OnClickAudio);
@@ -59,19 +59,19 @@ public class Setting : MonoBehaviour
         UIAndAccessibilityButton.onClick.AddListener(OnClickUIAndAccessibility);
     }
 
-    //¾îµğ¼±°¡ Setting ÆĞ³ÎÀ» ¿­¾úÀ» ¶§
+    //ì–´ë””ì„ ê°€ Setting íŒ¨ë„ì„ ì—´ì—ˆì„ ë•Œ
     public void SettingOpen(InputContext sourceInputContext)
     {
         beforeContext = sourceInputContext;
         UIPanelController.OpenPanel(panelStack, ref currentPanel, SettingSelectPanel, gameObject);
         InputEvents.InvokeContextUpdate(thisContext);
 
-        //ÀÌÀü ÄÁÅØ½ºÆ®°¡ MainMenu¿´À» °æ¿ì ¹è°æ Åõ¸íµµ ¹İÅõ¸í
+        //ì´ì „ ì»¨í…ìŠ¤íŠ¸ê°€ MainMenuì˜€ì„ ê²½ìš° ë°°ê²½ íˆ¬ëª…ë„ ë°˜íˆ¬ëª…
         if(beforeContext == InputContext.MainMenu)
         {
             gameObject.GetComponent<Image>().color = MainMenuBackGroundColor;
         }
-        //ÀÌÀü ÄÁÅØ½ºÆ®°¡ MainMenu°¡ ¾Æ´Ò °æ¿ì ¹è°æ °ËÀº»ö
+        //ì´ì „ ì»¨í…ìŠ¤íŠ¸ê°€ MainMenuê°€ ì•„ë‹ ê²½ìš° ë°°ê²½ ê²€ì€ìƒ‰
         else
         {
             gameObject.GetComponent<Image>().color = InGameBackGroundColor;
@@ -83,12 +83,12 @@ public class Setting : MonoBehaviour
     {
         if(panelStack.Count > 0)
         {
-            //µÚ·Î°¡±â
+            //ë’¤ë¡œê°€ê¸°
             UIPanelController.Back(panelStack, ref currentPanel);
         }
         else
         {
-            //´İ±â
+            //ë‹«ê¸°
             UIPanelController.Close(ref currentPanel, gameObject);
             if (beforeContext == InputContext.SystemMenu)
             {

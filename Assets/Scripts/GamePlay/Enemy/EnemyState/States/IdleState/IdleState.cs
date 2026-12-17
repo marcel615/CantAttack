@@ -1,18 +1,18 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class IdleState : EnemyState
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     Animator animator;
 
-    //idle °ü·Ã Controller º¯¼ö
+    //idle ê´€ë ¨ Controller ë³€ìˆ˜
     float idleMinWaitTime;
     float idleMaxWaitTime;
 
-    //idle °ü·Ã º¯¼ö
+    //idle ê´€ë ¨ ë³€ìˆ˜
     float idleTime;
 
     private void Awake()
@@ -22,31 +22,31 @@ public class IdleState : EnemyState
     }
     public override void Enter()
     {
-        //Controller º¯¼ö ÃÊ±âÈ­
+        //Controller ë³€ìˆ˜ ì´ˆê¸°í™”
         idleMinWaitTime = FSM.enemyController.idleMinWaitTime;
         idleMaxWaitTime = FSM.enemyController.idleMaxWaitTime;
 
-        //º¯¼ö ÃÊ±âÈ­
-        idleTime = Random.Range(idleMinWaitTime, idleMaxWaitTime);    //idle ÇÏ°íÀÖ´Â ½Ã°£
+        //ë³€ìˆ˜ ì´ˆê¸°í™”
+        idleTime = Random.Range(idleMinWaitTime, idleMaxWaitTime);    //idle í•˜ê³ ìˆëŠ” ì‹œê°„
     }
     public override void UpdateState()
     {
-        //³Ë¹éµ¿¾ÈÀº ½ÇÇà ¾ÈÇÏµµ·Ï
+        //ë„‰ë°±ë™ì•ˆì€ ì‹¤í–‰ ì•ˆí•˜ë„ë¡
         if (FSM.enemyController.isKnockbacked) return;
         
-        //Á¤ÇØÁø ½Ã°£¸¸Å­ idleÇÏµµ·Ï ±¸Çö
+        //ì •í•´ì§„ ì‹œê°„ë§Œí¼ idleí•˜ë„ë¡ êµ¬í˜„
         if(idleTime > 0)
         {
             idleTime -= Time.deltaTime;
 
-            rigid.velocity = new Vector2(0, rigid.velocity.y);
+            rigid.linearVelocity = new Vector2(0, rigid.linearVelocity.y);
             animator.SetBool("isMoving", false);
         }
         else
         {
             idleTime = 0;
 
-            //´ÙÀ½ »óÅÂ·Î ÀüÈ¯µÇ´ÂÁö Ã¼Å©ÇÏ°í ÀüÈ¯ÇÏµµ·Ï
+            //ë‹¤ìŒ ìƒíƒœë¡œ ì „í™˜ë˜ëŠ”ì§€ ì²´í¬í•˜ê³  ì „í™˜í•˜ë„ë¡
             if (FSM.CanChangeState(FSM.patrolState))
                 FSM.ChangeState(FSM.patrolState);
         }

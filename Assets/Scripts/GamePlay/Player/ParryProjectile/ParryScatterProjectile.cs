@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,7 +18,7 @@ public class ParryScatterProjectile : ProjectileBase
         Sender = sender;
         Direction = dir.normalized;
 
-        // È¸Àü Àû¿ë
+        // íšŒì „ ì ìš©
         float angle = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
 

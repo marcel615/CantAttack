@@ -1,14 +1,14 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TrapSaw : MonoBehaviour
 {
-    //³» ÄÄÆ÷³ÍÆ®
+    //ë‚´ ì»´í¬ë„ŒíŠ¸
     Rigidbody2D rigid;
     CircleCollider2D damageCollider;
 
-    //±âº» º¯¼ö
+    //ê¸°ë³¸ ë³€ìˆ˜
     [SerializeField] private int damage = 1;
 
 
@@ -18,7 +18,7 @@ public class TrapSaw : MonoBehaviour
         damageCollider = GetComponent<CircleCollider2D>();        
     }
 
-    //ÇÃ·¹ÀÌ¾î ¹× Àûµé°úÀÇ Ãæµ¹ ½Ã ·ÎÁ÷ ±¸Çö
+    //í”Œë ˆì´ì–´ ë° ì ë“¤ê³¼ì˜ ì¶©ëŒ ì‹œ ë¡œì§ êµ¬í˜„
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if(collision.TryGetComponent<IDamageable>(out IDamageable target))

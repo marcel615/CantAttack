@@ -1,13 +1,13 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class NPCInteractable : MonoBehaviour, IInteractable
 {
-    //ºÎ¸ğ ¿ÀºêÁ§Æ®
+    //ë¶€ëª¨ ì˜¤ë¸Œì íŠ¸
     public NPC npc;
 
-    //ÀÎÅÍ·¢Æ®°ü·Ã º¯¼ö
+    //ì¸í„°ë™íŠ¸ê´€ë ¨ ë³€ìˆ˜
     GameObject interactTarget;
     bool isInteracted;
 
